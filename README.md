@@ -1,4 +1,4 @@
-# HA Appliance Card
+# AEB-HA Appliance Card
 
 [![hacs_badge](https://img.shields.io/badge/HACS-Default-41BDF5.svg)](https://github.com/hacs/integration)
 [![GitHub Release](https://img.shields.io/github/v/release/ADNPolymerase/ha-appliance-card?sort=semver)](https://github.com/ADNPolymerase/ha-appliance-card/releases)
@@ -6,7 +6,7 @@
 
 **Your appliances, drawn and animated from their real state.** The drum turns while the washer runs, the robot leaves its dock, the panels light up in the sun, the fire burns in the fireplace.
 
-<img src="https://raw.githubusercontent.com/ADNPolymerase/ha-appliance-card/main/docs/hero.gif" alt="Sixteen appliances animated by HA Appliance Card" width="100%">
+<img src="https://raw.githubusercontent.com/ADNPolymerase/ha-appliance-card/main/docs/hero.gif" alt="Sixteen appliances animated by AEB-HA Appliance Card" width="100%">
 
 <p align="center">
 <a href="https://adnpolymerase.github.io/ha-appliance-card/docs/demo.html?view=live"><b>▶ Try the live demo</b></a> (every appliance, light or dark, no Home Assistant needed)
@@ -30,7 +30,7 @@
 - **Full or compact**, in Home Assistant's light or dark theme.
 - **17 languages** and a visual editor in five tabs: pick the entity, the card suggests the type and fills in the rest from the device.
 
-<img src="https://raw.githubusercontent.com/ADNPolymerase/ha-appliance-card/main/docs/screenshot.png" alt="HA Appliance Card screenshot" width="100%">
+<img src="https://raw.githubusercontent.com/ADNPolymerase/ha-appliance-card/main/docs/screenshot.png" alt="AEB-HA Appliance Card screenshot" width="100%">
 
 ## Related projects
 
@@ -344,7 +344,7 @@ Click a family to see its appliances at work. The drawings are shown with `illus
 
 ### HACS
 
-1. In HACS, search for **HA Appliance Card** and install it.
+1. In HACS, open the three-dot menu > **Custom repositories**, add `https://github.com/aebgit/aeb-ha-appliance-card` with the type **Dashboard**, then open **AEB-HA Appliance Card** and install it.
 2. Add a `custom:aeb-ha-appliance-card` card to your dashboard.
 
 ### Manually

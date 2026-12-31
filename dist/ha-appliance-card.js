@@ -17685,7 +17685,7 @@ customElements.define("aeb-ha-appliance-card", ApplianceCard);
 window.customCards = window.customCards || [];
 window.customCards.push({
   type: "aeb-ha-appliance-card",
-  name: "HA Appliance Card",
+  name: "AEB-HA Appliance Card",
   description: "Every appliance of the home drawn and animated from its real state: 74 types and more than 170 models, from the washer to the heat pump, the robot or the power strip, any brand or integration.",
   documentationURL: "https://github.com/ADNPolymerase/ha-appliance-card",
 });

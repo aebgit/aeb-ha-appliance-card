@@ -1,4 +1,4 @@
-# HA Appliance Card
+# AEB-HA Appliance Card
 
 [![hacs_badge](https://img.shields.io/badge/HACS-Default-41BDF5.svg)](https://github.com/hacs/integration)
 [![GitHub Release](https://img.shields.io/github/v/release/ADNPolymerase/ha-appliance-card?sort=semver)](https://github.com/ADNPolymerase/ha-appliance-card/releases)
@@ -6,7 +6,7 @@
 
 **Vos appareils, dessinés et animés selon leur état réel.** Le tambour tourne pendant la lessive, le robot quitte sa base, les panneaux s'allument au soleil, le feu brûle dans la cheminée.
 
-<img src="https://raw.githubusercontent.com/ADNPolymerase/ha-appliance-card/main/docs/hero.gif" alt="Seize appareils animés par HA Appliance Card" width="100%">
+<img src="https://raw.githubusercontent.com/ADNPolymerase/ha-appliance-card/main/docs/hero.gif" alt="Seize appareils animés par AEB-HA Appliance Card" width="100%">
 
 <p align="center">
 <a href="https://adnpolymerase.github.io/ha-appliance-card/docs/demo.html?view=live&lang=fr"><b>▶ Essayer la démo en ligne</b></a> (tous les appareils, en clair ou en sombre, sans Home Assistant)
@@ -30,7 +30,7 @@
 - **Complète ou compacte**, au thème clair ou sombre de Home Assistant.
 - **17 langues** et un éditeur visuel en cinq onglets : on choisit l'entité, la carte propose le type et remplit le reste depuis l'appareil.
 
-<img src="https://raw.githubusercontent.com/ADNPolymerase/ha-appliance-card/main/docs/screenshot.fr.png" alt="HA Appliance Card screenshot" width="100%">
+<img src="https://raw.githubusercontent.com/ADNPolymerase/ha-appliance-card/main/docs/screenshot.fr.png" alt="AEB-HA Appliance Card screenshot" width="100%">
 
 ## Projets liés
 
@@ -344,7 +344,7 @@ Clique sur une famille pour voir ses appareils en marche. Les dessins sont montr
 
 ### Par HACS
 
-1. Dans HACS, cherche **HA Appliance Card** et installe-la.
+1. Dans HACS, ouvre le menu à trois points > **Dépôts personnalisés**, ajoute `https://github.com/aebgit/aeb-ha-appliance-card` avec le type **Tableau de bord**, puis ouvre **AEB-HA Appliance Card** et installe-la.
 2. Ajoute une carte `custom:aeb-ha-appliance-card` à ton tableau de bord.
 
 ### À la main
