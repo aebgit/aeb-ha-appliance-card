@@ -665,7 +665,8 @@ const DRAWINGS = {
 
   coffee: (cls, ctx) => {
     if (ctx.photo) return coffeePhotoHtml(cls, ctx);
-    const layout = ["black", "drip"].includes(ctx.coffeeLayout) ? ctx.coffeeLayout : "silver";
+    const layout = ["black", "drip", "tower"].includes(ctx.coffeeLayout) ? ctx.coffeeLayout : "silver";
+    const jug = layout === "drip" || layout === "tower";
     const flags = [
       `cf-l-${layout}`,
       ctx.spinning ? "pouring" : "",
@@ -673,8 +674,8 @@ const DRAWINGS = {
       ctx.noBeans ? "no-beans" : "",
       ctx.trayFull ? "tray-full" : "",
       ctx.cups >= 2 ? "two-cups" : "",
-      layout === "drip" && ctx.keepWarm ? "warm" : "",
-      layout === "drip" && ctx.brewed ? "brewed" : "",
+      jug && ctx.keepWarm ? "warm" : "",
+      jug && ctx.brewed ? "brewed" : "",
       `st${ctx.strength || 3}`,
     ].filter(Boolean).join(" ");
     return `

@@ -99,7 +99,7 @@ const T = {
     type_fridge: "Fridge", type_kettle: "Kettle",
     fridge_ok: "Normal", temp_high: "Temperature high",
     unplugged: "Unplugged", no_power: "No power draw", section_plug: "Plug switch", no_power_after: "Warn after (minutes without power draw)", temperature_decimals: "Temperature precision", precision_auto: "Like the entity", precision_0: "Whole degree", precision_1: "One decimal", kettle_heating: "Heating",
-    kettle_off: "Off", layout_kettle_classic: "Classic", layout_kettle_steel: "Stainless steel", layout_coffee_silver: "Silver", layout_coffee_black: "Black and chrome", layout_coffee_drip: "Filter machine with a jug", layout_boiler_wall: "Wall boiler", layout_boiler_window: "Burner window", layout_towel_warmer_ladder: "Ladder", layout_towel_warmer_panel: "Flat panels", fridge_compartment: "Fridge",
+    kettle_off: "Off", layout_kettle_classic: "Classic", layout_kettle_steel: "Stainless steel", layout_coffee_silver: "Silver", layout_coffee_black: "Black and chrome", layout_coffee_drip: "Filter machine with a jug", layout_coffee_tower: "Filter machine, tank on a column", layout_boiler_wall: "Wall boiler", layout_boiler_window: "Burner window", layout_towel_warmer_ladder: "Ladder", layout_towel_warmer_panel: "Flat panels", fridge_compartment: "Fridge",
     freezer_compartment: "Freezer", ice_maker: "Ice maker",
     since: "for", section_fridge_layout: "Layout",
     layout_single: "One door", layout_freezer_bottom: "Freezer at the bottom",
@@ -17685,7 +17685,7 @@ customElements.define("aeb-ha-appliance-card", ApplianceCard);
 window.customCards = window.customCards || [];
 window.customCards.push({
   type: "aeb-ha-appliance-card",
-  name: "HA Appliance Card",
+  name: "AEB-HA Appliance Card",
   description: "Every appliance of the home drawn and animated from its real state: 74 types and more than 170 models, from the washer to the heat pump, the robot or the power strip, any brand or integration.",
   documentationURL: "https://github.com/ADNPolymerase/ha-appliance-card",
 });

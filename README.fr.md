@@ -1,4 +1,4 @@
-# HA Appliance Card
+# AEB-HA Appliance Card
 
 [![hacs_badge](https://img.shields.io/badge/HACS-Default-41BDF5.svg)](https://github.com/hacs/integration)
 [![GitHub Release](https://img.shields.io/github/v/release/ADNPolymerase/ha-appliance-card?sort=semver)](https://github.com/ADNPolymerase/ha-appliance-card/releases)
@@ -6,7 +6,7 @@
 
 **Vos appareils, dessinés et animés selon leur état réel.** Le tambour tourne pendant la lessive, le robot quitte sa base, les panneaux s'allument au soleil, le feu brûle dans la cheminée.
 
-<img src="https://raw.githubusercontent.com/ADNPolymerase/ha-appliance-card/main/docs/hero.gif" alt="Seize appareils animés par HA Appliance Card" width="100%">
+<img src="https://raw.githubusercontent.com/ADNPolymerase/ha-appliance-card/main/docs/hero.gif" alt="Seize appareils animés par AEB-HA Appliance Card" width="100%">
 
 <p align="center">
 <a href="https://adnpolymerase.github.io/ha-appliance-card/docs/demo.html?view=live&lang=fr"><b>▶ Essayer la démo en ligne</b></a> (tous les appareils, en clair ou en sombre, sans Home Assistant)
@@ -30,7 +30,7 @@
 - **Complète ou compacte**, au thème clair ou sombre de Home Assistant.
 - **17 langues** et un éditeur visuel en cinq onglets : on choisit l'entité, la carte propose le type et remplit le reste depuis l'appareil.
 
-<img src="https://raw.githubusercontent.com/ADNPolymerase/ha-appliance-card/main/docs/screenshot.fr.png" alt="HA Appliance Card screenshot" width="100%">
+<img src="https://raw.githubusercontent.com/ADNPolymerase/ha-appliance-card/main/docs/screenshot.fr.png" alt="AEB-HA Appliance Card screenshot" width="100%">
 
 ## Projets liés
 
@@ -344,7 +344,7 @@ Clique sur une famille pour voir ses appareils en marche. Les dessins sont montr
 
 ### Par HACS
 
-1. Dans HACS, cherche **HA Appliance Card** et installe-la.
+1. Dans HACS, ouvre le menu à trois points > **Dépôts personnalisés**, ajoute `https://github.com/aebgit/aeb-ha-appliance-card` avec le type **Tableau de bord**, puis ouvre **AEB-HA Appliance Card** et installe-la.
 2. Ajoute une carte `custom:aeb-ha-appliance-card` à ton tableau de bord.
 
 ### À la main
@@ -618,7 +618,7 @@ phase_entity: sensor.lavante_sechante_phase
 | `dispensing_entity` / `dispense_mode_entity` / `refill_entity` | distributeur d'eau | Ce qu'une prise ne voit pas : l'eau qui coule (un capteur binaire, un interrupteur ou un débit au-dessus de 0), plate, fraîche ou gazeuse (un select ou un capteur, lu dans toutes les langues), et le réservoir qui se remplit. |
 | `water_total_entity` / `co2_cylinder_entity` / `maintenance_entity` | distributeur d'eau | Lignes : l'eau distribuée, la bouteille de CO2 (un pourcentage, bas à partir de 15 %, ou un capteur qui dit bas ou vide) et l'entretien à faire. `filter_life_entity` ajoute le filtre, bas à partir de 10 %. Le moindre manque met une alerte sur le dessin. |
 | `heat_threshold` | robot de cuisine | Puissance à partir de laquelle il cuit (600 W par défaut). En dessous, il mélange seulement. |
-| `coffee_layout` | machine à café | `silver` (défaut, une machine à grains de la couleur de l'appareil, réservoir sur le côté) \| `black` (noire à façade chromée et écran rond) \| `drip` (une cafetière filtre à verseuse en verre sur sa plaque, de la couleur de l'appareil, qui se remplit pour une ou deux tasses et fume au maintien au chaud). |
+| `coffee_layout` | machine à café | `silver` (défaut, une machine à grains de la couleur de l'appareil, réservoir sur le côté) \| `black` (noire à façade chromée et écran rond) \| `drip` (une cafetière filtre à verseuse en verre sur sa plaque, de la couleur de l'appareil, qui se remplit pour une ou deux tasses et fume au maintien au chaud) \| `tower` (une cafetière filtre vert foncé, son réservoir sur une colonne à côté du filtre et de la verseuse en verre ; elle se remplit et fume de la même façon, le réservoir montre son eau quand `water_entity` donne un niveau). |
 | `toaster_layout` | grille-pain | `two` (défaut, deux fentes) \| `four` (quatre fentes, deux leviers) \| `long` (une fente longue pour deux tranches bout à bout). |
 | `zone_power` | plaque de cuisson | Sur une prise seule, ce que consomme un foyer à pleine puissance (1500 W par défaut) : la mesure est répartie sur autant de foyers qu'il en faut, chacun avec un niveau de 1 à 9. |
 | `meat_probe_entity` / `meat_probe_target_entity` | four | La sonde à viande et sa cible, sur une ligne. |

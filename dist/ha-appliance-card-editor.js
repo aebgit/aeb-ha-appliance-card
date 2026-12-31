@@ -8,7 +8,7 @@ if (!deps || deps.__v !== "5.49.3") {
     setConfig() {}
     connectedCallback() {
       const fr = /^fr/i.test(navigator.language || "");
-      this.innerHTML = `<div style="padding:16px;line-height:1.5">${fr ? "HA Appliance Card a \u00e9t\u00e9 mise \u00e0 jour : rechargez la page (Ctrl+F5 ou Cmd+Maj+R) pour modifier cette carte." : "HA Appliance Card was updated: reload the page (Ctrl+F5 or Cmd+Shift+R) to edit this card."}</div>`;
+      this.innerHTML = `<div style="padding:16px;line-height:1.5">${fr ? "AEB-HA Appliance Card a \u00e9t\u00e9 mise \u00e0 jour : rechargez la page (Ctrl+F5 ou Cmd+Maj+R) pour modifier cette carte." : "AEB-HA Appliance Card was updated: reload the page (Ctrl+F5 or Cmd+Shift+R) to edit this card."}</div>`;
     }
   });
   return;
@@ -2176,7 +2176,7 @@ class ApplianceCardEditor extends HTMLElement {
         }) : ""}
         ${["coffee", "boiler", "towel_warmer"].includes(this._type) ? this._row("section_screen_layout", `${this._type}_layout`, {
           type: "select",
-          options: ({ coffee: ["silver", "black", "drip"], boiler: ["wall", "window"], towel_warmer: ["ladder", "panel"] })[this._type]
+          options: ({ coffee: ["silver", "black", "drip", "tower"], boiler: ["wall", "window"], towel_warmer: ["ladder", "panel"] })[this._type]
             .map((v) => ({ value: v, label: t(hass, `layout_${this._type}_${v}`) })),
         }) : ""}
         ${this._type === "kettle" ? this._row("section_screen_layout", "kettle_layout", {

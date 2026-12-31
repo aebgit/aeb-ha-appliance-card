@@ -1657,12 +1657,13 @@ ${AIR_KEYFRAMES}        @keyframes ac-drop {
         /* The filter machine: its jug fills, higher for two cups, and steams
            over a red hotplate while it keeps the coffee warm. */
         .cf-l-drip .cf-disp { left: 33px; }
+        .cf-l-tower .cf-disp { left: 15px; top: 46px; }
         .cf-brew { transform: translateY(27px); transition: transform 6s linear; }
         .machine.pouring .cf-brew, .machine.warm .cf-brew, .machine.brewed .cf-brew { transform: translateY(13px); }
         .machine.two-cups.pouring .cf-brew, .machine.two-cups.warm .cf-brew, .machine.two-cups.brewed .cf-brew { transform: translateY(3px); }
-        .cf-l-drip.warm .cf-plate { fill: #ff7043; filter: drop-shadow(0 0 2px #ff7043); }
-        .cf-l-drip.warm .cf-steam, .cf-photo.warm .cf-steam { animation: cf-wisp 3.6s ease-in-out infinite; animation-delay: var(--anim-offset, 0s); }
-        .cf-l-drip.warm .cf-steam.p2, .cf-photo.warm .cf-steam.p2 { animation-delay: calc(-1.8s + var(--anim-offset, 0s)); }
+        .cf-l-drip.warm .cf-plate, .cf-l-tower.warm .cf-plate { fill: #ff7043; filter: drop-shadow(0 0 2px #ff7043); }
+        .cf-l-drip.warm .cf-steam, .cf-l-tower.warm .cf-steam, .cf-photo.warm .cf-steam { animation: cf-wisp 3.6s ease-in-out infinite; animation-delay: var(--anim-offset, 0s); }
+        .cf-l-drip.warm .cf-steam.p2, .cf-l-tower.warm .cf-steam.p2, .cf-photo.warm .cf-steam.p2 { animation-delay: calc(-1.8s + var(--anim-offset, 0s)); }
         /* The same on its own picture: the coffee rises in the jug. */
         .cf-pbrew { transform-box: fill-box; transform-origin: 50% 100%; }
         .cf-photo.pouring .cf-pbrew { animation: cf-rise 9s ease-out infinite; animation-delay: var(--anim-offset, 0s); }

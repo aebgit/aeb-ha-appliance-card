@@ -77,8 +77,36 @@ ${svgWisp("cf-steam p1", 29, 54)}${svgWisp("cf-steam p2", 25, 57)}
 ${two ? cup(79.6) : ""}${cup(89)}
 <path class="cf-warn cf-warn-b" d="M27.6 30.8 H62.4 L56.6 50.8 H33.4 Z"/><rect class="cf-warn cf-warn-w" x="73" y="34" width="13" height="56" rx="4"/><rect class="cf-warn cf-warn-t" x="25" y="86.6" width="40" height="11" rx="3"/></svg>`;
 }
+// A filter machine with its tank on a column of its own on the left, the filter
+// and the glass jug beside it. Drawn on 120 x 135, the same 8:9 as the others;
+// with nothing running it is the plain picture, the jug and the tank empty.
+function coffeeTowerSvg(two, pct) {
+  const g = `dw${drawN++}`;
+  const pen = 'stroke="#18201d" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"';
+  const jug = "M60 75h35l-2 29q-1 6-7 6H68q-6 0-7-6z";
+  const water = pct === null || pct === undefined ? "" : coffeeWater(16.4, 17.4, 29.2, 32.6, pct).replace("<rect", '<rect fill="#5bb3e0" fill-opacity=".75"');
+  return `<svg class="cf-svg" viewBox="0 0 120 135"><defs><clipPath id="${g}j"><path d="${jug}"/></clipPath></defs>
+<g ${pen}><path fill="#26352f" d="M8 111h104v13q0 3-4 3H12q-4 0-4-3z"/><path fill="#34443c" d="M12 114h96v8H12z" stroke="none"/>
+<path fill="#34443c" d="M18 49h28v62H18z"/>
+<path fill="#b9dbe0" fill-opacity=".32" d="M13 12q0-3 4-3h30q4 0 4 4v38q0 3-4 3H17q-4 0-4-4z"/></g>
+${water}
+<g ${pen}><path fill="#202522" d="M11 10q0-4 5-4h31q5 0 5 4v5H11z"/><path fill="none" stroke="#d8f2f2" stroke-width=".8" d="M16 17h30v32H16z"/><path fill="#18201d" d="M16 50h32v3H16z"/>
+<path fill="#202321" d="M52 22h54q5 0 5 5v4H52z"/>
+<path fill="#171a19" d="M88 34h12q4 0 4 4v12h-4V39H88z"/><path fill="#151817" d="M62 31h34q-1 13-7 23H69q-6-10-7-23z"/>
+<path fill="#202321" d="M69 52h20v18H69z"/><path fill="#101312" d="M65 68h28v4H65z"/></g>
+<g clip-path="url(#${g}j)"><path class="cf-stream p1" d="M${two ? 76 : 78} 76V110"/>${two ? '<path class="cf-stream p2" d="M80 76V110"/>' : ""}
+<g class="cf-brew"><rect x="58" y="83" width="40" height="29" fill="#4a2a19"/><path d="M58 83.7H98" stroke="#b07a4f" stroke-width="1.4"/></g></g>
+<g ${pen}><path fill="#cce5e7" fill-opacity=".22" d="${jug}"/><path fill="#171a19" d="M58 73h39v4H58zM63 70h29v4H63z"/>
+<path fill="none" stroke="#181c1b" stroke-width="3" d="M95 79h8v23q0 4-4 4h-5"/><path class="cf-plate" fill="#171a19" d="M57 108h42v4H57z"/>
+<rect x="18" y="116" width="10" height="4" rx="1" fill="#101312"/><rect x="34" y="116" width="10" height="4" rx="1" fill="#101312"/>
+<circle cx="23" cy="118" r="1.3" fill="#b64a39" stroke="none"/><circle class="cf-alert" cx="39" cy="118" r="1.3" fill="#b64a39" stroke="none"/></g>
+<g fill="none" stroke="#5d7772" stroke-width=".65" opacity=".8"><path d="M18 20v25M44 20v25M64 81v22M91 81v22"/><path d="M21 53v56M42 53v56"/></g>
+${svgWisp("cf-steam p1", 56, 72)}${svgWisp("cf-steam p2", 52, 76)}
+<path class="cf-warn cf-warn-b" d="M59.5 29H98.5Q97.5 45 90.5 56H67.5Q60.5 45 59.5 29Z"/><rect class="cf-warn cf-warn-w" x="10.5" y="6.5" width="43" height="49" rx="4"/><rect class="cf-warn cf-warn-t" x="54.5" y="105.5" width="47" height="9" rx="3"/></svg>`;
+}
 function coffeeSvg(layout, two, pct) {
   if (layout === "drip") return coffeeDripSvg(two, pct);
+  if (layout === "tower") return coffeeTowerSvg(two, pct);
   const g = `dw${drawN++}`;
   const beans = (x, y) => `<g class="cf-beans">${[0, 1, 2].map((i) => `<ellipse class="cf-bean b${i + 1}" cx="${x + i * 6}" cy="${y}" rx="2.2" ry="1.5"/>`).join("")}</g>`;
   const water = `${svgGrad(`${g}h`, [[0, "#a4dcf9"], [1, "#3b9fd8"]], 0, 1)}${svgGrad(`${g}k`, [[0, "#050607"], [0.55, "#1a1d21"], [1, "#2a2e33"]], 0, 1)}${svgGrad(`${g}d`, [[0, "rgba(60,40,30,.75)"], [1, "rgba(25,20,18,.55)"]], 0, 1)}`;
@@ -174,7 +202,8 @@ function coffeePhotoHtml(cls, ctx) {
 return {
 draw: (cls, ctx) => {
     if (ctx.photo) return coffeePhotoHtml(cls, ctx);
-    const layout = ["black", "drip"].includes(ctx.coffeeLayout) ? ctx.coffeeLayout : "silver";
+    const layout = ["black", "drip", "tower"].includes(ctx.coffeeLayout) ? ctx.coffeeLayout : "silver";
+    const jug = layout === "drip" || layout === "tower";
     const flags = [
       `cf-l-${layout}`,
       ctx.spinning ? "pouring" : "",
@@ -182,8 +211,8 @@ draw: (cls, ctx) => {
       ctx.noBeans ? "no-beans" : "",
       ctx.trayFull ? "tray-full" : "",
       ctx.cups >= 2 ? "two-cups" : "",
-      layout === "drip" && ctx.keepWarm ? "warm" : "",
-      layout === "drip" && ctx.brewed ? "brewed" : "",
+      jug && ctx.keepWarm ? "warm" : "",
+      jug && ctx.brewed ? "brewed" : "",
       `st${ctx.strength || 3}`,
     ].filter(Boolean).join(" ");
     return `
@@ -242,12 +271,13 @@ css: (color) => `
         /* The filter machine: its jug fills, higher for two cups, and steams
            over a red hotplate while it keeps the coffee warm. */
         .cf-l-drip .cf-disp { left: 33px; }
+        .cf-l-tower .cf-disp { left: 15px; top: 46px; }
         .cf-brew { transform: translateY(27px); transition: transform 6s linear; }
         .machine.pouring .cf-brew, .machine.warm .cf-brew, .machine.brewed .cf-brew { transform: translateY(13px); }
         .machine.two-cups.pouring .cf-brew, .machine.two-cups.warm .cf-brew, .machine.two-cups.brewed .cf-brew { transform: translateY(3px); }
-        .cf-l-drip.warm .cf-plate { fill: #ff7043; filter: drop-shadow(0 0 2px #ff7043); }
-        .cf-l-drip.warm .cf-steam, .cf-photo.warm .cf-steam { animation: cf-wisp 3.6s ease-in-out infinite; animation-delay: var(--anim-offset, 0s); }
-        .cf-l-drip.warm .cf-steam.p2, .cf-photo.warm .cf-steam.p2 { animation-delay: calc(-1.8s + var(--anim-offset, 0s)); }
+        .cf-l-drip.warm .cf-plate, .cf-l-tower.warm .cf-plate { fill: #ff7043; filter: drop-shadow(0 0 2px #ff7043); }
+        .cf-l-drip.warm .cf-steam, .cf-l-tower.warm .cf-steam, .cf-photo.warm .cf-steam { animation: cf-wisp 3.6s ease-in-out infinite; animation-delay: var(--anim-offset, 0s); }
+        .cf-l-drip.warm .cf-steam.p2, .cf-l-tower.warm .cf-steam.p2, .cf-photo.warm .cf-steam.p2 { animation-delay: calc(-1.8s + var(--anim-offset, 0s)); }
         /* The same on its own picture: the coffee rises in the jug. */
         .cf-pbrew { transform-box: fill-box; transform-origin: 50% 100%; }
         .cf-photo.pouring .cf-pbrew { animation: cf-rise 9s ease-out infinite; animation-delay: var(--anim-offset, 0s); }

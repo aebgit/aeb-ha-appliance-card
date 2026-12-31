@@ -12822,6 +12822,19 @@ check('borne : ni un statut reconnu', evMode(evR('SuspendedEVSE', { power_entity
   for (const [field, cls] of [['water_entity', 'no-water'], ['beans_entity', 'no-beans'], ['tray_entity', 'tray-full']]) {
     check(`cafe filtre : alerte ${cls}`, machineCls(drip('idle', { [field]: 'binary_sensor.a' }, { 'binary_sensor.a': s('on') })).includes(cls), true);
   }
+  const tower = (state, cfg = {}, more = {}) => drip(state, { coffee_layout: 'tower', ...cfg }, more);
+  check('cafe colonne : sa forme', machineCls(tower('off')).includes('cf-l-tower') && /viewBox="0 0 120 135"/.test(tower('off')), true);
+  check('cafe colonne : a l arret, rien ne coule ni ne fume', / warm|pouring|brewed/.test(machineCls(tower('off'))), false);
+  check('cafe colonne : le cafe coule', machineCls(tower('running')).includes('pouring'), true);
+  check('cafe colonne : deux filets pour deux tasses', (tower('running', { cups_entity: 'sensor.c' }, { 'sensor.c': s(2) }).match(/class="cf-stream /g) || []).length, 2);
+  check('cafe colonne : au chaud', machineCls(tower('keep_warm')).includes('warm'), true);
+  check('cafe colonne : fini, le cafe reste dans la cruche', machineCls(tower('finished')).includes('brewed'), true);
+  check('cafe colonne : sans capteur, pas d eau', /class="cf-water"/.test(tower('off')), false);
+  check('cafe colonne : le niveau du reservoir', /class="cf-water"[^>]*data-pct="50"/.test(tower('off', { water_entity: 'sensor.w' }, { 'sensor.w': s(50, { unit_of_measurement: '%' }) })), true);
+  for (const [field, cls] of [['water_entity', 'no-water'], ['beans_entity', 'no-beans'], ['tray_entity', 'tray-full']]) {
+    check(`cafe colonne : alerte ${cls}`, machineCls(tower('idle', { [field]: 'binary_sensor.a' }, { 'binary_sensor.a': s('on') })).includes(cls), true);
+  }
+  check('cafe colonne : dans l editeur', /tower/.test(markup(newEditor({ appliance_type: 'coffee', coffee_layout: 'tower', state_entity: 'sensor.x' }))), true);
   const bl = (cfg = {}) => render({ appliance_type: 'boiler', state_entity: 'sensor.b', ...cfg }, { 'sensor.b': s('CH') });
   check('chaudiere : murale par defaut', machineCls(bl()).includes('bl-l-wall'), true);
   check('chaudiere : hublot au choix', machineCls(bl({ boiler_layout: 'window' })).includes('bl-l-window'), true);

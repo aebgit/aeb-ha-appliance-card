@@ -2167,7 +2167,7 @@ class ApplianceCardEditor extends HTMLElement {
         }) : ""}
         ${["coffee", "boiler", "towel_warmer"].includes(this._type) ? this._row("section_screen_layout", `${this._type}_layout`, {
           type: "select",
-          options: ({ coffee: ["silver", "black", "drip"], boiler: ["wall", "window"], towel_warmer: ["ladder", "panel"] })[this._type]
+          options: ({ coffee: ["silver", "black", "drip", "tower"], boiler: ["wall", "window"], towel_warmer: ["ladder", "panel"] })[this._type]
             .map((v) => ({ value: v, label: t(hass, `layout_${this._type}_${v}`) })),
         }) : ""}
         ${this._type === "kettle" ? this._row("section_screen_layout", "kettle_layout", {
@@ -3072,7 +3072,7 @@ customElements.define("aeb-ha-appliance-card-editor", ApplianceCardEditor);
 window.customCards = window.customCards || [];
 window.customCards.push({
   type: "aeb-ha-appliance-card",
-  name: "HA Appliance Card",
+  name: "AEB-HA Appliance Card",
   description: "Every appliance of the home drawn and animated from its real state: 74 types and more than 170 models, from the washer to the heat pump, the robot or the power strip, any brand or integration.",
   documentationURL: "https://github.com/ADNPolymerase/ha-appliance-card",
 });

@@ -1,4 +1,4 @@
-# HA Appliance Card
+# AEB-HA Appliance Card
 
 [![hacs_badge](https://img.shields.io/badge/HACS-Default-41BDF5.svg)](https://github.com/hacs/integration)
 [![GitHub Release](https://img.shields.io/github/v/release/ADNPolymerase/ha-appliance-card?sort=semver)](https://github.com/ADNPolymerase/ha-appliance-card/releases)
@@ -6,7 +6,7 @@
 
 **Your appliances, drawn and animated from their real state.** The drum turns while the washer runs, the robot leaves its dock, the panels light up in the sun, the fire burns in the fireplace.
 
-<img src="https://raw.githubusercontent.com/ADNPolymerase/ha-appliance-card/main/docs/hero.gif" alt="Sixteen appliances animated by HA Appliance Card" width="100%">
+<img src="https://raw.githubusercontent.com/ADNPolymerase/ha-appliance-card/main/docs/hero.gif" alt="Sixteen appliances animated by AEB-HA Appliance Card" width="100%">
 
 <p align="center">
 <a href="https://adnpolymerase.github.io/ha-appliance-card/docs/demo.html?view=live"><b>▶ Try the live demo</b></a> (every appliance, light or dark, no Home Assistant needed)
@@ -30,7 +30,7 @@
 - **Full or compact**, in Home Assistant's light or dark theme.
 - **17 languages** and a visual editor in five tabs: pick the entity, the card suggests the type and fills in the rest from the device.
 
-<img src="https://raw.githubusercontent.com/ADNPolymerase/ha-appliance-card/main/docs/screenshot.png" alt="HA Appliance Card screenshot" width="100%">
+<img src="https://raw.githubusercontent.com/ADNPolymerase/ha-appliance-card/main/docs/screenshot.png" alt="AEB-HA Appliance Card screenshot" width="100%">
 
 ## Related projects
 
@@ -344,7 +344,7 @@ Click a family to see its appliances at work. The drawings are shown with `illus
 
 ### HACS
 
-1. In HACS, search for **HA Appliance Card** and install it.
+1. In HACS, open the three-dot menu > **Custom repositories**, add `https://github.com/aebgit/aeb-ha-appliance-card` with the type **Dashboard**, then open **AEB-HA Appliance Card** and install it.
 2. Add a `custom:aeb-ha-appliance-card` card to your dashboard.
 
 ### Manually
@@ -618,7 +618,7 @@ phase_entity: sensor.washer_dryer_program_phase
 | `dispensing_entity` / `dispense_mode_entity` / `refill_entity` | water dispenser | What a plug cannot see: water being poured (a binary sensor, a switch or a flow above 0), still, cold or sparkling (a select or sensor, read in any language), and the tank refilling. |
 | `water_total_entity` / `co2_cylinder_entity` / `maintenance_entity` | water dispenser | Lines: the water dispensed, the CO2 cylinder (a percentage, low from 15 %, or a sensor saying low or empty) and maintenance due. `filter_life_entity` adds the filter, low from 10 %. Any of them low puts an alert on the drawing. |
 | `heat_threshold` | kitchen robot | Power from which it cooks (600 W by default). Below it, it only mixes. |
-| `coffee_layout` | coffee machine | `silver` (default, a bean-to-cup machine in the appliance's colour, its tank on the side) \| `black` (black with a chrome front and a round screen) \| `drip` (a filter machine with a glass jug on its hotplate, in the appliance's colour, which fills for one or two cups and steams while it keeps warm). |
+| `coffee_layout` | coffee machine | `silver` (default, a bean-to-cup machine in the appliance's colour, its tank on the side) \| `black` (black with a chrome front and a round screen) \| `drip` (a filter machine with a glass jug on its hotplate, in the appliance's colour, which fills for one or two cups and steams while it keeps warm) \| `tower` (a dark green filter machine, its tank on a column beside the filter and the glass jug; the jug fills and steams the same way, the tank shows its water when `water_entity` gives a level). |
 | `toaster_layout` | toaster | `two` (default, two slots) \| `four` (four slots, two levers) \| `long` (one long slot for two slices end to end). |
 | `zone_power` | cooktop | On a smart plug alone, what one zone draws at full power (1500 W by default): the meter is spread over as many zones as it takes, each with a level from 1 to 9. |
 | `meat_probe_entity` / `meat_probe_target_entity` | oven | The meat probe and its target, as one line. |
