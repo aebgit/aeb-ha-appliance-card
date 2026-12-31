@@ -90,7 +90,7 @@ ${door}
 
 // Your own photo for the types drawn in HTML (HACF #165): the photo in the
 // same box as ntPhoto's, cut to its crop, what moves drawn over it in SVG.
-function photoSvg(ph, over) {
+function photoSvg(ph, over, bare) {
   const href = esc(ph.href), H = photoH(ph);
   let img;
   if (!ph.crop) img = `<image href="${href}" x="0" y="-10" width="120" height="${H}" preserveAspectRatio="xMidYMid slice"/>`;
@@ -99,8 +99,8 @@ function photoSvg(ph, over) {
     img = `<image href="${href}" x="${f(-cx / cw * 120)}" y="${f(-10 - cy / ch * H)}" width="${f(12000 / cw)}" height="${f(H * 100 / ch)}" preserveAspectRatio="none"/>`;
   }
   return `<svg class="ph-svg" viewBox="0 -10 120 ${H}" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%"><defs><clipPath id="php-c"><rect x="0" y="-10" width="120" height="${H}" rx="7"/></clipPath></defs>
-<g clip-path="url(#php-c)"><rect x="0" y="-10" width="120" height="${H}" fill="#808080" opacity=".18"/><g class="ph-img">${img}</g>${over}</g>
-<rect x=".3" y="-9.7" width="119.4" height="${+(H - .6).toFixed(2)}" rx="7" fill="none" stroke="#000" stroke-opacity=".14" stroke-width=".6"/></svg>`;
+<g clip-path="url(#php-c)">${bare ? "" : `<rect x="0" y="-10" width="120" height="${H}" fill="#808080" opacity=".18"/>`}<g class="ph-img">${img}</g>${over}</g>${bare ? "" : `
+<rect x=".3" y="-9.7" width="119.4" height="${+(H - .6).toFixed(2)}" rx="7" fill="none" stroke="#000" stroke-opacity=".14" stroke-width=".6"/>`}</svg>`;
 }
 // A washer's or a dryer's porthole on its photo, taken door shut and off: the
 // area holds the glass. Running, the drum is drawn in it, steel and

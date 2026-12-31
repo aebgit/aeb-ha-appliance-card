@@ -6324,7 +6324,7 @@ ${c.heat ? fpSteam(60, 10) : ""}`;
 // illustration_area the part of the box where the movement plays ([x, y,
 // width, height] in % of the box). A cover's apron, fabric or slats come down
 // in that area to its position, over the window of the photo.
-const PHOTO_TYPES = ["cover", "detector", "washer", "dryer", "screen", "lamp"];
+const PHOTO_TYPES = ["cover", "detector", "washer", "dryer", "screen", "lamp", "coffee"];
 const PHOTO_ASPECT = 120 / 135;
 // The shape of the box (HACF #268): 8/9, the drawing's, or wider, for a gate
 // or a window taken across: illustration_image_ratio "16/9", "16:9" or 1.78.
@@ -6353,7 +6353,7 @@ const photoBoxClass = (ph) => photoH(ph) >= 134.9 ? "" : " ph-wide";
 const PHOTO_AREA = [20, 18, 60, 64];
 // Where the movement plays until it is set: the window, the door, the
 // porthole, the screen, about where they sit on a photo taken from the front.
-const PHOTO_AREAS = { cover: [20, 18, 60, 64], detector: [22, 8, 56, 84], washer: [24, 34, 52, 46], dryer: [24, 34, 52, 46], screen: [6, 28, 88, 42], lamp: [36, 54, 28, 28] };
+const PHOTO_AREAS = { cover: [20, 18, 60, 64], detector: [22, 8, 56, 84], washer: [24, 34, 52, 46], dryer: [24, 34, 52, 46], screen: [6, 28, 88, 42], lamp: [36, 54, 28, 28], coffee: [48, 57, 36, 27] };
 const photoAreaFor = (type) => (PHOTO_AREAS[type] || PHOTO_AREA).slice();
 // Where the picture is: a path or address as given, or a picture uploaded to
 // Home Assistant (media-source://image_upload/<id>), served at its own address.

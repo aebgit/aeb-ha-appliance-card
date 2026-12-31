@@ -48,12 +48,12 @@ const tick = () => new Promise((r) => setTimeout(r, 0));
 const registry = await loadCard(MAIN);
 // The page holds the card's <script>, which is how it finds its own files.
 document.querySelectorAll = () => [{ src: `${pathToFileURL(MAIN).href}?hacstag=1` }];
-const Card = registry.get('ha-appliance-card');
+const Card = registry.get('aeb-ha-appliance-card');
 const VERSION = readFileSync(MAIN, 'utf8').match(/const CARD_VERSION = "([^"]+)"/)[1];
 
 check('le fichier publie ne contient que l anglais',
   /\n  fr: \{/.test(readFileSync(MAIN, 'utf8')), false);
-check('l editeur n est pas dans le fichier de la carte', registry.has('ha-appliance-card-editor'), false);
+check('l editeur n est pas dans le fichier de la carte', registry.has('aeb-ha-appliance-card-editor'), false);
 
 // ── Languages ────────────────────────────────────────────────────────────────
 // English is read from the source, which is what every language falls back on.
@@ -78,7 +78,7 @@ const hassIn = (language) => ({
 });
 const draw = (language) => {
   const c = new Card();
-  c.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'washer', state_entity: 'sensor.w_state' });
+  c.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'washer', state_entity: 'sensor.w_state' });
   c._hass = hassIn(language);
   c.connectedCallback();
   c._render();
@@ -97,7 +97,7 @@ check('en francais : a cote du script, avec la version',
 check('en francais : l anglais en attendant', /Idle/.test(markup(frCard)), true);
 await tick(); await tick();
 check('en francais : la carte se redessine en francais', /Au repos|Arrêt|En veille/.test(markup(frCard)), true);
-check('en francais : gardee pour la prochaine visite', store.has(`ha-appliance-card-i18n:${VERSION}:fr`), true);
+check('en francais : gardee pour la prochaine visite', store.has(`aeb-ha-appliance-card-i18n:${VERSION}:fr`), true);
 
 draw('fr');
 check('en francais : pas demandee deux fois', fetched.length, 1);
@@ -105,13 +105,13 @@ check('en francais : pas demandee deux fois', fetched.length, 1);
 // A language already kept from an earlier visit is there before the first
 // render: no English, no fetch.
 const de = readFileSync(join(OUT, 'ha-appliance-card-de.json'), 'utf8');
-store.set(`ha-appliance-card-i18n:${VERSION}:de`, de);
-store.set('ha-appliance-card-i18n:0.0.1:de', de);
+store.set(`aeb-ha-appliance-card-i18n:${VERSION}:de`, de);
+store.set('aeb-ha-appliance-card-i18n:0.0.1:de', de);
 const deCard = draw('de');
 check('deja gardee : rien a aller chercher', fetched.length, 1);
 check('deja gardee : en allemand des le premier dessin',
   markup(deCard).includes(JSON.parse(de).idle), true);
-check('deja gardee : la version precedente est effacee', store.has('ha-appliance-card-i18n:0.0.1:de'), false);
+check('deja gardee : la version precedente est effacee', store.has('aeb-ha-appliance-card-i18n:0.0.1:de'), false);
 
 // A language missing from the release: English, asked for once, a warning.
 const warned = [];
@@ -140,14 +140,14 @@ check('le fichier de la carte ne contient aucun dessin', /const DRAWINGS = \{|co
 const until = async (ok) => { for (let i = 0; i < 200 && !ok(); i++) await new Promise((r) => setTimeout(r, 5)); return ok(); };
 const card = (type) => {
   const c = new Card();
-  c.setConfig({ type: 'custom:ha-appliance-card', appliance_type: type, state_entity: 'sensor.w_state' });
+  c.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: type, state_entity: 'sensor.w_state' });
   c._hass = hassIn('en');
   c.connectedCallback();
   c._render();
   return c;
 };
 const robotCfg = new Card();
-robotCfg.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'fan', state_entity: 'sensor.w_state' });
+robotCfg.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'fan', state_entity: 'sensor.w_state' });
 await new Promise((r) => setTimeout(r, 300));
 check('le dessin est demande des la configuration : la au premier rendu', /<svg|class="machine/.test(markup(card('fan'))), true);
 const robot = card('robot');
@@ -161,7 +161,7 @@ check('dessin deja la : des le premier rendu', /<svg/.test(markup(robot2)), true
 // #121: a name the drawing reads but the card did not hand over, here
 // CO2_ALERT when co2_alert is not set, left the Meter Pro CO2 empty.
 const sbCo2 = new Card();
-sbCo2.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'climate_sensor', climate_sensor_layout: 'switchbot_co2',
+sbCo2.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'climate_sensor', climate_sensor_layout: 'switchbot_co2',
   state_entity: 'sensor.w_state', co2_entity: 'sensor.w_state' });
 sbCo2._hass = hassIn('en');
 sbCo2.connectedCallback();
@@ -186,12 +186,12 @@ check('dessin absent : la carte garde son texte', /Idle|Ready|Standby/.test(mark
 
 // ── Editor ───────────────────────────────────────────────────────────────────
 await Card.getConfigElement();
-check('l editeur est charge a la premiere edition', registry.has('ha-appliance-card-editor'), true);
-const Editor = registry.get('ha-appliance-card-editor');
+check('l editeur est charge a la premiere edition', registry.has('aeb-ha-appliance-card-editor'), true);
+const Editor = registry.get('aeb-ha-appliance-card-editor');
 const ed = new Editor();
 let thrown = null;
 try {
-  ed.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'washer', state_entity: 'sensor.w_state' });
+  ed.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'washer', state_entity: 'sensor.w_state' });
   ed.hass = hassIn('fr');
   ed._build();
 } catch (e) {
@@ -205,7 +205,7 @@ check('l editeur trouve tout ce qu il prend a la carte', thrown && String(thrown
   for (const type of ['printer_3d', 'fingerbot', 'lamp', 'cover', 'robot', 'screen', 'hrv', 'speaker', 'oven', 'fridge', 'thermostat', 'irrigation', 'mailbox', 'console', 'pellet_grill', 'detector', 'climate_sensor']) {
     try {
       const e2 = new Editor();
-      e2.setConfig({ type: 'custom:ha-appliance-card', appliance_type: type, state_entity: 'sensor.w_state' });
+      e2.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: type, state_entity: 'sensor.w_state' });
       e2.hass = hassIn('fr');
       e2._build();
     } catch (e) { broken.push(`${type}: ${e.message}`); }

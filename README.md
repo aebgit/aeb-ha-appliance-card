@@ -345,13 +345,13 @@ Click a family to see its appliances at work. The drawings are shown with `illus
 ### HACS
 
 1. In HACS, search for **HA Appliance Card** and install it.
-2. Add a `custom:ha-appliance-card` card to your dashboard.
+2. Add a `custom:aeb-ha-appliance-card` card to your dashboard.
 
 ### Manually
 
 1. Download every file of the [latest release](https://github.com/ADNPolymerase/ha-appliance-card/releases/latest) (`ha-appliance-card.js`, its editor, its drawings and its language files) and drop them together in `config/www/`. Without the language files the card speaks English, and without a drawing's file the card shows no drawing.
 2. Add the resource `/local/ha-appliance-card.js`, type **JavaScript module**, under **Settings > Dashboards > Resources**.
-3. Add a `custom:ha-appliance-card` card. A manual install has to be repeated at every release.
+3. Add a `custom:aeb-ha-appliance-card` card. A manual install has to be repeated at every release.
 
 ## Visual editor
 
@@ -502,7 +502,7 @@ Two models are drawn. The iron alone, after a classic steam iron, and the steam 
 `left_on_after` is the reason the plug is there. Past that many minutes switched on, heating or ready, the state line reads *Left on*, in red, small flames lick the soleplate and the steam turns to black smoke:
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: iron
 iron_layout: generator
 state_entity: switch.iron_plug
@@ -521,7 +521,7 @@ The card shows the alert; turning the iron off is an automation's job, on the sa
 Read from its smart plug: *Off* at `power_on_threshold` or below (10 W by default), *Cool air* while only the fan runs, *Hot air* from `heat_threshold` (300 W by default). The air leaves the nozzle, blue when cool, orange when hot, and harder on the high setting (from 1200 W). Without a meter, its switch only says *On* or *Off*. Two models: a classic dryer and a ring dryer.
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: hair_dryer
 hair_dryer_layout: ring
 state_entity: switch.hair_dryer_plug
@@ -531,7 +531,7 @@ power_entity: sensor.hair_dryer_plug_power
 A hair straightener is a third model (`hair_dryer_layout: straightener`, or a name such as *straightener*, *flat iron*, *lisseur*): *Heating* until `temperature_entity` reaches `straightener_ready_temperature` (150 °C by default), then *Ready*; without a temperature, only *On*. Heat rises from the plates, more of it as they get hotter. An *On for* line shows how long it has been on, flagged after 30 minutes.
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: hair_dryer
 hair_dryer_layout: straightener
 state_entity: switch.straightener_plug
@@ -618,7 +618,7 @@ phase_entity: sensor.washer_dryer_program_phase
 | `dispensing_entity` / `dispense_mode_entity` / `refill_entity` | water dispenser | What a plug cannot see: water being poured (a binary sensor, a switch or a flow above 0), still, cold or sparkling (a select or sensor, read in any language), and the tank refilling. |
 | `water_total_entity` / `co2_cylinder_entity` / `maintenance_entity` | water dispenser | Lines: the water dispensed, the CO2 cylinder (a percentage, low from 15 %, or a sensor saying low or empty) and maintenance due. `filter_life_entity` adds the filter, low from 10 %. Any of them low puts an alert on the drawing. |
 | `heat_threshold` | kitchen robot | Power from which it cooks (600 W by default). Below it, it only mixes. |
-| `coffee_layout` | coffee machine | `silver` (default, a bean-to-cup machine in the appliance's colour, its tank on the side) \| `black` (black with a chrome front and a round screen). |
+| `coffee_layout` | coffee machine | `silver` (default, a bean-to-cup machine in the appliance's colour, its tank on the side) \| `black` (black with a chrome front and a round screen) \| `drip` (a filter machine with a glass jug on its hotplate, in the appliance's colour, which fills for one or two cups and steams while it keeps warm). |
 | `toaster_layout` | toaster | `two` (default, two slots) \| `four` (four slots, two levers) \| `long` (one long slot for two slices end to end). |
 | `zone_power` | cooktop | On a smart plug alone, what one zone draws at full power (1500 W by default): the meter is spread over as many zones as it takes, each with a level from 1 to 9. |
 | `meat_probe_entity` / `meat_probe_target_entity` | oven | The meat probe and its target, as one line. |
@@ -638,7 +638,7 @@ phase_entity: sensor.washer_dryer_program_phase
 Read from its smart plug, like the iron: *Standby*, *Toasting* while it draws, then *Toast ready* for five minutes once the slices pop up. Toasting, the slots glow and the heat rises above them, and the lever is down. Three models: two slots, four slots and a long slot.
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: toaster
 toaster_layout: four
 state_entity: switch.toaster_plug
@@ -654,7 +654,7 @@ power_on_threshold: 30
 The screen shows the temperature while the fryer heats up or keeps the food warm, and the time left while it cooks. The heat rises above it and the seam over the basket glows; a basket pulled out comes forward, and one to shake wobbles. Through the window the fries toss in the heat, and on a dual fryer each basket shows its own state. Philips HomeID:
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 state_entity: sensor.airfryer_status
 fryer_layout: window
 remaining_time_entity: sensor.airfryer_time_remaining
@@ -673,7 +673,7 @@ An entity named after an air fryer (or Cosori's `cook_status`) is recognised on 
 `appliance_type: pellet_grill`, display only (#101). Four shapes, drawn from the makers' photographs: the grill temperature is written large on the body (orange while it climbs, green at the setpoint), the controller shows the setpoint, the probe has its own badge with a gauge towards its target, the seam of the lid glows while it heats, smoke rises from the back, thicker in Super Smoke, and the window in the hopper shows the pellets left.
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: pellet_grill
 state_entity: climate.traeger_climate
 grill_state_entity: sensor.traeger_grill_state
@@ -798,7 +798,7 @@ Any `climate` entity that heats: a thermostat on the wall, a radiator valve, a b
 Four drawings, picked by `thermostat_layout` or by the name: a white square, a round one with its steel ring that turns orange while it heats, black glass, and a radiator valve seen close up, its head standing out from the radiator, the radiator warming while it heats. A thermostat makes no heat, so only the valve's radiator gives some off.
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: thermostat
 state_entity: climate.bedroom_trv
 thermostat_layout: valve
@@ -807,7 +807,7 @@ thermostat_layout: valve
 On a boiler, `thermostat_entity` draws its room thermostat on the wall beside it:
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: boiler
 state_entity: sensor.boiler_display_code
 temperature_entity: sensor.boiler_flow_temperature
@@ -824,7 +824,7 @@ A stove says more than on and off: it lights, burns, modulates, rests in eco onc
 With the integration in Home Assistant itself, Palazzetti:
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: pellet_stove
 state_entity: climate.stove
 phase_entity: sensor.stove_status
@@ -843,7 +843,7 @@ The editor fills most of it from the stove's own entities, on Agua IOT (Extrafla
 A split's indoor unit, with its mode's symbol and the setpoint on its screen. The air leaves as far down and as far to the side as the vanes point, faster with the fan, and swings with them; drying, the water goes back up into the unit, and defrosting, frost covers it. Panasonic Comfort Cloud:
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 state_entity: climate.living_room
 vane_vertical_entity: select.living_room_vertical_swing
 vane_horizontal_entity: select.living_room_horizontal_swing
@@ -863,7 +863,7 @@ A dehumidifier shows the humidity on its screen and the water it has taken in it
 All three work on a smart plug alone: above `power_on_threshold` they dry or heat, below it they rest while the plug is on and read *Off* once it is switched off.
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: space_heater
 heater_layout: oil
 state_entity: switch.heater_plug
@@ -881,7 +881,7 @@ The air a purifier or a fan blows is drawn as dashed lines: blue, orange while i
 A fan comes on a stand, on a desk or on the ceiling. Its natural wind blows in gusts, the blades speeding up and slowing down. A ceiling fan draws the air up in summer and sends the warm air back down in winter, and its light shows as a globe under the motor.
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: air_purifier
 purifier_layout: ring
 state_entity: fan.living_room_purifier
@@ -891,7 +891,7 @@ heater_entity: climate.living_room_purifier
 ```
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: fan
 fan_layout: ceiling
 state_entity: fan.bedroom_ceiling
@@ -946,7 +946,7 @@ A buffer tank (`storage_tank`) fills with the colour of its layers, blue when co
 | `temperature_entity` / `last_fire_entity` | wood stove | The room, and the last fire from a timestamp. |
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: water_pump
 pump_layout: circulator
 circulator_model: grundfos
@@ -961,7 +961,7 @@ fault_entity: binary_sensor.alpha_fault
 ```
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: storage_tank
 state_entity: sensor.buffer_top
 temperature_entities:
@@ -978,7 +978,7 @@ consumers:
 ```
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: wood_stove
 state_entity: sensor.stove_temperature
 temperature_scale: 0.01
@@ -1001,7 +1001,7 @@ valve_entity: cover.stove_mixer
 A gas fireplace (`gas_fireplace`), IntelliFire or the like, burns behind its glass, its flames as tall as the flame setting, blue at the root. Its fan, its lights and its pilot light each run on their own: the fan blows warm air out of the louvre, the lights warm the firebox, the pilot keeps a small blue flame while the fire is out. An IntelliFire entity is recognised by its name and its siblings are filled in. A room temperature of 0 °C (32 °F) is IntelliFire saying the remote has no probe: that line is left out.
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: gas_fireplace
 state_entity: switch.intellifire_flame
 flame_entity: binary_sensor.intellifire_flame
@@ -1061,7 +1061,7 @@ pilot_entity: switch.intellifire_pilot_light
 A sand filter with its multiport valve and its gauge, the pump with its clear strainer lid, the pipes and the pool. Its `state_entity` is the pump, a switch or a binary sensor: *Filtering* while it runs, the water flowing in the pipes, a jet turning in the strainer and the needle up; *Off* at rest. With a chlorine pump, *Chlorine injection* while it doses. *Backwash* sends the dirty water to the drain, *Frost protection* frosts the pipes, and an alert or a pressure too high is an *Error*. The light, the water, the air, the pH, the RedOx, the time filtered today, the pressure and the pump's mode are each optional. A smart plug's meter alone is enough.
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: pool_pump
 state_entity: binary_sensor.pool_pump
 light_entity: switch.pool_light
@@ -1075,7 +1075,7 @@ chlorine_pump_entity: binary_sensor.pool_chlorine_pump
 The pool itself, `pool_layout: basin`: the spots shine in the water at night, the cover winds onto its roller, the shower runs while its valve is open, and in winter (`winter_entity`) the cover stays shut under its tarp with snow on it, the shower closed. pH and RedOx turn green or red against their range.
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: pool_pump
 pool_layout: basin
 state_entity: switch.pool_pump
@@ -1098,14 +1098,14 @@ winter_entity: input_boolean.pool_winter
 Each is read from its own entity, a thermostat's action or a smart plug's power with `power_on_threshold`, and each shows its reading on a display drawn large enough to read.
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: water_pump
 state_entity: switch.booster
 pressure_entity: sensor.booster_pressure
 ```
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: water_pump
 pump_layout: sump
 state_entity: switch.sump_pump
@@ -1115,7 +1115,7 @@ high_level_entity: binary_sensor.sump_high_level
 ```
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: spa
 state_entity: climate.spa
 bubbles_entity: switch.spa_bubbles
@@ -1123,14 +1123,14 @@ light_entity: light.spa
 ```
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: meter
 state_entity: sensor.linky_papp
 tariff_entity: sensor.linky_ptec
 ```
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: christmas_tree
 state_entity: switch.christmas_tree
 tree_palette: red_gold
@@ -1139,7 +1139,7 @@ tree_palette: red_gold
 An extract-only ventilation with two speeds: the stop switch is the state, the speed switch picks low or high.
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: hrv
 hrv_layout: single
 state_entity: switch.vmc_power
@@ -1149,7 +1149,7 @@ high_speed_entity: switch.vmc_speed
 A dual-flow unit run by three relays, one boolean per speed, read on its power meter (#78):
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: hrv
 state_entity: sensor.vmc_power
 speed_entities:
@@ -1161,7 +1161,7 @@ speed_entities:
 A sump pump on a smart plug left on:
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: water_pump
 pump_layout: sump
 state_entity: switch.sump_plug
@@ -1172,7 +1172,7 @@ power_on_threshold: 20
 An electric ride on its charger (#72): the plug is enough. Above 40 W it is *Charging* (the current runs from the charger to the ride, the charger's light pulses red), below it *Charged* (green light), and *Unplugged* when the plug is off, the ride greyed out and the cable on the floor. The threshold is set with `power_on_threshold`.
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: mobility
 mobility_layout: offroad
 state_entity: switch.workshop_plug
@@ -1185,7 +1185,7 @@ A battery charger on a smart plug (HACF #209): above 15 W it is *Charging*, the 
 A Victron Blue Smart IP65 is drawn as itself, found by its name or with `charger_model: victron`. Give its *Charge state* sensor (Victron BLE) as `state_entity`, or as `charge_stage_entity` beside a plug: bulk and absorption are *Charging*, float and storage *Maintaining*, a fault is an error, and the light of the stage is lit on the charger as on the real one.
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: mobility
 mobility_layout: charger
 charger_target: motorcycle
@@ -1201,7 +1201,7 @@ power_entity: sensor.charger_plug_power
 A canister vacuum on a smart plug is a `canister_vacuum`: *Off*, *Ready* while its plug is on, *Vacuuming* above 50 W, the dust drawn into its floor head. `vacuum_color` draws its body `red` (the default) \| `black` \| `white` \| `grey` \| `blue` \| `yellow`.
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: canister_vacuum
 state_entity: switch.vacuum_plug
 power_entity: sensor.vacuum_plug_power
@@ -1258,7 +1258,7 @@ power_entity: sensor.vacuum_plug_power
 Read from Home Assistant's own `vacuum` or `lawn_mower` entity: *Cleaning*, *Mopping* or *Mowing*, *Returning to base*, *Paused*, *Stopped*, *Charging* then *Docked* once full, *Error*. The robot leaves its base and goes back and forth over its floor, a rug, tiles or a lawn whose grass is cut under the mower, and its ring takes the colour of its state. A detailed status says more: the station emptying the bin, washing or drying the mop, *Edge cutting*, *Rain delay*. A full bin or an empty tank turns it orange; an error makes it smoke, with an anger mark. Its lines give the battery, the water tank and the error's text.
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 state_entity: lawn_mower.landroid
 robot_status_entity: sensor.landroid_status
 battery_entity: sensor.landroid_battery
@@ -1269,7 +1269,7 @@ robot_shelter: true
 A stick vacuum or a floor washer is read from the plug its dock or station is on, and the cable runs with current while it charges. A floor washer's own integration (Tineco) says more: off the base while in use, *Self-cleaning* with bubbles in the station, a full dirty water tank, an empty clean one, a tangled brush as an *Error*.
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: robot
 robot_layout: floor_washer
 state_entity: sensor.tineco_vacuum_status
@@ -1317,7 +1317,7 @@ A feeder is read rather than run: no cycle, no programme, no door. Its state is 
 The control is the interesting part, because a feeder rarely has a button. This one dispenses from a list set to `START`, over Zigbee2MQTT:
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: pet_feeder
 start_entity: select.feeder_feed
 portions_today_entity: sensor.feeder_portions_per_day
@@ -1330,7 +1330,7 @@ schedule_entity: sensor.feeder_schedule
 The option is not written down: a list whose only real option is `START` has nothing to ask. This one dispenses from a script instead, and counts its meals with a `history_stats` helper:
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: pet_feeder
 start_entity: script.feed_the_cat
 portions_today_entity: sensor.feeder_meals_today
@@ -1378,7 +1378,7 @@ level_max: 3
 A fountain runs all day, so like a feeder it is read rather than run. While the pump runs the water wells up in a dome over the outlet, rings spread across the steel plate and drops spray off its edges, from a switch or the plug the fountain sits on. What it says otherwise is what needs a hand: the water first, then the filter, then the pump, each taking the state line and the light ring under the plate over, orange with a filter badge for the filter and the pump, red and blinking with a warning badge for the water.
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: pet_fountain
 state_entity: switch.fountain_power
 filter_life_entity: sensor.fountain_filter_days
@@ -1459,7 +1459,7 @@ The pump's state is read in the words of the fountain integrations, so a mode wo
 Solar panels on their frame on the ground, or on the roof of a house. In production a gleam runs over the cells and the energy runs down the cable to the inverter, faster when the sun is strong; with little power a few clouds pass, and at night the moon and the stars are up. The power and the energy of the day are shown as lines.
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: solar
 power_entity: sensor.solar_power
 energy_today_entity: sensor.solar_energy_today
@@ -1470,7 +1470,7 @@ solar_layout: roof
 A home battery on the wall, a portable station, or one of EcoFlow's home batteries (STREAM, STREAM Ultra X, STREAM 5000, PowerOcean), whose light strip shows the level. Its gauge fills with its level, the energy comes in green while it charges and goes out orange while it discharges, and the screen shows the percentage. The reserve is a dashed line on the gauge, and with `battery_capacity` the lines say how long until full or until the reserve. `illustration_color` paints its casing.
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: home_battery
 battery_entity: sensor.delta_pro_battery_level
 charge_power_entity: sensor.delta_pro_total_in_power
@@ -1488,7 +1488,7 @@ battery_layout: station
 A UPS between the wall socket and the box it protects, with its screen, its three lights and its battery gauge. Its `state_entity` is NUT's status sensor, the one that reads `OL`, `OB DISCHRG` or `OL CHRG`, or the integration's text sensor (*Online*, *On Battery*): *On mains* with the energy flowing from the wall through the UPS, *charging* while it fills its battery; *On battery* once the mains is gone, the wall crossed out, the UPS beeping and its screen counting the time left; *Bypass* and *Off*. `LB` or a low charge on battery, `OVER` or a load of 100 %, and `RB` raise *Battery low*, *Overload* and *Replace battery*. The battery, the runtime, the load and the input voltage are lines. Home Assistant's NUT integration leaves `battery.runtime` disabled: enable it to get the time left.
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: ups
 state_entity: sensor.ups_status
 battery_entity: sensor.ups_battery_charge
@@ -1534,7 +1534,7 @@ Home Assistant's own `unavailable` and `unknown` read *Offline*. A charger that 
 The Webasto Next, with the [Modbus integration](https://github.com/tomwellnitz/Webasto-Next-Modbus):
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: ev_charger
 state_entity: sensor.webasto_next_charge_point_state
 vehicle_entity: sensor.webasto_next_cable_state
@@ -1548,7 +1548,7 @@ stop_entity: button.webasto_next_stop_charging
 A box with no status, from its plug and its meter: no car reads *No vehicle*, a car with the power above `power_on_threshold` *Charging*, a car without it *Plugged in*.
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: ev_charger
 vehicle_entity: binary_sensor.wallbox_plug
 power_entity: sensor.wallbox_power
@@ -1558,7 +1558,7 @@ power_on_threshold: 500
 A charger that reports the control pilot's letters of IEC 61851 is read through `state_map`, since a bare letter could mean anything on another entity:
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: ev_charger
 state_entity: sensor.wallbox_cp_state
 state_map:
@@ -1590,7 +1590,7 @@ A car giving energy back discharges whatever the status calls it, since OCPP rep
 An OCPP wallbox that can discharge, and a Wallbox Quasar:
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: ev_charger
 state_entity: sensor.wallbox_status_connector
 power_entity: sensor.wallbox_power_active_import
@@ -1598,7 +1598,7 @@ discharge_power_entity: sensor.wallbox_power_active_export
 ```
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: ev_charger
 state_entity: sensor.wallbox_quasar_status_description
 power_entity: sensor.wallbox_quasar_charging_power
@@ -1679,7 +1679,7 @@ Read from its smart plug: *Off* at 0 W (half a watt still counts as nothing), *S
 A wall tablet that shows a dashboard has three models of its own: flat on its mount, in a wooden frame, or upright with a light bar. Its screen switch, or the light Kiosk Satellite gives for it, says *Dashboard* or *Screen off*, its screensaver *Screensaver* with a clock on the glass. Its cable only hangs from it while it charges, its front camera lights when it sees someone, and its battery sits in a corner. Its screenshot, given as a camera, replaces the drawn dashboard. Buttons for the screen, the screensaver, a reload of the page and a restart of the app show for the entities given.
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: screen
 screen_layout: tv_wall
 state_entity: switch.tv_plug
@@ -1690,7 +1690,7 @@ media2_entity: media_player.apple_tv
 ```
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: screen
 screen_layout: tablet_frame
 name: Hall tablet
@@ -1714,7 +1714,7 @@ Read from whatever it reports. Its `state_entity`, a ping, a router's tracker or
 <img src="https://raw.githubusercontent.com/ADNPolymerase/ha-appliance-card/main/docs/family-network-models.gif" alt="Switches of 8 to 32 ports and NAS of 1 to 8 bays">
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: network
 network_layout: nas
 state_entity: device_tracker.nas
@@ -1760,7 +1760,7 @@ The tools of HACF #264 have their own threshold when `power_on_threshold` is lef
 | `tool_progress_entity` | CNC | The job's progress in %: a line, and the part carved that far. |
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: workshop_tool
 tool_layout: table_saw
 state_entity: switch.table_saw_plug
@@ -1877,11 +1877,11 @@ power_entity: sensor.table_saw_plug_power
 | `fabric_stripes` | cover | Awning: a striped fabric (default) or a plain one (`false`). |
 | `cover_wall` | cover | `false` draws the cover without the wall, the facade or the terrace behind it, straight on the card's background. Default `true`. |
 | `cover_drag` | cover | A shutter, a blind, venetian slats, an awning or a curtain that takes a position can be dragged on its drawing: up and down, or across for a curtain; let go, the cover goes there (#155). `false` turns it off. Not on a pergola. |
-| `illustration_image` | cover, detector, washer, dryer, screen, lamp | Your own photo in place of the drawing: a path such as `/local/shutter.jpg` (a file in `/config/www/`), a web address, or a photo uploaded from the editor (*Upload a photo*, stored by Home Assistant). Take it from the front, the cover open, the door shut, the garage door or gate open (it is drawn over the photo, as the shutter's apron is), the washer off with its door shut, the screen off, the lamp off. |
+| `illustration_image` | cover, detector, washer, dryer, screen, lamp, coffee | Your own photo in place of the drawing: a path such as `/local/shutter.jpg` (a file in `/config/www/`), a web address, or a photo uploaded from the editor (*Upload a photo*, stored by Home Assistant). Take it from the front, the cover open, the door shut, the garage door or gate open (it is drawn over the photo, as the shutter's apron is), the washer off with its door shut, the screen off, the lamp off, the coffee machine off with its jug empty (a cut-out PNG or SVG stands on the card without a tile). |
 | `illustration_image_open` | detector (door, window, gate, garage), cover (roller shutter, blind) | A second photo, taken open, the other one being taken shut: your own gate, cut from the first at `illustration_area`, slides, swings or rises over the second, in place of the drawn one; your own roller shutter or blind comes down over the second to its position, its apron cut from the first. Take both from the same place, framed the same. |
-| `illustration_image_crop` | cover, detector, washer, dryer, screen, lamp | The part of the photo shown, `[x, y, width, height]` in % of the photo, shaped like the drawing. Left out, the photo fills the drawing from its middle. The editor writes it as you drag and zoom the photo. |
-| `illustration_image_ratio` | cover, detector, washer, dryer, screen, lamp | The shape of the photo, width over height: `8/9` (the drawing's, the default), `1/1`, `4/3`, `16/9`, `5/2`, or a number like `1.9`, up to `3.2`. A photo taken across, of a gate for instance, then shows whole, up to 240 px wide. The editor takes the photo's own when you upload it. |
-| `illustration_area` | cover, detector, washer, dryer, screen, lamp | Where it moves over the photo, `[x, y, width, height]` in % of the drawing: the window, for a cover's apron, fabric or slats to come down in it to its position; the door, window, garage door or gate, which opens there as the real one does (swinging, sliding, rising; a garage door or a gate is drawn there, closing and opening over the photo); the porthole, where the drum is drawn and turns while it runs; the screen, where its picture shows; the bulb of a lamp, where its light glows in its colour, dimmed with it, and washes the whole photo. Up to four, as a list of lists: a window seen from inside, one per pane, keeps its middle post in front of the shutter. The editor writes it as you move the dashed frames (*Add an area* splits the first one in two). |
+| `illustration_image_crop` | cover, detector, washer, dryer, screen, lamp, coffee | The part of the photo shown, `[x, y, width, height]` in % of the photo, shaped like the drawing. Left out, the photo fills the drawing from its middle. The editor writes it as you drag and zoom the photo. |
+| `illustration_image_ratio` | cover, detector, washer, dryer, screen, lamp, coffee | The shape of the photo, width over height: `8/9` (the drawing's, the default), `1/1`, `4/3`, `16/9`, `5/2`, or a number like `1.9`, up to `3.2`. A photo taken across, of a gate for instance, then shows whole, up to 240 px wide. The editor takes the photo's own when you upload it. |
+| `illustration_area` | cover, detector, washer, dryer, screen, lamp, coffee | Where it moves over the photo, `[x, y, width, height]` in % of the drawing: the window, for a cover's apron, fabric or slats to come down in it to its position; the door, window, garage door or gate, which opens there as the real one does (swinging, sliding, rising; a garage door or a gate is drawn there, closing and opening over the photo); the porthole, where the drum is drawn and turns while it runs; the screen, where its picture shows; the bulb of a lamp, where its light glows in its colour, dimmed with it, and washes the whole photo; the jug or cup of a coffee machine, which the coffee fills. Up to four, as a list of lists: a window seen from inside, one per pane, keeps its middle post in front of the shutter. The editor writes it as you move the dashed frames (*Add an area* splits the first one in two). |
 | `light_entity` | speaker | The LED strip over a record player (`speaker_layout: turntable`): the turntable is drawn on a tray pulled out of its cupboard, the strip lighting the niche in its colour. Or the *LED Ring* of a Voice PE (`speaker_layout: voice_pe`), drawn in its colour. A line and a button. |
 | `light_entity` | cover | The light under a pergola: while it is on, a glow comes down from under the beams and lights the terrace, in the bulb's colour; under an adjustable bed, it lights the floor. A line and a button. |
 | `foot_entity` / `massage_entity` | cover (bed) | An adjustable bed's foot section, a second `cover` or a `number` in %, raising its knee; its massage, a switch, a select or a number, the mattress humming while it runs. Each is a line. |
@@ -1919,7 +1919,7 @@ power_entity: sensor.table_saw_plug_power
 | `sound_entity` / `sound_volume_entity` | lamp | A white noise or a sound, as a menu (`select`) or a button (`switch`), and the slider of its volume (`number`). |
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: cover
 cover_layout: desk
 state_entity: cover.standing_desk
@@ -1939,7 +1939,7 @@ cover_buttons: both
 A glass bathroom scale with its screen. Its `state_entity` is the weight sensor (Withings, Xiaomi, Eufy, a template...): the screen shows the last weight and glows for an hour after a weighing, and the state line says when it was (*Weighed 07:42*, or the date). With a goal, from a sensor (`weight_goal_entity`) or a number (`weight_goal`), the line gives what is left to lose or to gain, and within half a unit the screen turns green with a tick: *Goal reached*. Fat, muscle and bone are lines. A weight sensor in kg, lb or st, or a name that says scale or Withings, picks the type on its own.
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: scale
 state_entity: sensor.withings_weight
 weight_goal_entity: sensor.withings_weight_goal
@@ -1956,7 +1956,7 @@ bone_mass_entity: sensor.withings_bone_mass
 A camera's state, not its picture: Home Assistant has cards for that. Its `state_entity` is the camera entity: *Idle*, *Streaming*, *Recording* and *Off* come from it, *Motion detected* from a motion sensor, and *Offline* from a connectivity sensor that is off. Its shape is found from the name and the brand: a pan and tilt indoor camera, a Netatmo Welcome tube, an outdoor battery camera like an Arlo on its wall bracket, a dome, a video doorbell, a dual-lens TrackMix, and four intercoms (a door station with or without its camera, the handset and the video monitor inside).
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 state_entity: camera.aarlo_camera_avant
 motion_entity: binary_sensor.aarlo_motion_camera_avant
 connectivity_entity: binary_sensor.aarlo_connected_camera_avant
@@ -1970,7 +1970,7 @@ connectivity_entity: binary_sensor.aarlo_connected_camera_avant
 Its `state_entity` is the light: *On* or *Off*, and on, its brightness, its colour temperature and its effect in the lines. The drawing takes the light's colour and dims down to a quarter with its brightness; an effect turns the hue of a strip's segments or of the panels. A switch or a helper works too, drawn in a warm white, and the card's button switches the lamp on and off. Over fifty shapes, found from the name or picked with `lamp_layout`. A star or galaxy projector (`star_projector`, `star_ball`, `star_drum`, `star_astronaut`) turns the drawing into a dark room with its nebula on the ceiling, in the light's colour, or in several colours during an effect; its brightness is a slider and its effects a menu.
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 state_entity: light.bedside_lamp
 lamp_layout: bedside
 ```
@@ -1983,7 +1983,7 @@ lamp_layout: bedside
 A mailbox's `state_entity` is its mail indicator (a binary sensor, a helper) or its counter: *Empty*, *Mail* with the count, *Front door open* and *Back door open* from the contacts on its doors. Up to twelve letters are drawn in the pile; a new one comes in through the slot when the count goes up. Two shapes: through the wall, the street on the left or on the right, and a classic box on its post. [ha-smart-mailbox](https://github.com/danyial/ha-smart-mailbox) gives all four entities.
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 state_entity: binary_sensor.mailbox_mail
 mail_count_entity: sensor.mailbox_delivery_counter
 front_door_entity: binary_sensor.mailbox_flap
@@ -1993,7 +1993,7 @@ back_door_entity: binary_sensor.mailbox_door
 A doorbell is a camera with its button in `ring_entity`:
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 state_entity: camera.front_door
 ring_entity: binary_sensor.front_door_visitor
 motion_entity: binary_sensor.front_door_motion
@@ -2002,7 +2002,7 @@ motion_entity: binary_sensor.front_door_motion
 An intercom without a camera may be nothing but its button, as the state entity: *Ringing* while it is on, the call button's ring beating.
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: camera
 camera_layout: intercom
 state_entity: binary_sensor.intercom_ring
@@ -2017,7 +2017,7 @@ door_release_entity: button.intercom_open_door
 A sprinkler waters while its switch or valve is on, and waits for the weather when its rain delay is set:
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: irrigation
 state_entity: switch.front_lawn
 remaining_time_entity: sensor.front_lawn_time_left
@@ -2028,7 +2028,7 @@ soil_moisture_entity: sensor.lawn_moisture
 A Litter-Robot reads its own status codes:
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: litter_box
 state_entity: sensor.litter_robot_status
 waste_drawer_entity: sensor.litter_robot_waste_drawer
@@ -2038,7 +2038,7 @@ pet_weight_entity: sensor.litter_robot_pet_weight
 A detector is a binary sensor, its device class picks the drawing:
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: detector
 state_entity: binary_sensor.kitchen_leak
 battery_entity: sensor.kitchen_leak_battery
@@ -2047,7 +2047,7 @@ battery_entity: sensor.kitchen_leak_battery
 A combined smoke and CO alarm, e.g. a Nest Protect, is one card: the smoke sensor as its state, the CO one in `co_entity`:
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: detector
 name: Nest Protect
 state_entity: binary_sensor.hallway_nest_protect_smoke_status
@@ -2058,14 +2058,14 @@ battery_entity: sensor.hallway_nest_protect_battery_level
 A game console on PlayStation Network, or a Switch with its parental control's play time:
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: console
 state_entity: media_player.playstation_5
 game_entity: sensor.my_psn_now_playing
 ```
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: console
 console_layout: switch
 state_entity: switch.switch_plug
@@ -2077,7 +2077,7 @@ playtime_left_entity: sensor.switch_screen_time_remaining
 An arcade cabinet is a `console` drawn as a bartop or a full-size cabinet. With Recalbox, the game being played shows on its screen; in a game the sticks move a little and buttons go down now and then:
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: console
 console_layout: arcade_bartop
 state_entity: switch.recalbox
@@ -2092,7 +2092,7 @@ arcade_p2_color: blue
 A virtual pinball cabinet (`console_layout: pincab`, or a name such as *pincab*, *pinball*, *flipper*, *PinUP Popper*) is drawn three quarters from the front, its legs on the floor. On its plug or a ping it is in its menu, lights chasing and *PRESS START* on the score display; with the table being played in `game_entity`, the ball runs, the flippers strike and the score counts, and `image_entity` puts the table's backglass on the top screen:
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: console
 console_layout: pincab
 state_entity: binary_sensor.pincab_ping
@@ -2105,13 +2105,13 @@ arcade_color: purple
 A streaming box is a media player, an Apple TV here, read from its device even when it is named after its room; or a set-top box on a smart plug:
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: streamer
 state_entity: media_player.living_room
 ```
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: streamer
 streamer_layout: decoder
 state_entity: switch.tv_box_plug
@@ -2121,7 +2121,7 @@ power_entity: sensor.tv_box_plug_power
 A temperature sensor shows its temperature as its state; on the models without a screen the thermometer fills up and changes colour:
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: climate_sensor
 state_entity: sensor.salon_temperature
 humidity_entity: sensor.salon_humidity
@@ -2132,7 +2132,7 @@ climate_sensor_layout: lcd_stand
 A CO₂ monitor (Aranet4, AirGradient, Netatmo) turns green, orange or red against its thresholds:
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: climate_sensor
 state_entity: sensor.office_co2
 temperature_entity: sensor.office_temperature
@@ -2145,7 +2145,7 @@ co2_alert: 1500
 A roller shutter, a blind or a pergola is a `cover`:
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: cover
 state_entity: cover.living_room
 cover_layout: shutter
@@ -2155,7 +2155,7 @@ cover_color: anthracite
 A bioclimatic pergola and its light:
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: cover
 state_entity: cover.pergola
 cover_layout: pergola
@@ -2165,7 +2165,7 @@ light_entity: light.pergola
 Your own photo instead of the drawing, the shutter coming down over its window. In the editor, *Upload a photo*, drag it to frame it, then put the dashed frame over the window:
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: cover
 state_entity: cover.living_room
 illustration_image: /local/living_room_shutter.jpg
@@ -2177,7 +2177,7 @@ illustration_area: [[10, 6, 38.5, 73], [55.4, 6, 35.3, 73]]
 Your own gate sliding, with two photos taken from the same place, in their own shape:
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: detector
 state_entity: binary_sensor.gate
 door_style: sliding_gate
@@ -2200,7 +2200,7 @@ A finger bot, the small box that presses a button it is stuck beside, is a `fing
 The editor fills in the mode, the positions, the hold time, the switches and the battery from the bot's own device. A Fingerbot Plus on Zigbee2MQTT, charged by a plug:
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: fingerbot
 name: Gate remote
 state_entity: switch.fingerbot_gate
@@ -2218,7 +2218,7 @@ power_entity: sensor.fingerbot_plug_power
 A SwitchBot Bot, black:
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: fingerbot
 state_entity: switch.bot_7c1a
 fingerbot_color: black
@@ -2227,7 +2227,7 @@ fingerbot_color: black
 A speaker is a media player:
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: speaker
 speaker_layout: sonos_one
 state_entity: media_player.living_room
@@ -2236,7 +2236,7 @@ state_entity: media_player.living_room
 A white HomePod, or a Bose read in its name: `media_player.wave_soundtouch` draws the Wave SoundTouch with no `speaker_layout`.
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: speaker
 speaker_layout: smart
 speaker_color: white
@@ -2246,7 +2246,7 @@ state_entity: media_player.kitchen
 A motorised shut-off valve is a `valve`. The motor sits on a quarter-turn ball valve and turns its handle: open, the handle lies along the pipe and the water or gas runs through; closed, it points across and the flow stops at the valve. It swings while it turns, and a valve seen as a switch plays its quarter turn once after it changed. The **Aqara Valve Controller T1** comes in through [Zigbee2MQTT](https://www.zigbee2mqtt.io/devices/VC-X01D.html) or ZHA as a `switch` (on is open), the **Tuya** capsule as a `switch` or a `valve`. A Home Assistant `valve` entity is read as it is, `opening` and `closing` included. A leak sensor next to it makes it the alarm:
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: valve
 state_entity: switch.water_main
 battery_entity: sensor.water_main_battery
@@ -2257,7 +2257,7 @@ valve_handle_color: blue
 A wall drying rack with a contact sensor on it is a `drying_rack`: open, it is unfolded with laundry drying on it; closed, it is folded back against the wall. It unfolds and folds on the card as its sensor changes. Its battery is a line.
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: drying_rack
 rack_layout: accordion
 rack_color: wood
@@ -2270,7 +2270,7 @@ A power strip with a switch per socket is a `power_strip`: each socket's ring li
 A smart plug that is not given to one appliance (a lamp one day, a heater the next) is a `power_strip` too, drawn as the plug alone with `strip_layout: plug`: its ring lights green, yellow from 1000 W and red from 2000 W, glows while it draws power, and a tap on it switches it; what it draws is a line under the drawing. A switch named as a plug that nothing else claims (*Prise bureau*, *Smart plug salon*) is found as one by itself.
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: power_strip
 strip_layout: shelly
 state_entity: switch.workshop_strip_printer
@@ -2287,7 +2287,7 @@ usb_entity: switch.workshop_strip_usb
 A barrel bar (HACF #200) is a `lamp` drawn as a wine barrel made into a bar, read from the light inside: *Open* when it is on, the lit shelf showing glasses, a carafe and a shaker above, bottles below, in the light's colour; *Closed* when it is off, a plain curtain over the opening. A jukebox is a `speaker`: its keys pulse and a red frame hops along the title cards while it plays. A record player (HACF #263) is a `speaker` with `speaker_layout: turntable`, or read in its name (turntable, vinyl, Plattenspieler...): when it starts, its dust cover opens, the tone arm swings over and lowers onto the record, which spins; when it stops, the arm goes back to its rest and the cover closes.
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: lamp
 lamp_layout: barrel_bar
 state_entity: light.barrel_bar
@@ -2295,7 +2295,7 @@ curtain_color: red
 ```
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: speaker
 speaker_layout: jukebox
 state_entity: switch.jukebox_plug
@@ -2306,7 +2306,7 @@ power_on_threshold: 80
 A water dispenser, chiller and carbonator (#140) on a smart plug is a `water_dispenser`: *Standby*, *Cooling* while the compressor runs (frost on the panel, warm air out of the grille), *Carbonating* when the pump joins in (bubbles, the gauge twitching). Dispensing still, cold or sparkling water and refilling the tank draw too little for a plug, so they come from their own sensors; the glass fills, fizzing when sparkling.
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: water_dispenser
 water_dispenser_layout: under_sink
 state_entity: switch.water_dispenser
@@ -2321,7 +2321,7 @@ co2_cylinder_entity: sensor.water_dispenser_co2
 A Thermomix on a smart plug is a `food_processor`: *Off*, *Ready* on a few watts, *Mixing* while its blade turns, *Cooking* from 600 W, the steam rising from its bowl. Its screen shows the power the plug measures, the only thing a plug knows.
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: food_processor
 food_layout: tm6
 state_entity: switch.thermomix_plug
@@ -2331,7 +2331,7 @@ power_entity: sensor.thermomix_plug_power
 A food steamer on a smart plug is a `steamer`: *Off*, *Ready* on a few watts, *Steaming* above 50 W, the water bubbling in its tank and the steam rising from the lid.
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: steamer
 state_entity: switch.steamer_plug
 power_entity: sensor.steamer_plug_power
@@ -2340,7 +2340,7 @@ power_entity: sensor.steamer_plug_power
 A shower toilet (TOTO Neorest or a Washlet seat, Geberit AquaClean, a Tuya smart toilet) is a `smart_toilet`: *Off*, *Ready*, *Lid open* when its lid says so or when someone stands in front of it (`presence_entity`), *Washing* while its state says wash (or while its water heater draws on a plug, 300 W), *Drying* while it says dry. The lid opens, the wand comes out and sprays, warm air rises, the seat glows while it warms (`seat_heat_entity`) and the night light (`light_entity`) under it. `lid_entity` reads its lid (HACF #264).
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: smart_toilet
 state_entity: select.washlet_mode
 seat_heat_entity: switch.washlet_seat_heating
@@ -2351,7 +2351,7 @@ light_entity: light.washlet_night_light
 A wind sensor (Ecowitt, Netatmo, Davis, a DIY station...) is a `wind_sensor`, or found by its name (*wind speed*, *anemometer*, *vitesse du vent*, *Windgeschwindigkeit*...) or its `wind_speed` class. `state_entity` is its speed, in the unit of the entity; the state names the force on the Beaufort scale with its number (*Gentle breeze · Bft 3*, *Gale · Bft 8*...), from km/h, m/s, mph, knots or ft/s. A `weather` entity as `state_entity` gives the speed, the gusts and the direction by itself. `wind_layout` picks the drawing: `rose` (default), a compass rose whose arrow stands where the wind comes from and points the way it blows, or `cups`, a cup anemometer whose cups spin faster as the wind strengthens, seen from the south, its vane into the wind. `wind_direction_entity` takes degrees or letters (`SSW`), `wind_direction_average_entity` adds a hollow mark on the rose. `gust_entity`, `max_gust_entity` and `battery_entity` add their lines, and `info_entities` anything else (battery voltage, signal). `wind_scale: false` hides the Beaufort scale under the drawing and that number; `wind_arrow_color` and `wind_average_color` (`#rrggbb`) colour the two marks. `show_history: true` unfolds the wind and its gusts over 24 hours, 7 and 30 days.
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: wind_sensor
 state_entity: sensor.ws90_wind_speed
 gust_entity: sensor.ws90_wind_gust
@@ -2365,7 +2365,7 @@ show_history: true
 A blood pressure monitor (Viatom / Checkme BP2, Withings, Omron, Medisana, A&D...) is a `blood_pressure`, or found by its name (*blood pressure*, *systolic*, *tensiomètre*, *Blutdruck*...). Its drawing shows the last measurement in large figures, SYS, DIA and the pulse, and keeps it when the monitor sleeps and its sensors go offline: the card then reads the last one in Home Assistant's history, over 30 days. `bp_layout` picks the drawing: `cuff` (all-in-one cuff, Checkme BP2), `tube` (a tube beside its cuff, Withings BPM Connect) or `monitor` (on the table with its hose and cuff, Omron), and `illustration_color` the colour of its case. The pressure comes from `systolic_entity` and `diastolic_entity`, or from one sensor reading *118/78*; the pulse from `pulse_entity`. While `status_entity` says it measures, the cuff fills and the heart beats. All the others are optional: `last_measurement_entity`, `irregular_entity` (irregular heartbeat), `mean_pressure_entity` (MAP), `pulse_pressure_entity`, `user_entity`, `battery_entity`, `connection_entity` and `signal_entity`. `show_history: true` draws both pressures together, over 7, 30 or 90 days (#163). With one monitor for several people, `bp_users` lists each one's own sensors: the card shows a button per person, and its figures, drawing and history follow the one picked, which each browser remembers (#183). Battery, Bluetooth, signal and status stay common, and nothing changes on the monitor itself. The card only shows what the monitor reads: it gives no medical opinion.
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: blood_pressure
 bp_layout: cuff
 systolic_entity: sensor.bp2_systolic
@@ -2381,7 +2381,7 @@ show_history: true
 Several people on the same monitor:
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: blood_pressure
 bp_layout: cuff
 battery_entity: sensor.bp2_battery
@@ -2404,7 +2404,7 @@ A shiatsu foot massager (MOUNTRAX, Naipo, Renpho and the like) is a `foot_massag
 For a massager on an IR remote, keep its state in an `input_boolean` that the power script also toggles:
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: foot_massager
 state_entity: input_boolean.foot_massager
 toggle_entity: script.foot_massager_power
@@ -2417,7 +2417,7 @@ massage_duration: 15
 A heated blanket is a `heated_blanket`: *Heating* while it draws power, *Keeping warm* when it is on below the threshold (5 W), its level as a line and on its controller's screen, the wires glowing brighter with the level and warm air rising while it heats. A double one has its two sides apart, each with its controller, its line and its switch (#157).
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: heated_blanket
 state_entity: switch.blanket_left
 heat_level_entity: number.blanket_left_level
@@ -2430,7 +2430,7 @@ power_entity: sensor.blanket_power
 A propane cylinder on a level sensor (EPTTECH LPG-2412-BT, Mopeka) is a `gas_cylinder`: its level in %, the gas left in kg, *Low* under 20 %, *Almost empty* under 10 %, the liquid seen through a cut in the steel and the sensor blinking under the bottle (#154).
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: gas_cylinder
 gas_layout: 11kg
 state_entity: sensor.propane_level
@@ -2443,7 +2443,7 @@ signal_entity: sensor.propane_rssi
 A BBQ thermometer is a `bbq_thermometer`: each probe and its target as a line, *Cooking* once a probe is warm, *Target reached* in red when one gets there. The light, and each probe's ring, go from blue when cold to green, yellow, orange and red at the target (#156).
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: bbq_thermometer
 bbq_layout: igrill
 probe_entity: sensor.igrill_probe_1
@@ -2457,7 +2457,7 @@ signal_entity: sensor.igrill_rssi
 A Typhur Sync, with its five zones, for instance from the [Typhur Sync integration](https://github.com/miguelcaravantes/ha-typhur-sync-gold-ble). Choose the probe's core temperature in the editor, and it fills in the rest of that probe by itself:
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: bbq_thermometer
 bbq_layout: typhur
 state_entity: sensor.typhur_sync_gold_probe_1_core_temperature
@@ -2477,7 +2477,7 @@ base_battery_entity: sensor.typhur_sync_gold_base_station_base_battery
 A Ninja CREAMi or SLUSHi on a smart plug is a `frozen_treat`: *Off*, *Ready* on a few watts, *Churning* while the paddle goes down into the pint and turns (*Freezing* for a SLUSHi, its auger turning in the slush), then *Done* for ten minutes (*Ready to serve* for half an hour on a SLUSHi). These machines have no Wi-Fi: the plug's power is all the card reads.
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: frozen_treat
 frozen_layout: creami_deluxe
 frozen_flavor: strawberry
@@ -2488,7 +2488,7 @@ power_entity: sensor.creami_plug_power
 A Reolink TrackMix with its AI detections, spotlight, siren and tracking:
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 state_entity: camera.trackmix_fluent
 camera_layout: trackmix
 person_entity: binary_sensor.trackmix_person
@@ -2555,7 +2555,7 @@ What works the same on every appliance. Each guide opens with a click.
 Nothing connects most appliances to Home Assistant, but a smart plug with a meter reads them all the same. Its switch and its meter are enough:
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: washer
 state_entity: switch.washer_plug
 power_entity: sensor.washer_plug_power
@@ -2594,7 +2594,7 @@ A state from an integration (Electrolux, Home Connect, SmartThings…) always sa
 <summary><b>Examples</b></summary>
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 state_entity: sensor.washer_appliance_state
 program_entity: select.washer_program_uid
 remaining_time_entity: sensor.washer_time_to_end
@@ -2607,7 +2607,7 @@ stop_entity: button.washer_execute_command_stopreset
 ```
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: oven
 state_entity: sensor.oven_state
 target_temperature_entity: number.oven_setpoint
@@ -2616,7 +2616,7 @@ light_entity: light.oven_light
 ```
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: cooktop
 state_entity: sensor.cooktop_state
 zones:
@@ -2627,14 +2627,14 @@ zones:
 ```
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: boiler
 state_entity: sensor.boiler_display_code
 temperature_entity: sensor.boiler_flow_temperature
 ```
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: heat_pump
 state_entity: climate.heat_pump_zone
 hot_water_entity: binary_sensor.heat_pump_hot_water
@@ -2647,7 +2647,7 @@ heat_output_entity: sensor.heat_pump_heat_output
 A Panasonic Aquarea on HeishaMon, with its valves and each circuit measured apart:
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: heat_pump
 state_entity: climate.aquarea_zone_1
 hot_water_entity: sensor.aquarea_3_way_valve
@@ -2665,7 +2665,7 @@ underfloor_heating: true
 ```
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: printer_3d
 state_entity: sensor.p1s_print_status
 phase_entity: sensor.p1s_current_stage
@@ -2684,7 +2684,7 @@ light_entity: light.p1s_chamber_light
 With nothing but a smart plug:
 
 ```yaml
-type: custom:ha-appliance-card
+type: custom:aeb-ha-appliance-card
 appliance_type: water_heater
 state_entity: sensor.water_heater_plug_power
 power_entity: sensor.water_heater_plug_power

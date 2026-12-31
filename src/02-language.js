@@ -30,7 +30,7 @@ function t(hass, key) {
 // first render and never shows English for a moment. A new version starts a
 // new key and drops the old ones. Until the file arrives the card speaks
 // English, then every card on the page draws itself again.
-const LANG_CACHE = "ha-appliance-card-i18n:";
+const LANG_CACHE = "aeb-ha-appliance-card-i18n:";
 // Cards and editors on the page, to draw again once a language has arrived.
 const langListeners = new Set();
 function onLanguageLoaded(fn, on) {

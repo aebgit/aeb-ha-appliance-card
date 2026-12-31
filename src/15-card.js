@@ -6,7 +6,7 @@ class ApplianceCard extends HTMLElement {
   static getStubConfig(hass) {
     // A new card starts empty: its editor asks for the entity, then offers
     // the type it guesses from it.
-    return { type: "custom:ha-appliance-card", state_entity: "" };
+    return { type: "custom:aeb-ha-appliance-card", state_entity: "" };
   }
 
   setConfig(config) {
@@ -17,7 +17,7 @@ class ApplianceCard extends HTMLElement {
       config = bpUserConfig(config, this._bpUser || bpUserSeen(config));
     }
     if (!config || (!config.state_entity && !stateFreeSource(config))) {
-      throw new Error("ha-appliance-card: 'state_entity' is required (or, for the types that can do without it, a power_entity, outlets or another source)");
+      throw new Error("aeb-ha-appliance-card: 'state_entity' is required (or, for the types that can do without it, a power_entity, outlets or another source)");
     }
     this._config = config;
     // The release fetches each drawing on first use: ask for it now, while the
@@ -75,7 +75,7 @@ class ApplianceCard extends HTMLElement {
   // card is edited: nobody looking at a dashboard pays for it.
   static async getConfigElement() {
     await loadEditor();
-    return document.createElement("ha-appliance-card-editor");
+    return document.createElement("aeb-ha-appliance-card-editor");
   }
 
   // Entities this card actually reads: the *_entity config keys, the extra
@@ -4641,6 +4641,7 @@ class ApplianceCard extends HTMLElement {
         : applianceType === "iron" ? !!iron && iron.mode === "heating"
         : applianceType === "thermostat" ? !!thermo && thermo.mode === "heat" : false,
       keepWarm: norm === "keep_warm",
+      brewed: norm === "done",
       lit,
       display: displayText,
       dish: this._dish || 0,

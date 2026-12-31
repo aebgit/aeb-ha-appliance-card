@@ -5,12 +5,12 @@
 const states = { "cover.salon": { entity_id: "cover.salon", state: "open", attributes: { current_position: 45, supported_features: 255, device_class: "shutter" } } };
 const hass = { language: "fr", locale: { language: "fr" }, states, entities: {}, devices: {}, callService: () => {},
   fetchWithAuth: async () => ({ status: 200, json: async () => ({ id: "abc123" }) }) };
-let cfg = { type: "custom:ha-appliance-card", appliance_type: "cover", state_entity: "cover.salon", name: "Salon", illustration_image: "photo-window.png", illustration_area: [10, 6, 81, 73], illustration_size: 1.6 };
-const card = document.createElement("ha-appliance-card");
+let cfg = { type: "custom:aeb-ha-appliance-card", appliance_type: "cover", state_entity: "cover.salon", name: "Salon", illustration_image: "photo-window.png", illustration_area: [10, 6, 81, 73], illustration_size: 1.6 };
+const card = document.createElement("aeb-ha-appliance-card");
 document.getElementById("pv").appendChild(card);
 card.setConfig(cfg); card.hass = hass;
-customElements.whenDefined("ha-appliance-card").then(async () => {
-  const ed = await customElements.get("ha-appliance-card").getConfigElement();
+customElements.whenDefined("aeb-ha-appliance-card").then(async () => {
+  const ed = await customElements.get("aeb-ha-appliance-card").getConfigElement();
   ed.hass = hass; ed.setConfig(cfg);
   ed.addEventListener("config-changed", (e) => { cfg = e.detail.config; window.lastCfg = cfg; card.setConfig(cfg); ed.setConfig(cfg); });
   document.getElementById("ed").appendChild(ed);

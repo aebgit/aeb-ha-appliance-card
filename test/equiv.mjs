@@ -32,9 +32,9 @@ globalThis.fetch = async (url) => {
 };
 Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: undefined });
 
-const Source = (await loadCard(sourcePath())).get('ha-appliance-card');
+const Source = (await loadCard(sourcePath())).get('aeb-ha-appliance-card');
 const MAIN = join(OUT, 'ha-appliance-card.js');
-const Release = (await loadCard(MAIN)).get('ha-appliance-card');
+const Release = (await loadCard(MAIN)).get('aeb-ha-appliance-card');
 document.querySelectorAll = () => [{ src: `${pathToFileURL(MAIN).href}?hacstag=1` }];
 
 const HASS = (states) => ({
@@ -51,7 +51,7 @@ function draw(Card, { config, states, at }) {
   Date.now = () => at;
   Math.random = seeded();
   const c = new Card();
-  c.setConfig({ type: 'custom:ha-appliance-card', ...config });
+  c.setConfig({ type: 'custom:aeb-ha-appliance-card', ...config });
   c._hass = HASS(states);
   c._render();
   Date.now = realNow;

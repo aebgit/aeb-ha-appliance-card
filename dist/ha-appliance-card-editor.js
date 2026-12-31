@@ -4,7 +4,7 @@ export default function defineEditor(deps) {
 // A page still running the card of an earlier release, the files of this one
 // on the server: its helpers are not these, so say to reload the page.
 if (!deps || deps.__v !== "5.49.3") {
-  if (!customElements.get("ha-appliance-card-editor")) customElements.define("ha-appliance-card-editor", class extends HTMLElement {
+  if (!customElements.get("aeb-ha-appliance-card-editor")) customElements.define("aeb-ha-appliance-card-editor", class extends HTMLElement {
     setConfig() {}
     connectedCallback() {
       const fr = /^fr/i.test(navigator.language || "");
@@ -1348,7 +1348,7 @@ class ApplianceCardEditor extends HTMLElement {
         <input type="file" accept="image/*" class="ph-file" hidden />
       </div>
       <div class="ph-msg"></div>
-      ${href ? `<div class="ph-hint">${esc(t(hass, this._type === "cover" && photoUrlOf(cfg.illustration_image_open) ? "photo_hint_cover_two" : { detector: "photo_hint_door", washer: "photo_hint_laundry", dryer: "photo_hint_laundry", screen: "photo_hint_screen" }[this._type] || "photo_hint"))}</div>
+      ${href ? `<div class="ph-hint">${esc(t(hass, this._type === "cover" && photoUrlOf(cfg.illustration_image_open) ? "photo_hint_cover_two" : { detector: "photo_hint_door", washer: "photo_hint_laundry", dryer: "photo_hint_laundry", screen: "photo_hint_screen", coffee: "photo_hint_coffee" }[this._type] || "photo_hint"))}</div>
       <div class="ph-frame"><img class="ph-img" alt="" draggable="false" src="${esc(href)}" /></div>
       <div class="ph-tools"><ha-icon icon="mdi:magnify-minus-outline"></ha-icon><input type="range" class="ph-zoom" min="1" max="4" step="0.01" value="1" /><ha-icon icon="mdi:magnify-plus-outline"></ha-icon>
         ${this._type === "cover" ? `<button type="button" class="ph-btn ph-add" title="${esc(t(hass, "photo_add_area"))}"><ha-icon icon="mdi:selection-ellipse-arrow-inside"></ha-icon><span>${esc(t(hass, "photo_add_area"))}</span></button>` : ""}
@@ -1759,9 +1759,9 @@ class ApplianceCardEditor extends HTMLElement {
   _drawnLines() {
     if (!this._hass || !this._config) return [];
     try {
-      const probe = document.createElement("ha-appliance-card");
+      const probe = document.createElement("aeb-ha-appliance-card");
       probe._inert = true;
-      probe.setConfig({ type: "custom:ha-appliance-card", ...this._config });
+      probe.setConfig({ type: "custom:aeb-ha-appliance-card", ...this._config });
       probe.hass = this._hass;
       return probe._drawnLines || [];
     } catch (e) {
@@ -2176,7 +2176,7 @@ class ApplianceCardEditor extends HTMLElement {
         }) : ""}
         ${["coffee", "boiler", "towel_warmer"].includes(this._type) ? this._row("section_screen_layout", `${this._type}_layout`, {
           type: "select",
-          options: ({ coffee: ["silver", "black"], boiler: ["wall", "window"], towel_warmer: ["ladder", "panel"] })[this._type]
+          options: ({ coffee: ["silver", "black", "drip"], boiler: ["wall", "window"], towel_warmer: ["ladder", "panel"] })[this._type]
             .map((v) => ({ value: v, label: t(hass, `layout_${this._type}_${v}`) })),
         }) : ""}
         ${this._type === "kettle" ? this._row("section_screen_layout", "kettle_layout", {
@@ -3072,5 +3072,5 @@ class ApplianceCardEditor extends HTMLElement {
 }
 
 
-if (!customElements.get("ha-appliance-card-editor")) customElements.define("ha-appliance-card-editor", ApplianceCardEditor);
+if (!customElements.get("aeb-ha-appliance-card-editor")) customElements.define("aeb-ha-appliance-card-editor", ApplianceCardEditor);
 }

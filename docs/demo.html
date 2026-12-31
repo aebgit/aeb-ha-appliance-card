@@ -310,13 +310,13 @@ function card(config, entities) {
   }
   const states = {};
   entities.forEach((s) => (states[s.entity_id] = s));
-  const el = document.createElement("ha-appliance-card");
+  const el = document.createElement("aeb-ha-appliance-card");
   if (view === "live") {
     const cell = document.createElement("div");
     cell.className = "cell";
     cell.appendChild(el);
     row.appendChild(cell);
-    el.setConfig({ type: "custom:ha-appliance-card", ...config, ...backdropOf(config), ...(demoColor ? { illustration_color: demoColor } : {}) });
+    el.setConfig({ type: "custom:aeb-ha-appliance-card", ...config, ...backdropOf(config), ...(demoColor ? { illustration_color: demoColor } : {}) });
     const sim = { states, config, refresh: () => {}, note: () => {} };
     sim.push = () => { el.hass = { ...mkHass({ ...states }), callService: (d, s, data) => simulate(sim, d, s, data) }; };
     sim.set = (id, value, attr, fromTimer) => {
@@ -334,7 +334,7 @@ function card(config, entities) {
   // lines per card (0: the drawing, its name and its state alone), for the
   // README's animated grids.
   const isize = Number(params.get("isize"));
-  el.setConfig({ type: "custom:ha-appliance-card", ...config, ...backdropOf(config), ...(isize ? { illustration_size: posterSize || isize } : {}), ...(posterName ? { name: posterName } : {}) });
+  el.setConfig({ type: "custom:aeb-ha-appliance-card", ...config, ...backdropOf(config), ...(isize ? { illustration_size: posterSize || isize } : {}), ...(posterName ? { name: posterName } : {}) });
   el.hass = mkHass(states);
   const maxLines = params.get("lines");
   if (maxLines !== null && el.shadowRoot) {

@@ -46,13 +46,13 @@ function moveTo(target) {
 }
 function oc(id) { return { "Ouvrir": s => ({ [id]: { ...s[id], state: "on", last_changed: new Date().toISOString() } }), "Fermer": s => ({ [id]: { ...s[id], state: "off", last_changed: new Date().toISOString() } }) }; }
 let states = {}, cfg, ed, cur;
-const card = document.createElement("ha-appliance-card"); document.getElementById("pv").appendChild(card);
+const card = document.createElement("aeb-ha-appliance-card"); document.getElementById("pv").appendChild(card);
 const mk = () => ({ language: "fr", locale: { language: "fr" }, states, entities: {}, devices: {}, callService: () => {},
   fetchWithAuth: async () => ({ status: 200, json: async () => ({ id: "x" }) }) });
 function pick(k) {
   cur = k; const t = T[k];
   states = {}; for (const [id, s] of Object.entries(t.st)) states[id] = { entity_id: id, last_changed: new Date().toISOString(), ...s };
-  cfg = { type: "custom:ha-appliance-card", illustration_size: 1.5, ...t.cfg };
+  cfg = { type: "custom:aeb-ha-appliance-card", illustration_size: 1.5, ...t.cfg };
   card.setConfig(cfg); card.hass = mk(); if (ed) { ed.hass = mk(); ed.setConfig(cfg); }
   document.querySelectorAll("#bar button").forEach(b => b.classList.toggle("on", b.textContent === k));
   const act = document.getElementById("act"); act.innerHTML = "";
@@ -60,8 +60,8 @@ function pick(k) {
     b.onclick = () => { for (const [id, s] of Object.entries(f(states))) states[id] = { entity_id: id, ...s }; states = { ...states }; card.hass = mk(); }; act.appendChild(b); }
 }
 for (const k of Object.keys(T)) { const b = document.createElement("button"); b.textContent = k; b.onclick = () => pick(k); document.getElementById("bar").appendChild(b); }
-customElements.whenDefined("ha-appliance-card").then(async () => {
-  ed = await customElements.get("ha-appliance-card").getConfigElement();
+customElements.whenDefined("aeb-ha-appliance-card").then(async () => {
+  ed = await customElements.get("aeb-ha-appliance-card").getConfigElement();
   ed.addEventListener("config-changed", e => { cfg = e.detail.config; card.setConfig(cfg); card.hass = mk(); ed.setConfig(cfg); });
   document.getElementById("ed").appendChild(ed); pick("portail");
 });

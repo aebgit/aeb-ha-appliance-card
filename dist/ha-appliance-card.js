@@ -99,7 +99,7 @@ const T = {
     type_fridge: "Fridge", type_kettle: "Kettle",
     fridge_ok: "Normal", temp_high: "Temperature high",
     unplugged: "Unplugged", no_power: "No power draw", section_plug: "Plug switch", no_power_after: "Warn after (minutes without power draw)", temperature_decimals: "Temperature precision", precision_auto: "Like the entity", precision_0: "Whole degree", precision_1: "One decimal", kettle_heating: "Heating",
-    kettle_off: "Off", layout_kettle_classic: "Classic", layout_kettle_steel: "Stainless steel", layout_coffee_silver: "Silver", layout_coffee_black: "Black and chrome", layout_boiler_wall: "Wall boiler", layout_boiler_window: "Burner window", layout_towel_warmer_ladder: "Ladder", layout_towel_warmer_panel: "Flat panels", fridge_compartment: "Fridge",
+    kettle_off: "Off", layout_kettle_classic: "Classic", layout_kettle_steel: "Stainless steel", layout_coffee_silver: "Silver", layout_coffee_black: "Black and chrome", layout_coffee_drip: "Filter machine with a jug", layout_boiler_wall: "Wall boiler", layout_boiler_window: "Burner window", layout_towel_warmer_ladder: "Ladder", layout_towel_warmer_panel: "Flat panels", fridge_compartment: "Fridge",
     freezer_compartment: "Freezer", ice_maker: "Ice maker",
     since: "for", section_fridge_layout: "Layout",
     layout_single: "One door", layout_freezer_bottom: "Freezer at the bottom",
@@ -193,7 +193,7 @@ const T = {
     section_preset_list: "Preset buttons", presets_add: "Add a preset button", cover_buttons: "Cover buttons", cover_buttons_arrows: "Arrows", cover_buttons_presets: "Presets", cover_buttons_both: "Presets and arrows",
     type_fingerbot: "Finger bot (Fingerbot, SwitchBot Bot)", layout_fb_plus: "Fingerbot Plus (Tuya, Adaprox, MOES)", layout_fb_switchbot: "SwitchBot Bot", layout_fb_classic: "Fingerbot, first model", fingerbot_color: "Colour", fb_ready: "Ready", fb_pressing: "Pressing", fb_held: "Held down", fb_released: "Released", fb_charging: "Charging", fb_charged: "Charged", fb_low: "Low battery", fb_press: "Press", fb_charge: "Charge", fb_mode: "Mode", fb_m_click: "Press", fb_m_switch: "Switch", fb_m_program: "Program", fb_lower: "Down position", fb_upper: "Up position", fb_sustain: "Hold time", fb_reverse: "Reversed", fb_touch: "Touch button", fb_yes: "Yes", fb_no: "No", fb_last: "Last press",
     type_valve: "Shut-off valve (Aqara T1, Tuya)", layout_vlv_aqara: "Aqara Valve Controller T1", layout_vlv_tuya: "Tuya valve controller", vlv_open: "Open", vlv_closed: "Closed", vlv_opening: "Opening", vlv_closing: "Closing", valve_handle_color: "Handle colour", vlv_h_red: "Red", vlv_h_blue: "Blue", vlv_h_yellow: "Yellow", vlv_h_black: "Black",
-    type_food_processor: "Thermomix", layout_pool_pump: "Pump and filter", layout_pool_basin: "Pool", pool_spots: "Number of spots", pool_spots_random: "Colour-changing spots", winter_invert: "Invert (on means in season, not winter)", winter_active: "Active wintering (no tarp, the pump runs)", section_uv: "UV index", section_pool_cover: "Pool cover", section_shower: "Solar shower", section_ph_target: "pH setpoint", section_redox_target: "RedOx setpoint", pool_line_cover: "Cover", pool_line_shower: "Shower", pool_cover_open: "Open", pool_cover_closed: "Closed", pool_cover_part: "{p} % open", pool_cover_opening: "Opening", pool_cover_closing: "Closing", pool_cover_tarp: "Closed, winter tarp", pool_shower_on: "Running", pool_cover_submerged: "Submerged roller", section_pool_heat_pump: "Pool heat pump", pool_hp_side: "Heat pump side", vehicle_color: "Vehicle colour", layout_meter_clamp: "Current clamps (panel)", clamp_2: "Second clamp", clamp_1_name: "Name of the first clamp", clamp_2_name: "Name of the second clamp", clamp_3: "Third clamp", clamp_3_name: "Name of the third clamp", pool_line_heat_pump: "Heat pump", pool_hp_on: "Running", pool_hp_off: "Off", pool_shower_off: "Off", type_frozen_treat: "Ice cream & slush maker", ft_churning: "Churning", ft_freezing: "Freezing", ft_done: "Done", ft_ready_serve: "Ready to serve", ft_flavor: "Flavour", ft_fl_vanilla: "Vanilla", ft_fl_strawberry: "Strawberry", ft_fl_chocolate: "Chocolate", ft_fl_pistachio: "Pistachio", ft_fl_mango: "Mango", ft_fl_blue_raspberry: "Blue raspberry", type_gas_fireplace: "Gas fireplace", gf_burning: "Burning", gf_pilot_on: "Pilot on", gf_flame_height: "Flame height", gf_flame: "Flame sensor", gf_pilot: "Pilot light", gf_on: "On", gf_error: "Error", photo_shape: "Photo shape", photo_open: "Second photo, taken open (optional)", photo_open_hint: "With a second photo, take the first one shut: your own gate, door or garage door moves over the second one. Same place, same framing.", photo_open_hint_cover: "With a second photo, take the first one shut: your own shutter comes down over the second one, taken open, to its position. Same place, same framing.", det_photo_contact: "Contact drawn on the photo", det_photo_vibration: "Vibration sensor drawn on the photo", photo_pos_none: "None", photo_pos_left: "Left of the door", photo_pos_top: "Top of the door", photo_pos_bottom: "Bottom of the door", photo_pos_middle: "Between the two leaves, at the top", photo_pos_right: "Right of the door", photo_pos_top_left: "Top left", photo_pos_top_right: "Top right", photo_pos_bottom_left: "Bottom left", photo_pos_bottom_right: "Bottom right", animations: "Animations", photo_hint_cover_two: "Drag the photo to frame it, then put the dashed frame on the shutter's apron: your own shutter comes down in it. With two photos, take this one with the shutter shut.", photo_label: "Your own photo", photo_upload: "Upload a photo", photo_remove: "Remove the photo", photo_hint: "Drag the photo to frame it, then put the dashed frame over the window: the cover moves inside it. Take the photo with the cover open.", photo_reset: "Frame again", photo_uploading: "Uploading\u2026", photo_error: "Couldn't load the photo", photo_add_area: "Add an area", photo_remove_area: "Remove this area", door_style_gate: "Swing gate", door_style_sliding_gate: "Sliding gate", det_gate_leaves: "Gate leaves", gate_leaves_1: "One leaf", gate_leaves_2: "Two leaves", det_gate_side: "Opens to", gate_side_left: "Left", gate_side_right: "Right", photo_hint_door: "Drag the photo to frame it, then put the dashed frame on the door, the window or the gate: it opens inside it. Take the photo shut. A garage door or a gate: take it open, it is drawn over the photo.", photo_hint_laundry: "Drag the photo to frame it, then put the dashed frame on the porthole: the drum turns inside it. Take the photo door shut, machine off.", photo_hint_screen: "Drag the photo to frame it, then put the dashed frame on the screen: the picture shows inside it. Take the photo screen off.", layout_fp_tm31: "Thermomix TM31", layout_fp_tm6: "Thermomix TM6", fp_off: "Off", fp_ready: "Ready", fp_mixing: "Mixing", fp_cooking: "Cooking",
+    type_food_processor: "Thermomix", layout_pool_pump: "Pump and filter", layout_pool_basin: "Pool", pool_spots: "Number of spots", pool_spots_random: "Colour-changing spots", winter_invert: "Invert (on means in season, not winter)", winter_active: "Active wintering (no tarp, the pump runs)", section_uv: "UV index", section_pool_cover: "Pool cover", section_shower: "Solar shower", section_ph_target: "pH setpoint", section_redox_target: "RedOx setpoint", pool_line_cover: "Cover", pool_line_shower: "Shower", pool_cover_open: "Open", pool_cover_closed: "Closed", pool_cover_part: "{p} % open", pool_cover_opening: "Opening", pool_cover_closing: "Closing", pool_cover_tarp: "Closed, winter tarp", pool_shower_on: "Running", pool_cover_submerged: "Submerged roller", section_pool_heat_pump: "Pool heat pump", pool_hp_side: "Heat pump side", vehicle_color: "Vehicle colour", layout_meter_clamp: "Current clamps (panel)", clamp_2: "Second clamp", clamp_1_name: "Name of the first clamp", clamp_2_name: "Name of the second clamp", clamp_3: "Third clamp", clamp_3_name: "Name of the third clamp", pool_line_heat_pump: "Heat pump", pool_hp_on: "Running", pool_hp_off: "Off", pool_shower_off: "Off", type_frozen_treat: "Ice cream & slush maker", ft_churning: "Churning", ft_freezing: "Freezing", ft_done: "Done", ft_ready_serve: "Ready to serve", ft_flavor: "Flavour", ft_fl_vanilla: "Vanilla", ft_fl_strawberry: "Strawberry", ft_fl_chocolate: "Chocolate", ft_fl_pistachio: "Pistachio", ft_fl_mango: "Mango", ft_fl_blue_raspberry: "Blue raspberry", type_gas_fireplace: "Gas fireplace", gf_burning: "Burning", gf_pilot_on: "Pilot on", gf_flame_height: "Flame height", gf_flame: "Flame sensor", gf_pilot: "Pilot light", gf_on: "On", gf_error: "Error", photo_shape: "Photo shape", photo_open: "Second photo, taken open (optional)", photo_open_hint: "With a second photo, take the first one shut: your own gate, door or garage door moves over the second one. Same place, same framing.", photo_open_hint_cover: "With a second photo, take the first one shut: your own shutter comes down over the second one, taken open, to its position. Same place, same framing.", det_photo_contact: "Contact drawn on the photo", det_photo_vibration: "Vibration sensor drawn on the photo", photo_pos_none: "None", photo_pos_left: "Left of the door", photo_pos_top: "Top of the door", photo_pos_bottom: "Bottom of the door", photo_pos_middle: "Between the two leaves, at the top", photo_pos_right: "Right of the door", photo_pos_top_left: "Top left", photo_pos_top_right: "Top right", photo_pos_bottom_left: "Bottom left", photo_pos_bottom_right: "Bottom right", animations: "Animations", photo_hint_cover_two: "Drag the photo to frame it, then put the dashed frame on the shutter's apron: your own shutter comes down in it. With two photos, take this one with the shutter shut.", photo_label: "Your own photo", photo_upload: "Upload a photo", photo_remove: "Remove the photo", photo_hint: "Drag the photo to frame it, then put the dashed frame over the window: the cover moves inside it. Take the photo with the cover open.", photo_reset: "Frame again", photo_uploading: "Uploading\u2026", photo_error: "Couldn't load the photo", photo_add_area: "Add an area", photo_remove_area: "Remove this area", door_style_gate: "Swing gate", door_style_sliding_gate: "Sliding gate", det_gate_leaves: "Gate leaves", gate_leaves_1: "One leaf", gate_leaves_2: "Two leaves", det_gate_side: "Opens to", gate_side_left: "Left", gate_side_right: "Right", photo_hint_door: "Drag the photo to frame it, then put the dashed frame on the door, the window or the gate: it opens inside it. Take the photo shut. A garage door or a gate: take it open, it is drawn over the photo.", photo_hint_coffee: "Drag the picture to frame it, then put the dashed frame on the jug or the cup: the coffee fills it. Take it machine off, jug empty.", photo_hint_laundry: "Drag the photo to frame it, then put the dashed frame on the porthole: the drum turns inside it. Take the photo door shut, machine off.", photo_hint_screen: "Drag the photo to frame it, then put the dashed frame on the screen: the picture shows inside it. Take the photo screen off.", layout_fp_tm31: "Thermomix TM31", layout_fp_tm6: "Thermomix TM6", fp_off: "Off", fp_ready: "Ready", fp_mixing: "Mixing", fp_cooking: "Cooking",
     det_tampered: "Tampered", det_sec_tamper: "Tamper",
     cam_person: "Person detected", cam_vehicle: "Vehicle detected", cam_animal: "Animal detected", cam_siren: "Siren", cam_line_spotlight: "Spotlight", cam_line_tracking: "Auto tracking", cam_v_lit: "On", cam_v_on: "On", cam_v_off: "Off", cam_sec_person: "Person detection", cam_sec_vehicle: "Vehicle detection", cam_sec_animal: "Animal detection", cam_sec_pan: "Pan position", cam_sec_tilt: "Tilt position",
     valve_fluid: "Fluid", vlv_f_water: "Water", vlv_f_gas: "Gas",
@@ -239,7 +239,7 @@ function t(hass, key) {
 // first render and never shows English for a moment. A new version starts a
 // new key and drops the old ones. Until the file arrives the card speaks
 // English, then every card on the page draws itself again.
-const LANG_CACHE = "ha-appliance-card-i18n:";
+const LANG_CACHE = "aeb-ha-appliance-card-i18n:";
 // Cards and editors on the page, to draw again once a language has arrived.
 const langListeners = new Set();
 function onLanguageLoaded(fn, on) {
@@ -8326,7 +8326,7 @@ const RACK_TRANS_S = 1.6;
 // illustration_area the part of the box where the movement plays ([x, y,
 // width, height] in % of the box). A cover's apron, fabric or slats come down
 // in that area to its position, over the window of the photo.
-const PHOTO_TYPES = ["cover", "detector", "washer", "dryer", "screen", "lamp"];
+const PHOTO_TYPES = ["cover", "detector", "washer", "dryer", "screen", "lamp", "coffee"];
 const PHOTO_ASPECT = 120 / 135;
 // The shape of the box (HACF #268): 8/9, the drawing's, or wider, for a gate
 // or a window taken across: illustration_image_ratio "16/9", "16:9" or 1.78.
@@ -8352,7 +8352,7 @@ const photoH = (ph) => (ph && ph.h) || 135;
 const PHOTO_AREA = [20, 18, 60, 64];
 // Where the movement plays until it is set: the window, the door, the
 // porthole, the screen, about where they sit on a photo taken from the front.
-const PHOTO_AREAS = { cover: [20, 18, 60, 64], detector: [22, 8, 56, 84], washer: [24, 34, 52, 46], dryer: [24, 34, 52, 46], screen: [6, 28, 88, 42], lamp: [36, 54, 28, 28] };
+const PHOTO_AREAS = { cover: [20, 18, 60, 64], detector: [22, 8, 56, 84], washer: [24, 34, 52, 46], dryer: [24, 34, 52, 46], screen: [6, 28, 88, 42], lamp: [36, 54, 28, 28], coffee: [48, 57, 36, 27] };
 const photoAreaFor = (type) => (PHOTO_AREAS[type] || PHOTO_AREA).slice();
 // Where the picture is: a path or address as given, or a picture uploaded to
 // Home Assistant (media-source://image_upload/<id>), served at its own address.
@@ -11622,7 +11622,7 @@ class ApplianceCard extends HTMLElement {
   static getStubConfig(hass) {
     // A new card starts empty: its editor asks for the entity, then offers
     // the type it guesses from it.
-    return { type: "custom:ha-appliance-card", state_entity: "" };
+    return { type: "custom:aeb-ha-appliance-card", state_entity: "" };
   }
 
   setConfig(config) {
@@ -11633,7 +11633,7 @@ class ApplianceCard extends HTMLElement {
       config = bpUserConfig(config, this._bpUser || bpUserSeen(config));
     }
     if (!config || (!config.state_entity && !stateFreeSource(config))) {
-      throw new Error("ha-appliance-card: 'state_entity' is required (or, for the types that can do without it, a power_entity, outlets or another source)");
+      throw new Error("aeb-ha-appliance-card: 'state_entity' is required (or, for the types that can do without it, a power_entity, outlets or another source)");
     }
     this._config = config;
     // The release fetches each drawing on first use: ask for it now, while the
@@ -11691,7 +11691,7 @@ class ApplianceCard extends HTMLElement {
   // card is edited: nobody looking at a dashboard pays for it.
   static async getConfigElement() {
     await loadEditor();
-    return document.createElement("ha-appliance-card-editor");
+    return document.createElement("aeb-ha-appliance-card-editor");
   }
 
   // Entities this card actually reads: the *_entity config keys, the extra
@@ -16257,6 +16257,7 @@ class ApplianceCard extends HTMLElement {
         : applianceType === "iron" ? !!iron && iron.mode === "heating"
         : applianceType === "thermostat" ? !!thermo && thermo.mode === "heat" : false,
       keepWarm: norm === "keep_warm",
+      brewed: norm === "done",
       lit,
       display: displayText,
       dish: this._dish || 0,
@@ -17666,7 +17667,7 @@ class ApplianceCard extends HTMLElement {
 // swaps it for the loader.
 let editorLoading = null;
 function loadEditor() {
-  if (customElements.get("ha-appliance-card-editor")) return Promise.resolve();
+  if (customElements.get("aeb-ha-appliance-card-editor")) return Promise.resolve();
   if (!editorLoading) {
     editorLoading = import(assetUrl("ha-appliance-card-editor.js"))
       .then((m) => m.default({ __v: CARD_VERSION, t, onLanguageLoaded, LANGUAGE_NAMES, localizedHass, activationOf, TH_LAYOUTS, thermostatLayoutOf, EV_POWER_THRESHOLD, stateObj, numberOrNull, parseValueMap, stringifyValueMap, alertsArray, entityEntries, coverButtonsOf, LIST_OTHER, LIST_ALL, ENTITY_LISTS, listCandidates, defaultCardName, stripDeviceName, domainOf, INFO_MAX, autoSuggest, APPLIANCE_TYPES, STATE_DOMAINS, SCREEN_ONLY_FIELDS, PRINT_PARTS, illustrationSizeOf, illustrationBackdropOf, fontScaleOf, compactModeOf, TYPE_GROUPS, caps, detectApplianceType, SCREEN_STANDBY_W, SCREEN_LAYOUTS, TV_LIFT_LAYOUTS, SCREEN_IMAGES, screenLayoutOf, screenIsTablet, HD_HEAT_W, PLUG_THRESHOLDS, ZONE_POWER_W, PLUG_SOURCE_TYPES, plugSourceOf, DW_DRY_MIN, WASH_HEAT_W, WASH_SPIN_W, DRYER_HEAT_W, ST_READY_C, NET_LAYOUTS, SWITCH_PORTS, NET_BAYS, NET_BUSY_MBIT, NET_TEMP_ALERT, ROUTER_STYLES, RASPBERRY_STYLES, netLayoutOf, ROBOT_LAYOUTS, ROBOT_STATIONS, ROBOT_BOX_COLORS, ROBOT_TOWER_COLORS, ROBOT_ROBOROCK_COLORS, ROBOT_STYLES, ROBOT_TANKS, ROBOT_FLOORS, ROBOT_FLOOR_COLORS, ROBOT_SERVICES, STICK_AWAY_W, robotLayoutOf, PRINTER_STYLES, printerStyleOf, POOL_PRESSURE_ALERT, WINTER_TYPES, SOLAR_LAYOUTS, BATTERY_LAYOUTS, BATTERY_MODEL_NAMES, BATTERY_IDLE_W, DIFFUSER_LAYOUTS, illustrationTapOf, UNIT_FILTERS, fieldUnits, unitFilterAccepts, HRV_LAYOUTS, hrvLayoutOf, CAMERA_LAYOUTS, cameraLayoutOf, MAILBOX_LAYOUTS, MAILBOX_SIDES, mailboxLayoutOf, MAILBOX_COLORS_3D, SOFA_COLOR_NAMES, SHADE_COLORS, CABINET_COLOR_NAMES, CABINET_LIGHTS, CABINET_DOORS, cabinetLightOf, cabinetDoorsOf, cabinetColorOf, LAMP_LAYOUTS, HUE_NAMES, HUE_FINISHES, STAR_LAYOUTS, hueFinishOf, LAMP_SPOTS, LAMP_SPOT_ROWS, CANDLE_COLORS, CURTAIN_COLORS, lampColorOf, lampLayoutOf, STAIR_MATERIAL_NAMES, FD_COUNTS, CONSOLE_LAYOUTS, IRRIGATION_LAYOUTS, TAP_MODELS, TAP_WALLS, LITTER_LAYOUTS, DETECTOR_LAYOUTS, SAFETY_DETECTORS, DETECTOR_MODELS, DOOR_STYLES, gateLeavesOf, gateSideOf, PHOTO_CONTACT_SIDES, PHOTO_CORNERS, photoContactOf, photoVibrationOf, WINDOW_STYLES, FRAME_COLORS, FINGERBOT_LAYOUTS, VALVE_LAYOUTS, RACK_LAYOUTS, STRIP_LAYOUTS, STRIP_ORIENTATIONS, STRIP_MAX, FP_LAYOUTS, FP_COOK_W, GAS_LAYOUTS, GAS_COLORS, GAS_LOW, GAS_CRITICAL, gasLayoutOf, BBQ_LAYOUTS, bbqLayoutOf, BLANKET_LAYOUTS, BLANKET_COLORS, blanketLayoutOf, blanketDual, WIND_LAYOUTS, BP_LAYOUTS, BP_USERS_MAX, BP_USER_FIELDS, bpPair, TOOL_LAYOUTS, toolLayoutOf, WD_LAYOUTS, WD_COOL_W, WD_CARB_W, VALVE_HANDLE_COLORS, VALVE_FLUIDS, FINGERBOT_COLORS, GRILL_LAYOUTS, SPEAKER_BARS, SPEAKER_LAYOUTS, STREAMER_LAYOUTS, THS_LAYOUTS, thsLayoutOf, MOBILITY_LAYOUTS, PUMP_LAYOUTS, CIRC_MODELS, FLOOR_LAYOUTS, NT_ONLY_FIELDS, OPT_LINES, METER_LAYOUTS, meterLayoutOf, irrigationLayoutOf, fpLayoutOf, stripLayoutOf, detectorLayoutOf, doorStyleOf, speakerLayoutOf, isVoicePe, consoleLayoutOf, mobilityLayoutOf, TREE_PALETTES, TREE_PRESENTS, pumpLayoutOf, CHARGER_TARGETS, chargerTargetOf, CHARGER_MODELS, chargerModelOf, VEHICLE_COLOR_NAMES, CHARGER_MODES, SPK_COLORS, CO2_WARN, CO2_ALERT, NETATMO_COLORS, COVER_LAYOUTS, CURTAIN_OPENINGS, curtainOpeningOf, COVER_COLORS, FABRIC_COLORS, coverLayoutOf, PHOTO_TYPES, PHOTO_RATIOS, photoRatioOf, photoRatioValue, photoSize, photoAreaFor, photoUrlOf, photoBoxOf, PHOTO_AREAS_MAX, photoAreasOf, photoAreasValue, photoCoverCrop, photoShrink, ARC_COLORS, ARC_BUTTONS, FT_LAYOUTS, FT_LAYOUT_NAMES, FT_FLAVORS, TANK_COLORS, TOOL_PACK_COLORS, VACUUM_COLORS, COLLECTOR_STYLES, UPS_BATTERY_LOW, HISTORY_MAX_HOURS, historyHoursOf, historyPeriodHours, historyPeriodText, historyPeriodsOf, historyOpensOn, historyChip, BODY_COLORS, esc, MOWER_STYLES, MOWER_COLORS, mowerStyleOf, HOOD_LAYOUTS, SHELTER_STYLES, SHELTER_COLORS, LAPTOP_COLORS, LAPTOP_STYLES, drawn, LINES_LAYOUTS, stateFreeSource }))
@@ -17679,11 +17680,11 @@ function loadEditor() {
 }
 
 
-customElements.define("ha-appliance-card", ApplianceCard);
+customElements.define("aeb-ha-appliance-card", ApplianceCard);
 
 window.customCards = window.customCards || [];
 window.customCards.push({
-  type: "ha-appliance-card",
+  type: "aeb-ha-appliance-card",
   name: "HA Appliance Card",
   description: "Every appliance of the home drawn and animated from its real state: 74 types and more than 170 models, from the washer to the heat pump, the robot or the power strip, any brand or integration.",
   documentationURL: "https://github.com/ADNPolymerase/ha-appliance-card",

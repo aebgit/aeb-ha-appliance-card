@@ -22,8 +22,8 @@ import { loadCard, markup, freezeClock, now, check, contains, report }
 
 const HERE     = dirname(fileURLToPath(import.meta.url));
 const registry = await loadCard(sourcePath());
-const Card     = registry.get('ha-appliance-card');
-const Editor   = registry.get('ha-appliance-card-editor');
+const Card     = registry.get('aeb-ha-appliance-card');
+const Editor   = registry.get('aeb-ha-appliance-card-editor');
 
 const T0 = freezeClock('2026-08-12T10:00:00Z');
 
@@ -167,7 +167,7 @@ const RECORD = process.env.HAC_RECORD ? [] : null;
 function build(config, states) {
   if (RECORD) RECORD.push({ config, states, at: Date.now() });
   const c = new Card();
-  c.setConfig({ type: 'custom:ha-appliance-card', ...config });
+  c.setConfig({ type: 'custom:aeb-ha-appliance-card', ...config });
   c._hass = HASS(states);
   c._render();
   return { card: c, html: markup(c) };
@@ -294,7 +294,7 @@ check('split : cycle termine, pas d heure de fin', infoLine(splitDone, 'Ready at
 // The clock is frozen at 10:00 UTC, so the oven ends at 10:24 UTC.
 function readyAt(locale, config = {}, cardCfg = {}) {
   const c = new Card();
-  c.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'oven', state_entity: 'sensor.oven_state',
+  c.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'oven', state_entity: 'sensor.oven_state',
                 remaining_time_entity: 'sensor.oven_rem', remaining_time_split: true, ...cardCfg });
   c._hass = { ...HASS(OVEN), locale, config: { ...HASS(OVEN).config, ...config } };
   c._render();
@@ -305,7 +305,7 @@ const TOKYO = { time_zone: 'Asia/Tokyo' };
 {
   // A timestamp info line obeys the same profile choice as the end time.
   const c = new Card();
-  c.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'washer', state_entity: 'sensor.w',
+  c.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'washer', state_entity: 'sensor.w',
                 info_entities: [{ entity: 'sensor.ts', label: 'Next' }] });
   const st = { 'sensor.w': { state: 'off', attributes: {} },
                'sensor.ts': { state: '2026-08-12T10:24:00Z', attributes: { device_class: 'timestamp' } },
@@ -333,7 +333,7 @@ check('heure de fin : fuseau serveur inconnu, l heure reste lisible',
   /^\d\d\.\d\d$/.test(readyAt({ language: 'da', time_format: '24', time_zone: 'server' }, { time_zone: 'Nowhere/Void' }) || ''), true);
 {
   const c = new Card();
-  c.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'oven', state_entity: 'sensor.oven_state',
+  c.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'oven', state_entity: 'sensor.oven_state',
                 remaining_time_entity: 'sensor.oven_rem' });
   c._hass = { ...HASS(OVEN), locale: { language: 'en', time_format: '24', time_zone: 'server' },
               config: { ...HASS(OVEN).config, ...TOKYO } };
@@ -435,7 +435,7 @@ const H = (state, m) => ({ s: state, lu: (T0 + m * MIN) / 1000 });
 function withHistory(config, states, answer) {
   const calls = [];
   const c = new Card();
-  c.setConfig({ type: 'custom:ha-appliance-card', ...config });
+  c.setConfig({ type: 'custom:aeb-ha-appliance-card', ...config });
   c._hass = { ...HASS(states), callWS: msg => { calls.push(msg); return typeof answer === 'function' ? answer(msg) : Promise.resolve(answer); } };
   c._render();
   return { card: c, calls, html: markup(c) };
@@ -1026,7 +1026,7 @@ function checkFired(label, el, extra) {
 
 function newEditor(config) {
   const ed = new Editor();
-  ed.setConfig({ type: 'custom:ha-appliance-card', ...config });
+  ed.setConfig({ type: 'custom:aeb-ha-appliance-card', ...config });
   ed.hass = HASS(EDITOR_STATES);
   return ed;
 }
@@ -1041,7 +1041,7 @@ check('1/10 hass-more-info : detail.entityId', miEv?.detail?.entityId, 'sensor.w
 
 // 2/10. Auto-suggestion on the first hass, which patches the config.
 const edSuggest = new Editor();
-edSuggest.setConfig({ type: 'custom:ha-appliance-card', state_entity: 'sensor.oven_appliance_state' });
+edSuggest.setConfig({ type: 'custom:aeb-ha-appliance-card', state_entity: 'sensor.oven_appliance_state' });
 edSuggest.hass = HASS(EDITOR_STATES);
 checkFired('2/10 _applySuggestions', edSuggest,
   ev => check('2/10 _applySuggestions : le programme a ete suggere',
@@ -1148,11 +1148,11 @@ const LOSS_STATES = {
 
 function editorAfterRoundTrip() {
   const ed = new Editor();
-  ed.setConfig({ type: 'custom:ha-appliance-card', state_entity: 'sensor.washer_state' });
+  ed.setConfig({ type: 'custom:aeb-ha-appliance-card', state_entity: 'sensor.washer_state' });
   ed.hass = HASS(LOSS_STATES);
   // The round trip: a second field arrives, the open-set changes, the form is
   // rebuilt and every picker is recreated.
-  ed.setConfig({ type: 'custom:ha-appliance-card', state_entity: 'sensor.washer_state',
+  ed.setConfig({ type: 'custom:aeb-ha-appliance-card', state_entity: 'sensor.washer_state',
                  program_entity: 'sensor.other_program' });
   return ed;
 }
@@ -1164,7 +1164,7 @@ check('picker recree : l\'entite configuree survit a un value-changed vide',
   edLoss._config.state_entity, 'sensor.washer_state');
 
 const edLossInfo = new Editor();
-edLossInfo.setConfig({ type: 'custom:ha-appliance-card', state_entity: 'sensor.washer_state',
+edLossInfo.setConfig({ type: 'custom:aeb-ha-appliance-card', state_entity: 'sensor.washer_state',
                        info_entities: [{ entity: 'sensor.other_program' }] });
 edLossInfo.hass = HASS(LOSS_STATES);
 const infoPicker = edLossInfo._root.querySelector('[data-slot="__info_0"]').children.at(-1);
@@ -1192,7 +1192,7 @@ check('echo de la meme valeur : aucun config-changed emis',
 // when the picker was mounted: info entities and zones change without forcing
 // a rebuild, so a stale closure would refuse a legitimate clear.
 const edLate = new Editor();
-edLate.setConfig({ type: 'custom:ha-appliance-card', state_entity: 'sensor.washer_state' });
+edLate.setConfig({ type: 'custom:aeb-ha-appliance-card', state_entity: 'sensor.washer_state' });
 edLate.hass = HASS(LOSS_STATES);
 edLate._touched = true;
 // No info line until one is added with its chip.
@@ -1209,7 +1209,7 @@ check('info : effacer juste apres avoir choisi fonctionne encore',
 
 // Hiding the unit is set per info entity, from the form.
 const edHide = new Editor();
-edHide.setConfig({ type: 'custom:ha-appliance-card', state_entity: 'sensor.washer_state',
+edHide.setConfig({ type: 'custom:aeb-ha-appliance-card', state_entity: 'sensor.washer_state',
                    info_entities: [{ entity: 'sensor.other_program' }] });
 edHide.hass = HASS(LOSS_STATES);
 const hideBox = edHide._root.querySelector('[data-slot="__info_hideunit_0"]').children.at(-1).children[0];
@@ -1220,10 +1220,10 @@ check('editeur : decocher retire l\'option', edHide._config.info_entities[0]?.hi
 
 // The structural guard itself: an equivalent config must not tear the form down.
 const edStable = new Editor();
-edStable.setConfig({ type: 'custom:ha-appliance-card', state_entity: 'sensor.washer_state' });
+edStable.setConfig({ type: 'custom:aeb-ha-appliance-card', state_entity: 'sensor.washer_state' });
 edStable.hass = HASS(LOSS_STATES);
 edStable._root.innerHTML = '<!--sentinelle-->';
-edStable.setConfig({ type: 'custom:ha-appliance-card', state_entity: 'sensor.washer_state' });
+edStable.setConfig({ type: 'custom:aeb-ha-appliance-card', state_entity: 'sensor.washer_state' });
 contains('config equivalente : le formulaire n\'est pas reconstruit',
   edStable._root.innerHTML, 'sentinelle');
 
@@ -1249,7 +1249,7 @@ for (const type of ['hood', 'cooktop', 'washer']) {
 }
 
 check('carte : state_entity manquante est refusee',
-  (() => { try { new Card().setConfig({ type: 'custom:ha-appliance-card' }); return false; }
+  (() => { try { new Card().setConfig({ type: 'custom:aeb-ha-appliance-card' }); return false; }
            catch { return true; } })(), true);
 
 // ── Translation table ────────────────────────────────────────────────────────
@@ -1283,7 +1283,7 @@ for (const [code, block] of Object.entries(TABLE)) {
 check('locale zh-CN : resolue vers le bloc zh',
   stateLine((() => {
     const c = new Card();
-    c.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'washer', state_entity: 'sensor.w' });
+    c.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'washer', state_entity: 'sensor.w' });
     c._hass = { ...HASS({ 'sensor.w': { state: 'Running', attributes: {} } }),
                 locale: { language: 'zh-CN' }, language: 'zh-CN' };
     c._render();
@@ -1293,7 +1293,7 @@ check('locale zh-CN : resolue vers le bloc zh',
 check('locale cs-CZ : resolue vers le bloc cs',
   stateLine((() => {
     const c = new Card();
-    c.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'washer', state_entity: 'sensor.w' });
+    c.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'washer', state_entity: 'sensor.w' });
     c._hass = { ...HASS({ 'sensor.w': { state: 'Running', attributes: {} } }),
                 locale: { language: 'cs-CZ' }, language: 'cs-CZ' };
     c._render();
@@ -1303,7 +1303,7 @@ check('locale cs-CZ : resolue vers le bloc cs',
 check('locale hu-HU : resolue vers le bloc hu',
   stateLine((() => {
     const c = new Card();
-    c.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'washer', state_entity: 'sensor.w' });
+    c.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'washer', state_entity: 'sensor.w' });
     c._hass = { ...HASS({ 'sensor.w': { state: 'Running', attributes: {} } }),
                 locale: { language: 'hu-HU' }, language: 'hu-HU' };
     c._render();
@@ -1317,7 +1317,7 @@ for (const [locale, expected] of [['zh-Hant', '\u904b\u8f49\u4e2d'], ['zh-TW', '
   check(`locale ${locale} : resolue vers le bon bloc chinois`,
     stateLine((() => {
       const c = new Card();
-      c.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'washer', state_entity: 'sensor.w' });
+      c.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'washer', state_entity: 'sensor.w' });
       c._hass = { ...HASS({ 'sensor.w': { state: 'Running', attributes: {} } }),
                   locale: { language: locale }, language: locale };
       c._render();
@@ -1333,7 +1333,7 @@ for (const [locale, expected] of [['zh-Hant', '\u904b\u8f49\u4e2d'], ['zh-TW', '
 const HC = "BSH.Common.EnumType.OperationState.";
 const hcState = (value, extra) => {
   const c = new Card();
-  c.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'washer',
+  c.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'washer',
     state_entity: 'sensor.hc', ...extra });
   c._hass = HASS({ 'sensor.hc': { state: value, attributes: {} } });
   c._render();
@@ -1513,7 +1513,7 @@ check('editeur : une liste plus longue s\'ouvre sur huit', infoOptions({ info_en
 // state showed a probe set to whole degrees as 48.7999992370605 °C.
 const fmtCard = (info, states, extra = {}, hassExtra = {}) => {
   const c = new Card();
-  c.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'washer', state_entity: 'sensor.w',
+  c.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'washer', state_entity: 'sensor.w',
     info_entities: [info], ...extra });
   c._hass = { ...HASS({ 'sensor.w': { state: 'Running', attributes: {} }, ...states }), ...hassExtra };
   c._render();
@@ -1586,7 +1586,7 @@ check('info : repli, hide_unit',
 
 function grid(cfg) {
   const c = new Card();
-  c.setConfig({ type: 'custom:ha-appliance-card', ...cfg });
+  c.setConfig({ type: 'custom:aeb-ha-appliance-card', ...cfg });
   return c.getGridOptions();
 }
 
@@ -1635,7 +1635,7 @@ check('grille : descend a deux colonnes (#159)', gRich.min_columns, 2);
 {
   const fitCase = (cardW, drawW, cfg = {}, extra = {}) => {
     const c = new Card();
-    c.setConfig({ type: 'custom:ha-appliance-card', state_entity: 'sensor.w', ...cfg });
+    c.setConfig({ type: 'custom:aeb-ha-appliance-card', state_entity: 'sensor.w', ...cfg });
     const props = {};
     c.style = { setProperty: (k, v) => { props[k] = v; }, removeProperty: (k) => { delete props[k]; } };
     const cls = new Set(extra.classes || []);
@@ -1687,7 +1687,7 @@ const withStates = (extra) => ({ ...FRIDGE, ...extra });
 // A temperature probe and a door contact are a complete fridge. Demanding a
 // state entity would only push people to point it at something meaningless.
 function accepts(cfg) {
-  try { new Card().setConfig({ type: 'custom:ha-appliance-card', ...cfg }); return true; }
+  try { new Card().setConfig({ type: 'custom:aeb-ha-appliance-card', ...cfg }); return true; }
   catch { return false; }
 }
 check('frigo : une sonde suffit, sans state_entity',
@@ -1845,7 +1845,7 @@ for (const layout of ['freezer_bottom', 'freezer_top']) {
   const fmt = st => st.state === '4.2' ? '4,2 °C' : st.state === '-20.6' ? '-20,6 °C' : st.state;
   const fridgeWith = (extra) => {
     const c = new Card();
-    c.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'fridge', fridge_temperature_entity: 'sensor.fr_t',
+    c.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'fridge', fridge_temperature_entity: 'sensor.fr_t',
       freezer_temperature_entity: 'sensor.cg_t', ...extra });
     c._hass = { ...HASS(withStates({ 'sensor.fr_t': { state: '4.2', attributes: { unit_of_measurement: '°C' } },
       'sensor.cg_t': { state: '-20.6', attributes: { unit_of_measurement: '°C' } } })), formatEntityState: fmt };
@@ -1890,7 +1890,7 @@ for (const layout of ['freezer_bottom', 'freezer_top']) {
   const fmt = st => ({ '4.2': '4,2 \u00b0C', '-20.6': '-20,6 \u00b0C', '56.5': '56,5 \u00b0C', '71.4': '71,4 \u00b0C', '48.5': '48,5 \u00b0C' })[st.state] || st.state;
   const withFmt = (config, states, entities = {}) => {
     const c = new Card();
-    c.setConfig({ type: 'custom:ha-appliance-card', ...config });
+    c.setConfig({ type: 'custom:aeb-ha-appliance-card', ...config });
     c._hass = { ...HASS(states), entities, formatEntityState: fmt };
     c._render();
     return markup(c);
@@ -2662,7 +2662,7 @@ contains('eau : et elle y coule', hmCool, '.machine.flowing.mode-hot_water .hp-p
     'sensor.aquarea_thermal_cooling_power_production', 'sensor.aquarea_thermal_cooling_power_consumption',
     'sensor.aquarea_dhw_power_produced', 'sensor.aquarea_dhw_power_consumed'];
   const ed = new Editor();
-  ed.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'heat_pump', state_entity: 'sensor.aquarea_main_state' });
+  ed.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'heat_pump', state_entity: 'sensor.aquarea_main_state' });
   ed.hass = { ...HASS(Object.fromEntries(ids.map(id => [id, { state: '1', attributes: {} }]))),
     entities: Object.fromEntries(ids.map(id => [id, { device_id: 'hm' }])) };
   const sug = ed.events.at(-1)?.detail?.config || {};
@@ -2700,7 +2700,7 @@ contains('eau : et elle y coule', hmCool, '.machine.flowing.mode-hot_water .hp-p
     'binary_sensor.boiler_hpcompon', 'sensor.boiler_hpcurrpower', 'sensor.boiler_hppower', 'sensor.boiler_pc0flow',
     'sensor.boiler_fanspd', 'sensor.boiler_outdoortemp'];
   const ed = new Editor();
-  ed.setConfig({ type: 'custom:ha-appliance-card', state_entity: 'sensor.boiler_hpactivity' });
+  ed.setConfig({ type: 'custom:aeb-ha-appliance-card', state_entity: 'sensor.boiler_hpactivity' });
   ed.hass = { ...HASS(Object.fromEntries(ids.map(id => [id, { state: '1', attributes: {} }]))),
     entities: Object.fromEntries(ids.map(id => [id, { device_id: 'ems' }])) };
   const sug = ed.events.at(-1)?.detail?.config || {};
@@ -2716,7 +2716,7 @@ contains('eau : et elle y coule', hmCool, '.machine.flowing.mode-hot_water .hp-p
   // Without hptc1, no flow at all rather than curflowtemp.
   const ids2 = ['sensor.boiler_hpactivity', 'sensor.boiler_curflowtemp', 'sensor.boiler_hptc0'];
   const ed2 = new Editor();
-  ed2.setConfig({ type: 'custom:ha-appliance-card', state_entity: 'sensor.boiler_hpactivity' });
+  ed2.setConfig({ type: 'custom:aeb-ha-appliance-card', state_entity: 'sensor.boiler_hpactivity' });
   ed2.hass = { ...HASS(Object.fromEntries(ids2.map(id => [id, { state: '1', attributes: {} }]))),
     entities: Object.fromEntries(ids2.map(id => [id, { device_id: 'ems' }])) };
   const sug2 = ed2.events.at(-1)?.detail?.config || {};
@@ -2819,7 +2819,7 @@ for (const [id, want, icon] of [
     'sensor.hp_live_heat_output', 'sensor.hp_live_cop', 'sensor.hp_live_outdoor_temperature'];
   const states = Object.fromEntries(ids.map(id => [id, { state: '1', attributes: {} }]));
   const ed = new Editor();
-  ed.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'heat_pump', state_entity: 'climate.hp_zone_1' });
+  ed.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'heat_pump', state_entity: 'climate.hp_zone_1' });
   ed.hass = { ...HASS(states), entities: Object.fromEntries(ids.map(id => [id, dev])) };
   const sug = ed.events.at(-1)?.detail?.config || {};
   check('suggestion pac : puissance instantanee', sug.power_entity, 'sensor.hp_live_power_input');
@@ -2838,7 +2838,7 @@ for (const [id, want, icon] of [
     'sensor.aquarea_water_flow_temperature', 'sensor.aquarea_pump_flow',
     'sensor.aquarea_compressor_freq', 'sensor.aquarea_fan1_motor_speed'];
   const ed = new Editor();
-  ed.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'heat_pump', state_entity: 'climate.aquarea' });
+  ed.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'heat_pump', state_entity: 'climate.aquarea' });
   ed.hass = { ...HASS(Object.fromEntries(ids.map(id => [id, { state: '1', attributes: {} }]))),
     entities: Object.fromEntries(ids.map(id => [id, { device_id: 'aq' }])) };
   const sug = ed.events.at(-1)?.detail?.config || {};
@@ -2852,7 +2852,7 @@ for (const [id, want, icon] of [
   // Its only temperature is the outdoor one: it goes to its field, not twice.
   const ids = ['climate.hp_zone_1', 'sensor.hp_live_outdoor_temperature'];
   const ed = new Editor();
-  ed.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'heat_pump', state_entity: 'climate.hp_zone_1' });
+  ed.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'heat_pump', state_entity: 'climate.hp_zone_1' });
   ed.hass = { ...HASS(Object.fromEntries(ids.map(id => [id, { state: '1', attributes: {} }]))),
     entities: Object.fromEntries(ids.map(id => [id, { device_id: 'hp1' }])) };
   const sug = ed.events.at(-1)?.detail?.config || {};
@@ -2875,7 +2875,7 @@ check('integrations : un mode en snake_case se lit en mots', stateLine(tank('hea
 // Home Assistant translates water_heater modes; its label wins, as for programmes.
 {
   const c = new Card();
-  c.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'water_heater', state_entity: 'water_heater.tank' });
+  c.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'water_heater', state_entity: 'water_heater.tank' });
   c._hass = { ...HASS({ 'water_heater.tank': { state: 'electric', attributes: {} } }), formatEntityState: () => 'Électrique' };
   c._render();
   check('integrations : le libelle de mode de Home Assistant est prefere', stateLine(markup(c)), 'Électrique');
@@ -3298,7 +3298,7 @@ check('programme : deux segments ne suffisent pas a en faire un', progName('Auto
 /** Renders with an explicit Home Assistant UI language, whatever the card asks for. */
 function inHa(haLang, config, states) {
   const c = new Card();
-  c.setConfig({ type: 'custom:ha-appliance-card', ...config });
+  c.setConfig({ type: 'custom:aeb-ha-appliance-card', ...config });
   c._hass = { ...HASS(states), language: haLang, locale: { language: haLang } };
   c._render();
   return markup(c);
@@ -3359,7 +3359,7 @@ contains('editeur : le mode auto est propose', edLang, 'value="auto"');
 const ovenLight = (entity, state) => {
   const calls = [];
   const c = new Card();
-  c.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'oven',
+  c.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'oven',
     state_entity: 'sensor.o', light_entity: entity });
   c._hass = { ...HASS({ 'sensor.o': { state: 'Running', attributes: {} },
                         [entity]: { state, attributes: {} } }),
@@ -3419,7 +3419,7 @@ check('four : la vitre au repos reste sombre', ovenCavity(ovenAtRest('off', 'off
 // A dish in the oven and in the microwave, one of three, picked each time it
 // starts and kept while it runs; the microwave turns it round an ellipse.
 {
-  const cook = (type) => { const c = new Card(); c.setConfig({ type: 'custom:ha-appliance-card', appliance_type: type, state_entity: 'sensor.k' });
+  const cook = (type) => { const c = new Card(); c.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: type, state_entity: 'sensor.k' });
     const draw = (state) => { c._hass = HASS({ 'sensor.k': { state, attributes: {} } }); c._render(); return markup(c); };
     return { c, draw }; };
   const seen = new Set();
@@ -3494,7 +3494,7 @@ check('editeur : un mapping existant est reaffiche', preArea.value, 'Ready: idle
 
 function counted(config) {
   const c = new Card();
-  c.setConfig({ type: 'custom:ha-appliance-card', ...config });
+  c.setConfig({ type: 'custom:aeb-ha-appliance-card', ...config });
   let renders = 0;
   const real = c._render.bind(c);
   c._render = function () { renders++; return real(); };
@@ -3542,7 +3542,7 @@ const frozen = {
 };
 w.card.hass = shown(frozen);
 const beforeConfig = w.count();
-w.card.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'washer',
+w.card.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'washer',
   state_entity: 'sensor.w', remaining_time_entity: 'sensor.rem', name: 'Renommee' });
 w.card.hass = shown(frozen);
 check('rendu : une reconfiguration passe toujours', w.count() - beforeConfig, 1);
@@ -3695,7 +3695,7 @@ for (const [label, markupOf, names] of [
 const offsetOf = (h) => (/--anim-offset: (-?[\d.]+)s/.exec(h) || [, null])[1];
 const T2 = freezeClock('2026-09-01T12:00:00Z');
 const spin = new Card();
-spin.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'washer',
+spin.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'washer',
   state_entity: 'sensor.w', remaining_time_entity: 'sensor.rem' });
 const spinStates = (rem) => ({ 'sensor.w': { state: 'Running', attributes: {}, last_changed: 'T0' },
   'sensor.rem': { state: String(rem), attributes: {}, last_changed: 'r' + rem } });
@@ -3736,7 +3736,7 @@ check('programme : une lecture ordinaire n\'est pas capitalisee', progName('1.5 
 // the integration's own wording and the user's language.
 function withFormatter(config, raw, formatted) {
   const c = new Card();
-  c.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'washer',
+  c.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'washer',
     state_entity: 'sensor.w', program_entity: 'sensor.p', ...config });
   const states = { 'sensor.w': { state: 'Running', attributes: {} },
                    'sensor.p': { state: raw, attributes: {} } };
@@ -3872,7 +3872,7 @@ check('etape : en pause, la pause l\'emporte sur l\'etape', stateLine(staged('pa
   const reason = ['ok', 'temp_error', 'filament_runout', 'filament_jam', 'level_failed', 'bed_adhesion_failed', 'filament_about_to_runout'];
   const AL = (id, state, options, lang) => {
     const c = new Card();
-    c.setConfig({ type: 'custom:ha-appliance-card', ...P3, alerts_entities: [id] });
+    c.setConfig({ type: 'custom:aeb-ha-appliance-card', ...P3, alerts_entities: [id] });
     c._hass = { ...HASS({ 'sensor.p3_status': { state: 'printing', attributes: {} }, [id]: { state, attributes: { friendly_name: 'Printer Reason', options } } }), ...(lang ? { language: lang, locale: { language: lang } } : {}) };
     c._render();
     return [...markup(c).matchAll(/class="alert-label">([^<]*)</g)].map((m) => m[1]).join('|');
@@ -4130,7 +4130,7 @@ contains('duree : horloge a zero', remIn('00:00:00', {}), 'Done');
   clockAt(0);
   const H3 = (state, m) => ({ s: state, lu: (T0 + m * MIN) / 1000 });
   const c = new Card();
-  c.setConfig({ type: 'custom:ha-appliance-card', ...P3, remaining_time_entity: 'sensor.p3_left' });
+  c.setConfig({ type: 'custom:aeb-ha-appliance-card', ...P3, remaining_time_entity: 'sensor.p3_left' });
   c._hass = { ...HASS({ 'sensor.p3_status': { state: 'printing', attributes: {}, last_changed: at(-25) },
     'sensor.p3_left': { state: String(35 * 60), attributes: {} } }),
     callWS: () => Promise.resolve({ 'sensor.p3_status': [H3('standby', -60), H3('printing', -40), H3('paused', -30), H3('printing', -25)] }) };
@@ -4192,7 +4192,7 @@ contains('editeur : le fichier imprime a son libelle', edHtml('printer_3d'), 'Pr
     'button.p1s_x_pause', 'button.p1s_x_resume', 'button.p1s_x_emergency_stop', 'button.p1s_x_stop',
     'sensor.p1s_x_extruder_power', 'sensor.p1s_x_plug_power'];
   const ed = new Editor();
-  ed.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'printer_3d', state_entity: 'sensor.p1s_x_print_status' });
+  ed.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'printer_3d', state_entity: 'sensor.p1s_x_print_status' });
   ed.hass = { ...HASS(Object.fromEntries(ids.map(id => [id, { state: '1', attributes: {} }]))),
     entities: Object.fromEntries(ids.map(id => [id, { device_id: 'p1s' }])) };
   const sug = ed.events.at(-1)?.detail?.config || {};
@@ -4229,7 +4229,7 @@ contains('editeur : le fichier imprime a son libelle', edHtml('printer_3d'), 'Pr
   const unit = (id) => /print_time$/.test(id) ? { unit_of_measurement: 'min', device_class: 'duration' } : /(begin|end)_time$/.test(id) ? { device_class: 'timestamp' }
     : /temp/.test(id) ? { unit_of_measurement: '°C', device_class: 'temperature' } : /memory/.test(id) ? { unit_of_measurement: 'MB', device_class: 'data_size' } : {};
   const ed = new Editor();
-  ed.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'printer_3d', state_entity: `sensor.${P}_statut_actuel` });
+  ed.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'printer_3d', state_entity: `sensor.${P}_statut_actuel` });
   ed.hass = { ...HASS(Object.fromEntries(ids.map(id => [id, { state: '1', attributes: unit(id) }]))),
     entities: Object.fromEntries(ids.map(id => [id, { device_id: 'cc2' }])) };
   const sug = ed.events.at(-1)?.detail?.config || {};
@@ -4250,7 +4250,7 @@ contains('editeur : le fichier imprime a son libelle', edHtml('printer_3d'), 'Pr
     'sensor.octoprint_target_bed_temp', 'sensor.octoprint_actual_bed_temp', 'sensor.octoprint_current_file_size',
     'sensor.octoprint_current_file', 'sensor.octoprint_estimated_finish_time', 'button.octoprint_stop_job'];
   const ed = new Editor();
-  ed.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'printer_3d', state_entity: 'sensor.octoprint_current_state' });
+  ed.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'printer_3d', state_entity: 'sensor.octoprint_current_state' });
   ed.hass = { ...HASS(Object.fromEntries(ids.map(id => [id, { state: '1', attributes: {} }]))),
     entities: Object.fromEntries(ids.map(id => [id, { device_id: 'op' }])) };
   const sug = ed.events.at(-1)?.detail?.config || {};
@@ -4267,7 +4267,7 @@ contains('editeur : le fichier imprime a son libelle', edHtml('printer_3d'), 'Pr
     'sensor.voron_bed_temperature', 'number.voron_bed_target', 'sensor.voron_print_time_left', 'button.voron_cancel_print',
     'button.voron_emergency_stop', 'sensor.voron_extruder_power', 'sensor.voron_bed_power'];
   const ed = new Editor();
-  ed.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'printer_3d', state_entity: 'sensor.voron_current_print_state' });
+  ed.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'printer_3d', state_entity: 'sensor.voron_current_print_state' });
   ed.hass = { ...HASS(Object.fromEntries(ids.map(id => [id, { state: '1', attributes: {} }]))),
     entities: Object.fromEntries(ids.map(id => [id, { device_id: 'vo' }])) };
   const sug = ed.events.at(-1)?.detail?.config || {};
@@ -4494,7 +4494,7 @@ check('editeur : cochee, la phase est offerte',
 {
   const ids = ['sensor.washer_dryer_machine_state', 'sensor.washer_dryer_program_phase'];
   const ed = new Editor();
-  ed.setConfig({ type: 'custom:ha-appliance-card', state_entity: 'sensor.washer_dryer_machine_state' });
+  ed.setConfig({ type: 'custom:aeb-ha-appliance-card', state_entity: 'sensor.washer_dryer_machine_state' });
   ed.hass = { ...HASS(Object.fromEntries(ids.map(id => [id, { state: 'Drying', attributes: {} }]))),
     entities: Object.fromEntries(ids.map(id => [id, { device_id: 'wd' }])) };
   const sug = ed.events.at(-1)?.detail?.config || {};
@@ -4687,7 +4687,7 @@ for (const [type, ids] of [
   ['dishwasher', ['sensor.dishwasher_status', 'sensor.dishwasher_program_phase']],
 ]) {
   const ed = new Editor();
-  ed.setConfig({ type: 'custom:ha-appliance-card', appliance_type: type, state_entity: ids[0] });
+  ed.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: type, state_entity: ids[0] });
   ed.hass = { ...HASS(Object.fromEntries(ids.map(id => [id, { state: 'Idle', attributes: {} }]))),
     entities: Object.fromEntries(ids.map(id => [id, { device_id: type }])) };
   const sug = ed.events.at(-1)?.detail?.config || {};
@@ -4821,7 +4821,7 @@ check('homewhiz lavante-sechante : l\'essorage ne seche pas',
     'sensor.hw_start_delay', 'sensor.hw_programme_end_time', 'sensor.hw_delay_start_time',
     'number.hw_start_delay', 'switch.hw_steam', 'binary_sensor.hw_remote_control', 'binary_sensor.hw_door_is_open'];
   const ed = new Editor();
-  ed.setConfig({ type: 'custom:ha-appliance-card', state_entity: 'sensor.hw_state' });
+  ed.setConfig({ type: 'custom:aeb-ha-appliance-card', state_entity: 'sensor.hw_state' });
   ed.hass = { ...HASS(Object.fromEntries(ids.map(id => [id, { state: 'x', attributes: {} }]))),
     entities: Object.fromEntries(ids.map(id => [id, { device_id: 'hw' }])) };
   const sug = ed.events.at(-1)?.detail?.config || {};
@@ -4832,7 +4832,7 @@ check('homewhiz lavante-sechante : l\'essorage ne seche pas',
 {
   const ids = ['sensor.lv_state', 'sensor.lv_program_start', 'number.lv_start_delay', 'button.lv_start'];
   const ed = new Editor();
-  ed.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'washer', state_entity: 'sensor.lv_state' });
+  ed.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'washer', state_entity: 'sensor.lv_state' });
   ed.hass = { ...HASS(Object.fromEntries(ids.map(id => [id, { state: 'x', attributes: {} }]))),
     entities: Object.fromEntries(ids.map(id => [id, { device_id: 'lv' }])) };
   const sug = ed.events.at(-1)?.detail?.config || {};
@@ -5294,7 +5294,7 @@ check('ecran : en erreur, l\'heure aussi', /^\d\d:\d\d$/.test(lcd(fJam)), true);
 {
   // The screen keeps the profile's clock too (issue #26), still without AM/PM.
   const c = new Card();
-  c.setConfig({ type: 'custom:ha-appliance-card', ...CFG_IN });
+  c.setConfig({ type: 'custom:aeb-ha-appliance-card', ...CFG_IN });
   // A zone where it is afternoon, so 12 and 24 hours cannot read the same.
   const hourIn = z => Number(new Date().toLocaleTimeString('en-GB', { hour: '2-digit', hourCycle: 'h23', timeZone: z }));
   const zone = ['Asia/Tokyo', 'Europe/London', 'America/New_York', 'Pacific/Honolulu'].find(z => hourIn(z) >= 13);
@@ -5333,7 +5333,7 @@ check('gamelle : un bourrage laisse les croquettes', /class="pf-heap"/.test(fJam
 const pressed = (config, states) => {
   const calls = [];
   const c = new Card();
-  c.setConfig({ type: 'custom:ha-appliance-card', ...config });
+  c.setConfig({ type: 'custom:aeb-ha-appliance-card', ...config });
   c._hass = { ...HASS(states), callService: (domain, service, data) => calls.push({ domain, service, data }) };
   c._render();
   c._call(config.start_entity, { option: config.start_option, value: config.start_value });
@@ -5414,7 +5414,7 @@ check('commande : sur son domaine aussi', helperButton.calls.at(-1)?.domain, 'in
 {
   const calls = [];
   const c = new Card();
-  c.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'pet_feeder',
+  c.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'pet_feeder',
     start_entity: 'select.feed', start_option: 'schedule' });
   c._hass = { ...HASS({ 'select.feed': { state: 'manual', attributes: { options: ['manual', 'schedule'] } } }),
     callService: (domain, service, data) => calls.push({ domain, service, data }) };
@@ -5429,7 +5429,7 @@ check('commande : sur son domaine aussi', helperButton.calls.at(-1)?.domain, 'in
 {
   const calls = [];
   const c = new Card();
-  c.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'pet_feeder',
+  c.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'pet_feeder',
     start_entity: 'number.portions', start_value: '4' });
   c._hass = { ...HASS({ 'number.portions': { state: '1', attributes: {} } }),
     callService: (domain, service, data) => calls.push({ domain, service, data }) };
@@ -5484,7 +5484,7 @@ contains('commande : la valeur aussi',
   // The option is only asked for when there is a choice to make.
   const withSelect = (options) => {
     const ed = new Editor();
-    ed.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'pet_feeder', start_entity: 'select.feed' });
+    ed.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'pet_feeder', start_entity: 'select.feed' });
     ed.hass = HASS({ 'select.feed': { state: '', attributes: { options } } });
     return markup(ed._root);
   };
@@ -5493,11 +5493,11 @@ contains('commande : la valeur aussi',
   check('editeur : deux options, le choix est demande',
     /data-field="start_option"/.test(withSelect(['manual', 'schedule'])), true);
   const edNumber = new Editor();
-  edNumber.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'pet_feeder', start_entity: 'number.feed' });
+  edNumber.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'pet_feeder', start_entity: 'number.feed' });
   edNumber.hass = HASS({ 'number.feed': { state: '3', attributes: {} } });
   check('editeur : un number demande sa valeur', /data-field="start_value"/.test(markup(edNumber._root)), true);
   const edScript = new Editor();
-  edScript.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'pet_feeder', start_entity: 'script.feed' });
+  edScript.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'pet_feeder', start_entity: 'script.feed' });
   edScript.hass = HASS({ 'script.feed': { state: 'off', attributes: {} } });
   const scripted = markup(edScript._root);
   check('editeur : un script ne demande ni option ni valeur',
@@ -5510,7 +5510,7 @@ contains('commande : la valeur aussi',
     'sensor.croquettes_feeding_size', 'sensor.croquettes_schedule', 'sensor.croquettes_schedule_pretty',
     'binary_sensor.croquettes_error'];
   const ed = new Editor();
-  ed.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'pet_feeder', state_entity: 'binary_sensor.croquettes_error' });
+  ed.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'pet_feeder', state_entity: 'binary_sensor.croquettes_error' });
   ed.hass = { ...HASS(Object.fromEntries(ids.map(id => [id, { state: '1', attributes: {} }]))),
     entities: Object.fromEntries(ids.map(id => [id, { device_id: 'aq' }])) };
   const sug = ed.events.at(-1)?.detail?.config || {};
@@ -5528,7 +5528,7 @@ contains('commande : la valeur aussi',
   const ids = ['script.distribuer_chat_exterieur', 'number.wifi_feeder_distribuer',
     'binary_sensor.wifi_feeder_alimentation', 'sensor.croquettes_exterieur_distributions_du_jour'];
   const ed = new Editor();
-  ed.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'pet_feeder',
+  ed.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'pet_feeder',
     state_entity: 'binary_sensor.wifi_feeder_alimentation' });
   ed.hass = { ...HASS(Object.fromEntries(ids.map(id => [id, { state: '1', attributes: {} }]))),
     entities: Object.fromEntries(ids.map(id => [id, { device_id: 'tu' }])) };
@@ -5562,7 +5562,7 @@ const hcEvent = (state, name, extra = {}) =>
 function alertCard(config, states, withRegistry = true, open = true) {
   const all = { 'sensor.dw_state': { state: 'Ready', attributes: { friendly_name: 'Dishwasher Operation state' } }, ...states };
   const c = new Card();
-  c.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'dishwasher', state_entity: 'sensor.dw_state', ...config });
+  c.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'dishwasher', state_entity: 'sensor.dw_state', ...config });
   c._hass = { ...HASS(all),
     entities: withRegistry ? Object.fromEntries(Object.keys(all).map(id => [id, { device_id: 'dw' }])) : {},
     devices: withRegistry ? { dw: { name: 'Dishwasher' } } : {} };
@@ -5796,7 +5796,7 @@ function alertEditor(config = {}, extraStates = {}, extraDevice = {}) {
     entities[id] = key ? { device_id: 'dw', translation_key: key } : { device_id: 'dw' };
   }
   const ed = new Editor();
-  ed.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'dishwasher', state_entity: 'sensor.dw_state',
+  ed.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'dishwasher', state_entity: 'sensor.dw_state',
     door_entity: 'binary_sensor.dw_door', ...config });
   ed.hass = { ...HASS(states), entities, devices: { dw: { name: 'Dishwasher' } } };
   return ed;
@@ -5913,7 +5913,7 @@ const alertSelect = ed => ed._root.querySelector('[data-role="alerts-add-select"
   // An appliance with nothing to offer: the panel stays closed, the menu
   // keeps only the other entity.
   const bare = new Editor();
-  bare.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'dishwasher', state_entity: 'sensor.other_state' });
+  bare.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'dishwasher', state_entity: 'sensor.other_state' });
   bare.hass = HASS({ 'sensor.other_state': { state: 'Ready', attributes: {} } });
   const h = markup(bare._root);
   check('editeur alertes : ferme tant qu\'il n\'y a rien', /data-panel="alerts" open/.test(h), false);
@@ -6065,7 +6065,7 @@ check('coins : indisponible, non', cornerAs('switch.feeder_forcing', 'unavailabl
 {
   const kindOf = (id, name, key) => {
     const c = new Card();
-    c.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'pet_feeder', state_entity: 'sensor.feeder_state',
+    c.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'pet_feeder', state_entity: 'sensor.feeder_state',
       corner_entities: [id] });
     c._hass = { ...HASS({ ...CORNER_ST, [id]: { state: 'on', attributes: { friendly_name: name } } }),
       entities: key ? { [id]: { translation_key: key } } : {} };
@@ -6100,7 +6100,7 @@ check('coins : indisponible, non', cornerAs('switch.feeder_forcing', 'unavailabl
   const calls = [];
   const cardFor = (list) => {
     const c = new Card();
-    c.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'pet_feeder', name: 'Feeder',
+    c.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'pet_feeder', name: 'Feeder',
       state_entity: 'sensor.feeder_state', corner_entities: list });
     c._hass = { ...HASS({ ...CORNER_ST, 'input_boolean.feeder_holiday': { state: 'off', attributes: {} } }),
       callService: (domain, service, data) => calls.push(`${domain}.${service} ${data.entity_id}`) };
@@ -6219,7 +6219,7 @@ check('editeur coins : ni ce qu\'une ligne montre',
   // A feeder is often set up with no state at all: the menus find the device
   // through the card's other entities, the first that belongs to one.
   const ed = new Editor();
-  ed.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'pet_feeder', start_entity: 'script.feed',
+  ed.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'pet_feeder', start_entity: 'script.feed',
     portions_today_entity: 'sensor.cq_portions' });
   ed.hass = { ...HASS({
     'script.feed': { state: 'off', attributes: {} },
@@ -6241,7 +6241,7 @@ check('editeur coins : ni ce qu\'une ligne montre',
   // A state entity that no longer exists finds no appliance, rather than
   // offering every switch of the house.
   const ed = new Editor();
-  ed.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'washer', state_entity: 'sensor.w_state' });
+  ed.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'washer', state_entity: 'sensor.w_state' });
   ed.hass = HASS({ 'switch.plug': { state: 'on', attributes: { friendly_name: 'Plug' } } });
   check('editeur coins : une entite d\'etat introuvable ne propose rien', cornerMenu(markup(ed._root)).join(' / '),
     ':Add a switch or a button\u2026 / __other__:Other entity\u2026');
@@ -6263,7 +6263,7 @@ contains('editeur coins : titre en anglais', markup(cornerEditor()._root), '<sum
 {
   const modelOf = (config) => {
     const ed = new Editor();
-    ed.setConfig({ type: 'custom:ha-appliance-card', start_entity: 'script.feed', ...config });
+    ed.setConfig({ type: 'custom:aeb-ha-appliance-card', start_entity: 'script.feed', ...config });
     ed.hass = HASS({ 'script.feed': { state: 'off', attributes: {} } });
     return markup(ed._root);
   };
@@ -6288,12 +6288,12 @@ contains('editeur coins : titre en anglais', markup(cornerEditor()._root), '<sum
   {
     // Changing the model alone fills no field, and the field still has to come.
     const ed = new Editor();
-    ed.setConfig({ type: 'custom:ha-appliance-card', start_entity: 'script.feed', appliance_type: 'pet_feeder', feeder_layout: 'tower' });
+    ed.setConfig({ type: 'custom:aeb-ha-appliance-card', start_entity: 'script.feed', appliance_type: 'pet_feeder', feeder_layout: 'tower' });
     ed.hass = HASS({ 'script.feed': { state: 'off', attributes: {} } });
     const before = hasLevelB(markup(ed._root));
-    ed.setConfig({ type: 'custom:ha-appliance-card', start_entity: 'script.feed', appliance_type: 'pet_feeder', feeder_layout: 'dual_split' });
+    ed.setConfig({ type: 'custom:aeb-ha-appliance-card', start_entity: 'script.feed', appliance_type: 'pet_feeder', feeder_layout: 'dual_split' });
     const after = hasLevelB(markup(ed._root));
-    ed.setConfig({ type: 'custom:ha-appliance-card', start_entity: 'script.feed', appliance_type: 'pet_feeder', feeder_layout: 'double' });
+    ed.setConfig({ type: 'custom:aeb-ha-appliance-card', start_entity: 'script.feed', appliance_type: 'pet_feeder', feeder_layout: 'double' });
     check('editeur second reservoir : absent avant', before, false);
     check('editeur second reservoir : apparait quand on choisit dual_split', after, true);
     check('editeur second reservoir : et repart avec un autre modele', hasLevelB(markup(ed._root)), false);
@@ -6316,7 +6316,7 @@ function suggestOn(type, stateId, list, config = {}) {
     entities[id] = key ? { device_id: 'hc', translation_key: key } : { device_id: 'hc' };
   }
   const ed = new Editor();
-  ed.setConfig({ type: 'custom:ha-appliance-card', appliance_type: type, state_entity: stateId, ...config });
+  ed.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: type, state_entity: stateId, ...config });
   ed.hass = { ...HASS(states), entities };
   return { ed, sug: ed.events.at(-1)?.detail?.config || {} };
 }
@@ -6799,7 +6799,7 @@ check('editeur poele : pas de programme', markup(psEd).includes('data-toggle="pr
   const ids = ['climate.stufa', 'sensor.stufa_status', 'sensor.stufa_alarm', 'sensor.stufa_real_power', 'number.stufa_power',
     'sensor.stufa_wood_combustion_temperature', 'sensor.stufa_smoke_temperature', 'sensor.stufa_air_temperature', 'sensor.stufa_pellet_level', 'select.stufa_fan_mode'];
   const ed = new Editor();
-  ed.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'pellet_stove', state_entity: 'climate.stufa' });
+  ed.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'pellet_stove', state_entity: 'climate.stufa' });
   ed.hass = { ...HASS(Object.fromEntries(ids.map(id => [id, { state: '1', attributes: {} }]))),
     entities: Object.fromEntries(ids.map(id => [id, { device_id: 'stufa' }])) };
   const sug = ed.events.at(-1)?.detail?.config || {};
@@ -6986,7 +6986,7 @@ check('editeur : pas de volet sur un lave-linge', markup(newEditor({ state_entit
   const ids = ['climate.salon', 'select.salon_vertical_swing', 'select.salon_horizontal_swing', 'switch.salon_nanoe',
     'sensor.salon_outside_temperature', 'sensor.salon_inside_temperature', 'sensor.salon_current_power', 'sensor.salon_daily_energy'];
   const ed = new Editor();
-  ed.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'air_conditioner', state_entity: 'climate.salon' });
+  ed.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'air_conditioner', state_entity: 'climate.salon' });
   ed.hass = { ...HASS(Object.fromEntries(ids.map(id => [id, { state: '1', attributes: {} }]))),
     entities: Object.fromEntries(ids.map(id => [id, { device_id: 'salon' }])) };
   const sug = ed.events.at(-1)?.detail?.config || {};
@@ -7159,7 +7159,7 @@ contains('seche-serviettes : les barres chauffent en boost', twel('heat', { pres
   const s = (state, attributes = {}) => ({ state, attributes });
   const act = (cfg, states) => {
     const c = new Card(), calls = [];
-    c.setConfig({ type: 'custom:ha-appliance-card', ...cfg });
+    c.setConfig({ type: 'custom:aeb-ha-appliance-card', ...cfg });
     c._hass = { ...HASS(states), callService: (d, sv, data) => calls.push({ d, sv, data }) };
     c._render();
     return { c, calls, html: markup(c) };
@@ -7220,7 +7220,7 @@ contains('seche-serviettes : les barres chauffent en boost', twel('heat', { pres
   check('172 : une fenetre n est pas du vent', ['sensor.window_speed', 'sensor.ventilation_speed'].some((id) => /^wind_/.test(auto(id, '') || '')), false);
   // It turns by the shorter way: from 350 to 10, twenty degrees forward.
   const c = new Card();
-  c.setConfig({ type: 'custom:ha-appliance-card', ...C });
+  c.setConfig({ type: 'custom:aeb-ha-appliance-card', ...C });
   c._hass = HASS(st(12, 350)); c._render();
   check('172 : au premier affichage, il ne tourne pas', /wn-turn"/.test(markup(c)), false);
   c._hass = HASS(st(12, 10)); c._render();
@@ -7237,7 +7237,7 @@ contains('seche-serviettes : les barres chauffent en boost', twel('heat', { pres
 {
   const act = (state, extra = {}, cfg = {}) => {
     const c = new Card(), calls = [];
-    c.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'thermostat', state_entity: 'climate.ch1', show_toggle: true, ...cfg });
+    c.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'thermostat', state_entity: 'climate.ch1', show_toggle: true, ...cfg });
     c._hass = { ...HASS({ 'climate.ch1': { state, attributes: { hvac_modes: ['off', 'heat', 'auto'], current_temperature: 19, temperature: 20, ...extra } } }), callService: (d, sv, data) => calls.push({ d, sv, data }) };
     c._render();
     const btn = (/<div class="action-btn ([a-z ]*)" data-entity="climate\.[^"]*" data-option="([^"]*)"/.exec(markup(c)) || [, '', '']);
@@ -7296,7 +7296,7 @@ contains('seche-serviettes : les barres chauffent en boost', twel('heat', { pres
   // switch always on, its select the wire.
   const act = (cfg, states) => {
     const c = new Card(), calls = [];
-    c.setConfig({ type: 'custom:ha-appliance-card', ...cfg });
+    c.setConfig({ type: 'custom:aeb-ha-appliance-card', ...cfg });
     c._hass = { ...HASS(states), callService: (d, sv, data) => calls.push({ d, sv, data }) };
     c._render();
     return { c, calls, html: markup(c) };
@@ -7358,7 +7358,7 @@ check('editeur : pas de reservoir sur un lave-linge', markup(newEditor({ state_e
 {
   const ids = ['humidifier.cave', 'binary_sensor.cave_tank_full', 'select.cave_fan_speed', 'sensor.cave_power'];
   const ed = new Editor();
-  ed.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'dehumidifier', state_entity: 'humidifier.cave' });
+  ed.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'dehumidifier', state_entity: 'humidifier.cave' });
   ed.hass = { ...HASS(Object.fromEntries(ids.map(id => [id, { state: '1', attributes: {} }]))),
     entities: Object.fromEntries(ids.map(id => [id, { device_id: 'cave' }])) };
   const sug = ed.events.at(-1)?.detail?.config || {};
@@ -7509,7 +7509,7 @@ check('detection friteuse : le modele designe la friteuse', isFryer('sensor.x', 
   const ids = ['sensor.airfryer_status', 'binary_sensor.airfryer_drawer', 'binary_sensor.airfryer_shake_reminder',
     'sensor.airfryer_time_remaining', 'sensor.airfryer_target_temperature', 'sensor.airfryer_power'];
   const ed = new Editor();
-  ed.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'air_fryer', state_entity: 'sensor.airfryer_status' });
+  ed.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'air_fryer', state_entity: 'sensor.airfryer_status' });
   ed.hass = { ...HASS(Object.fromEntries(ids.map(id => [id, { state: '1', attributes: {} }]))),
     entities: Object.fromEntries(ids.map(id => [id, { device_id: 'af' }])) };
   const sug = ed.events.at(-1)?.detail?.config || {};
@@ -7521,7 +7521,7 @@ check('detection friteuse : le modele designe la friteuse', isFryer('sensor.x', 
 {
   const ids = ['sensor.xiaomi_status', 'sensor.xiaomi_left_time'];
   const ed = new Editor();
-  ed.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'air_fryer', state_entity: 'sensor.xiaomi_status' });
+  ed.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'air_fryer', state_entity: 'sensor.xiaomi_status' });
   ed.hass = { ...HASS(Object.fromEntries(ids.map(id => [id, { state: '1', attributes: {} }]))),
     entities: Object.fromEntries(ids.map(id => [id, { device_id: 'x' }])) };
   check('suggestion friteuse : le left_time de Xiaomi', (ed.events.at(-1)?.detail?.config || {}).remaining_time_entity, 'sensor.xiaomi_left_time');
@@ -7715,7 +7715,7 @@ const dwRed = render({ appliance_type: 'dishwasher', state_entity: 'sensor.dw',
   { 'sensor.dw': { state: 'Idle', attributes: {} } });
 contains('couleur du corps : le preset rouge fonce est injecte', dwRed, '--ac-body: #7f2a2e;');
 {
-  const ed = newEditor({ type: 'custom:ha-appliance-card', appliance_type: 'washer', state_entity: 'sensor.w' });
+  const ed = newEditor({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'washer', state_entity: 'sensor.w' });
   const html = markup(ed);
   check('editeur : rouge fonce propose dans la couleur', /value="red"/.test(html), true);
 }
@@ -7724,7 +7724,7 @@ contains('couleur du corps : le preset rouge fonce est injecte', dwRed, '--ac-bo
 const itFmt = (st) => ({ cool: 'Raffreddamento', heat: 'Riscaldamento' })[st.state] || st.state;
 function rawAc(extra, hassExtra) {
   const c = new Card();
-  c.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'air_conditioner',
+  c.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'air_conditioner',
                 state_entity: 'climate.split', state_show_raw: true, ...extra });
   c._hass = { ...HASS({ 'climate.split': { state: 'cool', attributes: { hvac_action: 'cooling' } } }), ...hassExtra };
   c._render();
@@ -7807,7 +7807,7 @@ check('texte brut decoche : le libelle de la card',
   const mk = (mode) => {
     const calls = [];
     const c = new Card();
-    c.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'washer', state_entity: 'sensor.w',
+    c.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'washer', state_entity: 'sensor.w',
       stop_entity: 'button.stop', corner_entities: ['switch.lock'], ...(mode !== undefined ? { controls_activation: mode } : {}) });
     c._hass = { ...HASS(ST), callService: (domain, service, data) => calls.push({ domain, service, data }) };
     c._render();
@@ -8151,7 +8151,7 @@ check('borne : la puissance au repos se lit encore', evLine(evR('Available', OPT
   check('borne : les cinq commandes', actionBtns(evR('Charging', ctl, st)).join('|'), 'Power:on|Start:|Pause:|Resume:|Stop:');
   const calls = [];
   const c = new Card();
-  c.setConfig({ type: 'custom:ha-appliance-card', ...EVC, ...ctl });
+  c.setConfig({ type: 'custom:aeb-ha-appliance-card', ...EVC, ...ctl });
   c._hass = { ...HASS(evSt('Charging', st)), callService: (domain, service, data) => calls.push({ domain, service, data }) };
   c._render();
   const btn = id => c._root.querySelectorAll('.action-btn, .light-badge').find(n => n.getAttribute('data-entity') === id);
@@ -8336,12 +8336,12 @@ check('repli : l interrupteur ne dit pas en marche', stateLine(render({ applianc
 check('repli : une erreur l emporte', evMode(render({ ...FB, error_entity: 'binary_sensor.err' },
   { 'binary_sensor.plug': { state: 'on', attributes: {} }, 'sensor.p': W(3000), 'binary_sensor.err': { state: 'on', attributes: {} } })), 'error');
 check('repli : texte brut, jamais des watts', stateLine(render({ appliance_type: 'ev_charger', state_entity: 'sensor.p', power_entity: 'sensor.p', state_show_raw: true }, { 'sensor.p': W(3000) })), 'Charging');
-check('repli : sans state_entity, la carte est acceptee', evNoThrow(() => new Card().setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'ev_charger', vehicle_entity: 'binary_sensor.plug' })), true);
-check('repli : le compteur seul aussi', evNoThrow(() => new Card().setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'ev_charger', power_entity: 'sensor.p' })), true);
-check('repli : la prise designe la borne', evNoThrow(() => new Card().setConfig({ type: 'custom:ha-appliance-card', vehicle_entity: 'binary_sensor.plug' })), true);
-check('repli : une borne sans rien est refusee', evNoThrow(() => new Card().setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'ev_charger' })), false);
-check('repli : la session seule ne suffit pas', evNoThrow(() => new Card().setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'ev_charger', session_energy_entity: 'sensor.e' })), false);
-check('repli : un lave-linge sans etat reste refuse', evNoThrow(() => new Card().setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'washer', power_entity: 'sensor.p' })), false);
+check('repli : sans state_entity, la carte est acceptee', evNoThrow(() => new Card().setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'ev_charger', vehicle_entity: 'binary_sensor.plug' })), true);
+check('repli : le compteur seul aussi', evNoThrow(() => new Card().setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'ev_charger', power_entity: 'sensor.p' })), true);
+check('repli : la prise designe la borne', evNoThrow(() => new Card().setConfig({ type: 'custom:aeb-ha-appliance-card', vehicle_entity: 'binary_sensor.plug' })), true);
+check('repli : une borne sans rien est refusee', evNoThrow(() => new Card().setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'ev_charger' })), false);
+check('repli : la session seule ne suffit pas', evNoThrow(() => new Card().setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'ev_charger', session_energy_entity: 'sensor.e' })), false);
+check('repli : un lave-linge sans etat reste refuse', evNoThrow(() => new Card().setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'washer', power_entity: 'sensor.p' })), false);
 check('repli : une prise connectee lit encore un lave-linge', stateLine(render({ appliance_type: 'washer', state_entity: 'switch.p', power_entity: 'sensor.p', power_on_threshold: 5 },
   { 'switch.p': { state: 'on', attributes: {} }, 'sensor.p': W(1800) })), 'Heating');
 {
@@ -8489,7 +8489,7 @@ check('editeur : pas de commande de charge sur une hotte', markup(newEditor({ st
   // The suggestions, from the entities of three integrations and Webasto's.
   const suggest = (state, ids) => {
     const ed = new Editor();
-    ed.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'ev_charger', state_entity: state });
+    ed.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'ev_charger', state_entity: state });
     ed.hass = { ...HASS(Object.fromEntries(ids.concat(state).map(id => [id, { state: '1', attributes: {} }]))),
       entities: Object.fromEntries(ids.concat(state).map(id => [id, { device_id: 'cp' }])) };
     return ed.events.at(-1)?.detail?.config || {};
@@ -8723,7 +8723,7 @@ check('borne : ni un statut reconnu', evMode(evR('SuspendedEVSE', { power_entity
   check('repli anime : debranchee', seq(FB, [plugAt('on', 0), plugAt('off', 0)]), 'plug-out');
   {
     const { card } = build(EVC, evSt('Available'));
-    card.setConfig({ type: 'custom:ha-appliance-card', ...EVC, name: 'Garage' });
+    card.setConfig({ type: 'custom:aeb-ha-appliance-card', ...EVC, name: 'Garage' });
     check('borne anime : une nouvelle configuration repart de rien', shotOf(rerender(card, evSt('Preparing'))), 'none');
   }
   // Nothing need change once a shot is over: the card wakes itself up and
@@ -8978,7 +8978,7 @@ check('borne : ni un statut reconnu', evMode(evR('SuspendedEVSE', { power_entity
   check('detection borne : la puissance rendue la designe', isEv('sensor.x', {}, { discharge_power_entity: 'sensor.y' }), true);
   const suggest = (state, ids) => {
     const ed = new Editor();
-    ed.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'ev_charger', state_entity: state });
+    ed.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'ev_charger', state_entity: state });
     ed.hass = { ...HASS(Object.fromEntries(ids.concat(state).map(id => [id, { state: '1', attributes: {} }]))),
       entities: Object.fromEntries(ids.concat(state).map(id => [id, { device_id: 'cp' }])) };
     return ed.events.at(-1)?.detail?.config || {};
@@ -9164,7 +9164,7 @@ check('borne : ni un statut reconnu', evMode(evR('SuspendedEVSE', { power_entity
     infoLine(render({ appliance_type: 'hood', state_entity: 'fan.hood', filter_life_entity: 'sensor.hood_filter' },
       { 'fan.hood': { state: 'off', attributes: {} }, 'sensor.hood_filter': { state: '40', attributes: { unit_of_measurement: '%' } } }), 'Filter').replace(/\s/g, ' '), '40 %');
   const ed = new Editor();
-  ed.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'pet_fountain', state_entity: 'switch.fountain_power' });
+  ed.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'pet_fountain', state_entity: 'switch.fountain_power' });
   ed.hass = HASS(FT);
   const eh = markup(ed._root);
   check('editeur fontaine : le type se choisit', /<option value="pet_fountain"\s*selected>Pet fountain</.test(eh), true);
@@ -9884,7 +9884,7 @@ check('borne : ni un statut reconnu', evMode(evR('SuspendedEVSE', { power_entity
     card.style = { setProperty: (k, v) => { set[k] = v; }, removeProperty: (k) => { delete set[k]; } };
     card._render();
     check('hauteur : l hote prend 100 %', set.height, '100%');
-    card.setConfig({ type: 'custom:ha-appliance-card', ...F });
+    card.setConfig({ type: 'custom:aeb-ha-appliance-card', ...F });
     card._render();
     check('hauteur : sans l option, rien', set.height, undefined);
   }
@@ -9920,7 +9920,7 @@ check('borne : ni un statut reconnu', evMode(evR('SuspendedEVSE', { power_entity
     card._card.classList = { toggle: (c, v) => (v ? on.add(c) : on.delete(c)) };
     card._render();
     check('apparence : classe clear posee', on.has('clear'), true);
-    card.setConfig({ type: 'custom:ha-appliance-card', ...A });
+    card.setConfig({ type: 'custom:aeb-ha-appliance-card', ...A });
     card._render();
     check('apparence : classe clear retiree', on.has('clear'), false);
   }
@@ -10339,7 +10339,7 @@ check('borne : ni un statut reconnu', evMode(evR('SuspendedEVSE', { power_entity
   {
     const ids = ['fan.salon', 'sensor.salon_pm2_5', 'switch.salon_night_mode', 'climate.salon'];
     const ed = new Editor();
-    ed.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'air_purifier', state_entity: 'fan.salon' });
+    ed.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'air_purifier', state_entity: 'fan.salon' });
     ed.hass = { ...HASS(Object.fromEntries(ids.map(id => [id, { state: '1', attributes: {} }]))),
       entities: Object.fromEntries(ids.map(id => [id, { device_id: 'salon' }])) };
     const sug = ed.events.at(-1)?.detail?.config || {};
@@ -10358,7 +10358,7 @@ check('borne : ni un statut reconnu', evMode(evR('SuspendedEVSE', { power_entity
   const netHass = (states, entities = {}, devices = {}) => ({ ...HASS(states), entities, devices });
   const netBuild = (config, states, entities, devices) => {
     const c = new Card();
-    c.setConfig({ type: 'custom:ha-appliance-card', ...config });
+    c.setConfig({ type: 'custom:aeb-ha-appliance-card', ...config });
     c._hass = netHass(states, entities, devices);
     c._render();
     return markup(c);
@@ -10505,7 +10505,7 @@ check('borne : ni un statut reconnu', evMode(evR('SuspendedEVSE', { power_entity
     const devices = { trk: { name: 'NAS' }, nas: { name: 'NAS' }, d1: { name: 'NAS (Disk 1)', via_device_id: 'nas' },
       d2: { name: 'NAS (Disk 2)', via_device_id: 'nas' }, v1: { name: 'NAS (Volume 1)', via_device_id: 'nas' } };
     const ed = new Editor();
-    ed.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'network', state_entity: 'device_tracker.nas' });
+    ed.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'network', state_entity: 'device_tracker.nas' });
     ed.hass = netHass(states, ents, devices);
     const sug = ed.events.at(-1)?.detail?.config || {};
     check('suggestion reseau : le processeur total', sug.cpu_entity, 'sensor.nas_cpu_utilization_total');
@@ -10529,7 +10529,7 @@ check('borne : ni un statut reconnu', evMode(evR('SuspendedEVSE', { power_entity
     }
     ents['sensor.nas_cpu'] = { device_id: 'nas' }; states['sensor.nas_cpu'] = pctS(5);
     const ed = new Editor();
-    ed.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'network', state_entity: 'device_tracker.nas' });
+    ed.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'network', state_entity: 'device_tracker.nas' });
     ed.hass = netHass(states, ents, devices);
     const sug = ed.events.at(-1)?.detail?.config || {};
     check('suggestion reseau : six disques', [sug.disk5_entity, sug.disk6_entity, sug.disk7_entity].join(' '), 'sensor.nas_disk_5_status sensor.nas_disk_6_status ');
@@ -10561,7 +10561,7 @@ check('borne : ni un statut reconnu', evMode(evR('SuspendedEVSE', { power_entity
     const devices = { hub: { name: 'OMV (nas)' }, sda: { name: 'WDC WD40EFRX (data) [sda]', via_device_id: 'hub' }, sdb: { name: 'Disk sdb', via_device_id: 'hub' },
       sdc: { name: 'Seagate ST4000 [sdc]', via_device_id: 'hub' }, md0: { name: 'RAID md0 (data)', via_device_id: 'hub' }, fs: { name: 'EXT4 (data)', via_device_id: 'hub' } };
     const ed = new Editor();
-    ed.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'network', state_entity: 'binary_sensor.nas_reachable' });
+    ed.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'network', state_entity: 'binary_sensor.nas_reachable' });
     ed.hass = netHass(states, ents, devices);
     const sug = ed.events.at(-1)?.detail?.config || {};
     check('143 : OMV, les disques par leur nom noyau', [sug.disk1_entity, sug.disk2_entity, sug.disk3_entity].join(' '),
@@ -11220,7 +11220,7 @@ check('borne : ni un statut reconnu', evMode(evR('SuspendedEVSE', { power_entity
   const robotCall = (ent, service) => {
     const calls = [];
     const c = new Card();
-    c.setConfig({ type: 'custom:ha-appliance-card', state_entity: ent, robot_controls: true });
+    c.setConfig({ type: 'custom:aeb-ha-appliance-card', state_entity: ent, robot_controls: true });
     c._hass = { ...HASS({ [ent]: s('docked') }), callService: (domain, sv, data) => calls.push(`${domain}.${sv} ${data.entity_id}`) };
     c._call(ent, { service });
     return calls.join('|');
@@ -11233,7 +11233,7 @@ check('borne : ni un statut reconnu', evMode(evR('SuspendedEVSE', { power_entity
   {
     const calls = [];
     const c = new Card();
-    c.setConfig({ type: 'custom:ha-appliance-card', state_entity: 'vacuum.x', robot_controls: true });
+    c.setConfig({ type: 'custom:aeb-ha-appliance-card', state_entity: 'vacuum.x', robot_controls: true });
     c._hass = { ...HASS({ 'vacuum.x': s('cleaning', { battery_level: 50 }) }), callService: (domain, sv, data) => calls.push(`${domain}.${sv} ${data.entity_id}`) };
     c._render();
     const btn2 = c._root.querySelectorAll('.action-btn, .light-badge').find((b) => b.getAttribute('data-service') === 'pause');
@@ -11533,7 +11533,7 @@ check('borne : ni un statut reconnu', evMode(evR('SuspendedEVSE', { power_entity
   check('onduleur : sans etat, la tension du secteur', stateLine(render({ appliance_type: 'ups', input_voltage_entity: 'sensor.v' },
     { 'sensor.v': s(231, { unit_of_measurement: 'V' }) })), 'On mains');
   check('onduleur : sans etat, une tension suffit', (() => {
-    try { new Card().setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'ups', input_voltage_entity: 'sensor.v' }); return true; }
+    try { new Card().setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'ups', input_voltage_entity: 'sensor.v' }); return true; }
     catch { return false; } })(), true);
   check('onduleur : le compteur ne fait pas l etat', stateLine(render({ ...U, power_entity: 'sensor.p', power_on_threshold: 50 },
     { ...ST('OL'), 'sensor.p': s(36, { unit_of_measurement: 'W' }) })), 'On mains');
@@ -11846,7 +11846,7 @@ check('borne : ni un statut reconnu', evMode(evR('SuspendedEVSE', { power_entity
   const make = (cfg, states) => {
     const calls = [];
     const c = new Card();
-    c.setConfig({ type: 'custom:ha-appliance-card', ...cfg });
+    c.setConfig({ type: 'custom:aeb-ha-appliance-card', ...cfg });
     c._hass = { ...HASS(states), callService: (d, sv, data) => calls.push([d, sv, data]) };
     c._render();
     return { c, calls, m: () => markup(c) };
@@ -11936,7 +11936,7 @@ check('borne : ni un statut reconnu', evMode(evR('SuspendedEVSE', { power_entity
 {
   check('historique : le niveau d\'une batterie domestique', (() => {
     const c = new Card();
-    c.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'home_battery', battery_entity: 'sensor.soc', power_entity: 'sensor.bp', show_history: true });
+    c.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'home_battery', battery_entity: 'sensor.soc', power_entity: 'sensor.bp', show_history: true });
     const asked = [];
     c._hass = { ...HASS({ 'sensor.soc': { state: '50', attributes: {} }, 'sensor.bp': { state: '120', attributes: {} } }), callWS: (m) => { asked.push(m.entity_ids[0]); return Promise.resolve({}); } };
     c._historyOpen = true;
@@ -11985,7 +11985,7 @@ check('borne : ni un statut reconnu', evMode(evR('SuspendedEVSE', { power_entity
     const run = (activation) => {
       vibrations.length = 0;
       const c = new Card();
-      c.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'pet_feeder', start_entity: 'button.go', controls_activation: activation });
+      c.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'pet_feeder', start_entity: 'button.go', controls_activation: activation });
       c._hass = { ...HASS({ 'button.go': s('unknown') }), callService: () => {} };
       c._render();
       const btn = c._root.querySelectorAll('.action-btn, .light-badge').find((n) => n.getAttribute('data-entity') === 'button.go');
@@ -12393,14 +12393,14 @@ check('borne : ni un statut reconnu', evMode(evR('SuspendedEVSE', { power_entity
   check('lampe : prise coupee', stateLine(render({ appliance_type: 'lamp', state_entity: 'switch.lampe' }, { 'switch.lampe': s('off') })), 'Off');
   check('lampe : en francais', stateLine((() => {
     const c = new Card();
-    c.setConfig({ type: 'custom:ha-appliance-card', state_entity: 'light.s' });
+    c.setConfig({ type: 'custom:aeb-ha-appliance-card', state_entity: 'light.s' });
     c._hass = { ...HASS({ 'light.s': s('on') }), locale: { language: 'fr' }, language: 'fr' };
     c._render();
     return markup(c);
   })()), 'Allum\u00e9e');
   check('lampe : eteinte en francais', stateLine((() => {
     const c = new Card();
-    c.setConfig({ type: 'custom:ha-appliance-card', state_entity: 'light.s' });
+    c.setConfig({ type: 'custom:aeb-ha-appliance-card', state_entity: 'light.s' });
     c._hass = { ...HASS({ 'light.s': s('off') }), locale: { language: 'fr' }, language: 'fr' };
     c._render();
     return markup(c);
@@ -12528,7 +12528,7 @@ check('borne : ni un statut reconnu', evMode(evR('SuspendedEVSE', { power_entity
     const ids = ['select.venmar_erv_erv_mode', 'sensor.venmar_erv_supply_fan_rpm', 'sensor.venmar_erv_exhaust_fan_rpm',
       'sensor.venmar_erv_supply_fan_cfm', 'sensor.venmar_erv_exhaust_fan_cfm', 'sensor.venmar_erv_temperature_ext'];
     const ed = new Editor();
-    ed.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'hrv', state_entity: 'select.venmar_erv_erv_mode' });
+    ed.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'hrv', state_entity: 'select.venmar_erv_erv_mode' });
     ed.hass = { ...HASS(Object.fromEntries(ids.map(id => [id, { state: '1', attributes: {} }]))),
       entities: Object.fromEntries(ids.map(id => [id, { device_id: 'erv' }])) };
     const sug = ed.events.at(-1)?.detail?.config || {};
@@ -12682,7 +12682,7 @@ check('borne : ni un statut reconnu', evMode(evR('SuspendedEVSE', { power_entity
   // The controls: the mode menu and the humidity switch.
   const bcalls = [];
   const bc = new Card();
-  bc.setConfig({ type: 'custom:ha-appliance-card', ...bcfg });
+  bc.setConfig({ type: 'custom:aeb-ha-appliance-card', ...bcfg });
   bc._hass = { ...HASS(bst('min')), callService: (domain, service, data) => bcalls.push({ domain, service, data }) };
   bc._render();
   const btns = () => bc._root.querySelectorAll('.action-btn, .light-badge');
@@ -12708,7 +12708,7 @@ check('borne : ni un statut reconnu', evMode(evR('SuspendedEVSE', { power_entity
   // A fan with presets gets the same menu.
   const fcalls = [];
   const fc = new Card();
-  fc.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'hrv', state_entity: 'fan.vmc' });
+  fc.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'hrv', state_entity: 'fan.vmc' });
   fc._hass = { ...HASS({ 'fan.vmc': s('on', { preset_mode: 'Home', preset_modes: ['Home', 'Away', 'Boost'] }) }), callService: (domain, service, data) => fcalls.push({ domain, service, data }) };
   fc._render();
   fire(fc._root.querySelectorAll('.action-btn, .light-badge').find((n) => n.getAttribute('data-menu')), 'click', { stopPropagation() {} });
@@ -12801,6 +12801,27 @@ check('borne : ni un statut reconnu', evMode(evR('SuspendedEVSE', { power_entity
     check(`cafe ${lay} : l'ombre touche le pied`, /<ellipse cx="48" cy="10[01]/.test(h), true);
     contains(`cafe ${lay} : le voyant clignote aussi sans grains`, h, '.machine.no-beans .cf-alert {');
   }
+  const drip = (state, cfg = {}, more = {}) => render({ appliance_type: 'coffee', coffee_layout: 'drip', state_entity: 'sensor.k', ...cfg }, { 'sensor.k': s(state), ...more });
+  const own = (state, cfg = {}, more = {}) => drip(state, { illustration_image: '/local/k.svg', illustration_area: [50, 60, 30, 20], ...cfg }, more);
+  check('cafe photo : l image prend la place du dessin', /href="\/local\/k\.svg"/.test(own('off')) && !/class="cf-svg"/.test(own('off')), true);
+  check('cafe photo : pas de tuile derriere', /fill="#808080"/.test(own('off')), false);
+  check('cafe photo : eteinte, pas de cafe', /<g class="cf-pbrew"/.test(own('off')), false);
+  check('cafe photo : le cafe monte', /<g class="cf-pbrew"/.test(own('running')) && machineCls(own('running')).includes('pouring'), true);
+  check('cafe photo : deux tasses, deux filets', (own('running', { cups_entity: 'sensor.c' }, { 'sensor.c': s(2) }).match(/class="cf-stream /g) || []).length, 2);
+  check('cafe photo : au chaud', machineCls(own('keep_warm')).includes('warm'), true);
+  check('cafe photo : sans eau, la pastille', /<g class="cf-badge"/.test(own('idle', { water_entity: 'binary_sensor.a' }, { 'binary_sensor.a': s('on') })), true);
+  check('cafe photo : rien a dire, pas de pastille', /<g class="cf-badge"/.test(own('idle')), false);
+  check('cafe photo : ni NaN ni undefined', /NaN|undefined/.test(own('running')), false);
+  check('cafe filtre : sa forme', machineCls(drip('running')).includes('cf-l-drip'), true);
+  check('cafe filtre : le cafe coule', machineCls(drip('running')).includes('pouring'), true);
+  check('cafe filtre : un filet pour une tasse', (drip('running').match(/class="cf-stream /g) || []).length, 1);
+  check('cafe filtre : deux filets pour deux tasses', (drip('running', { cups_entity: 'sensor.c' }, { 'sensor.c': s(2) }).match(/class="cf-stream /g) || []).length, 2);
+  check('cafe filtre : au chaud, la cruche fume', machineCls(drip('keep_warm')).includes('warm'), true);
+  check('cafe filtre : fini, le cafe reste dans la cruche', machineCls(drip('finished')).includes('brewed'), true);
+  check('cafe filtre : a l arret, rien ne fume', / warm|pouring/.test(machineCls(drip('off'))), false);
+  for (const [field, cls] of [['water_entity', 'no-water'], ['beans_entity', 'no-beans'], ['tray_entity', 'tray-full']]) {
+    check(`cafe filtre : alerte ${cls}`, machineCls(drip('idle', { [field]: 'binary_sensor.a' }, { 'binary_sensor.a': s('on') })).includes(cls), true);
+  }
   const bl = (cfg = {}) => render({ appliance_type: 'boiler', state_entity: 'sensor.b', ...cfg }, { 'sensor.b': s('CH') });
   check('chaudiere : murale par defaut', machineCls(bl()).includes('bl-l-wall'), true);
   check('chaudiere : hublot au choix', machineCls(bl({ boiler_layout: 'window' })).includes('bl-l-window'), true);
@@ -12832,7 +12853,7 @@ check('borne : ni un statut reconnu', evMode(evR('SuspendedEVSE', { power_entity
 {
   const named = (friendly, device, cfg = {}) => {
     const c = new Card();
-    c.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'ups', state_entity: 'sensor.u', ...cfg });
+    c.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'ups', state_entity: 'sensor.u', ...cfg });
     c._hass = { ...HASS({ 'sensor.u': { state: 'OL', attributes: { friendly_name: friendly } } }),
       entities: device ? { 'sensor.u': { device_id: 'u' } } : {},
       devices: device ? { u: device } : {} };
@@ -12878,7 +12899,7 @@ check('borne : ni un statut reconnu', evMode(evR('SuspendedEVSE', { power_entity
   const st = (state, attributes = {}, lc = '2026-08-12T09:00:00Z') => ({ state, attributes, last_changed: lc, last_updated: lc });
   const card = (cfg, states, lang = 'fr') => {
     const c = new Card();
-    c.setConfig({ type: 'custom:ha-appliance-card', ...cfg });
+    c.setConfig({ type: 'custom:aeb-ha-appliance-card', ...cfg });
     c._hass = { ...HASS(states), locale: { language: lang }, language: lang };
     c._render();
     return c;
@@ -13003,7 +13024,7 @@ check('borne : ni un statut reconnu', evMode(evR('SuspendedEVSE', { power_entity
   check('232 : colis dans la boite traversante', parcels(html(card({ ...PC, mailbox_layout: 'through' }, SC(1, 1)))), 1);
   check('232 : colis dans la boite 3D porte ouverte', /mb-parcel/.test(html(card({ ...PC, mailbox_layout: 'through_3d', front_door_entity: 'binary_sensor.av' }, { ...SC(1, 1), 'binary_sensor.av': st('on') }))), true);
   check('232 : editeur, champ des colis', /data-toggle="parcel_count_entity"/.test(markup(newEditor({ appliance_type: 'mailbox', state_entity: 'input_boolean.bal' }))), true);
-  check('232 : sans aucune source, la config est refusee', (() => { try { new Card().setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'mailbox' }); return false; } catch (e) { return true; } })(), true);
+  check('232 : sans aucune source, la config est refusee', (() => { try { new Card().setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'mailbox' }); return false; } catch (e) { return true; } })(), true);
   // HACF: an entity saying whether mail is inside, whatever the counter says.
   const PR = { ...BAL, mail_present_entity: 'input_boolean.bal_courrier' };
   const SP = (on, n) => ({ ...S({ n }), 'input_boolean.bal_courrier': st(on ? 'on' : 'off') });
@@ -13040,7 +13061,7 @@ check('borne : ni un statut reconnu', evMode(evR('SuspendedEVSE', { power_entity
   const sst = (input, on = 'on') => ({ 'media_player.g9': s(on), 'select.g9_input': s(input, { options: ['HDMI 1', 'HDMI 2', 'DisplayPort'] }) });
   const calls = [];
   const c = new Card();
-  c.setConfig({ type: 'custom:ha-appliance-card', ...SRC });
+  c.setConfig({ type: 'custom:aeb-ha-appliance-card', ...SRC });
   c._hass = { ...HASS(sst('HDMI 2')), callService: (domain, service, data) => calls.push({ domain, service, data }) };
   c._render();
   const html0 = markup(c);
@@ -13057,7 +13078,7 @@ check('borne : ni un statut reconnu', evMode(evR('SuspendedEVSE', { power_entity
   // A media player's own sources.
   const mcalls = [];
   const m = new Card();
-  m.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'screen', state_entity: 'media_player.tv', source_entity: 'media_player.tv' });
+  m.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'screen', state_entity: 'media_player.tv', source_entity: 'media_player.tv' });
   m._hass = { ...HASS({ 'media_player.tv': s('on', { source: 'TV', source_list: ['TV', 'HDMI 1', 'HDMI 2'] }) }), callService: (domain, service, data) => mcalls.push({ domain, service, data }) };
   m._render();
   fire(m._root.querySelectorAll('.action-btn, .light-badge').find((n) => n.getAttribute('data-menu')), 'click', { stopPropagation() {} });
@@ -13158,7 +13179,7 @@ check('borne : ni un statut reconnu', evMode(evR('SuspendedEVSE', { power_entity
   // The press of each button.
   const calls = [];
   const c = new Card();
-  c.setConfig({ type: 'custom:ha-appliance-card', ...TAB });
+  c.setConfig({ type: 'custom:aeb-ha-appliance-card', ...TAB });
   c._hass = { ...HASS(tst()), callService: (domain, service, data) => calls.push(`${domain}.${service}:${data.entity_id}`) };
   c._render();
   for (const id of ['switch.t_screen', 'switch.t_saver', 'button.t_reload']) fire(c._root.querySelectorAll('.action-btn, .light-badge').find((n) => n.getAttribute('data-entity') === id), 'click', { stopPropagation() {} });
@@ -13205,7 +13226,7 @@ check('borne : ni un statut reconnu', evMode(evR('SuspendedEVSE', { power_entity
   check('kiosk : pas de capture sur l economiseur', /class="scr-cover"/.test(render({ ...KS, screensaver_entity: 'switch.ks_saver' }, { ...kst(), 'switch.ks_saver': s('on') })), false);
   const calls = [];
   const c = new Card();
-  c.setConfig({ type: 'custom:ha-appliance-card', ...KS });
+  c.setConfig({ type: 'custom:aeb-ha-appliance-card', ...KS });
   c._hass = { ...HASS(kst()), callService: (domain, service, data) => calls.push(`${domain}.${service}:${data.entity_id}`) };
   c._render();
   for (const id of ['light.ks_screen', 'button.ks_restart']) fire(c._root.querySelectorAll('.action-btn, .light-badge').find((n) => n.getAttribute('data-entity') === id), 'click', { stopPropagation() {} });
@@ -13325,7 +13346,7 @@ function tvT(w) { return { 'switch.tv': { state: 'on', attributes: {} }, 'sensor
   check('tour : compteur en veille, eteinte', /\btw-off\b/.test(machineCls(render({ ...PCT, tower_entity: 'sensor.tower_w' }, { ...tvT(0), 'sensor.tower_w': { state: '1', attributes: { unit_of_measurement: 'W' } } }))), true);
   const calls = [];
   const c = new Card();
-  c.setConfig({ type: 'custom:ha-appliance-card', ...PCT });
+  c.setConfig({ type: 'custom:aeb-ha-appliance-card', ...PCT });
   c._hass = { ...HASS(tw('off')), callService: (domain, service, data) => calls.push(`${domain}.${service}:${data.entity_id}`) };
   c._render();
   fire(c._root.querySelectorAll('.action-btn, .light-badge').find((n) => n.getAttribute('data-entity') === 'switch.tower'), 'click', { stopPropagation() {} });
@@ -13521,7 +13542,7 @@ function tvT(w) { return { 'switch.tv': { state: 'on', attributes: {} }, 'sensor
   freezeClock('2026-08-12T10:00:00Z');
 
   // Found by their name.
-  const det = (id, st = 'on') => { const c = new Card(); c.setConfig({ type: 'custom:ha-appliance-card', state_entity: id }); c._hass = HASS({ [id]: s(st) }); c._render(); return c._appliance || (/\bnt-k-(\w+)/.exec(machineCls(markup(c))) || [, (/\b(lp)\b/.exec(machineCls(markup(c))) || [, null])[1]])[1]; };
+  const det = (id, st = 'on') => { const c = new Card(); c.setConfig({ type: 'custom:aeb-ha-appliance-card', state_entity: id }); c._hass = HASS({ [id]: s(st) }); c._render(); return c._appliance || (/\bnt-k-(\w+)/.exec(machineCls(markup(c))) || [, (/\b(lp)\b/.exec(machineCls(markup(c))) || [, null])[1]])[1]; };
   check('detection : sapin de noel', det('light.sapin_de_noel'), 'tree');
   check('detection : aquarium', det('light.aquarium_salon'), 'aquarium');
   check('detection : sauna', det('climate.sauna', 'heat'), 'sauna');
@@ -13796,7 +13817,7 @@ function tvT(w) { return { 'switch.tv': { state: 'on', attributes: {} }, 'sensor
   check('thermostat : l option gagne', (/th-l-(\w+)/.exec(TH({ current_temperature: 20, temperature: 20 }, 'heat', { thermostat_layout: 'glass' })) || [, ''])[1], 'glass');
   check('thermostat : la vanne dit son ouverture', /Valve<\/span>/.test(TH({ current_temperature: 19, temperature: 21, hvac_action: 'heating', valve_position: 45 })) && /45[\s\u00a0]%/.test(TH({ current_temperature: 19, temperature: 21, hvac_action: 'heating', valve_position: 45 })), true);
   // Found by its domain and its name.
-  const det = (id, attrs = {}) => { const c = new Card(); c.setConfig({ type: 'custom:ha-appliance-card', state_entity: id }); c._hass = HASS({ [id]: { state: 'heat', attributes: { hvac_modes: ['heat', 'off'], ...attrs } } }); c._render(); return /th-l-/.test(markup(c)); };
+  const det = (id, attrs = {}) => { const c = new Card(); c.setConfig({ type: 'custom:aeb-ha-appliance-card', state_entity: id }); c._hass = HASS({ [id]: { state: 'heat', attributes: { hvac_modes: ['heat', 'off'], ...attrs } } }); c._render(); return /th-l-/.test(markup(c)); };
   check('detection : climate.hc1 de Bosch est un thermostat', det('climate.hc1'), true);
   check('detection : une tete thermostatique', det('climate.trv_salon'), true);
   check('detection : un Nest qui refroidit reste un thermostat', det('climate.nest_hallway', { hvac_modes: ['heat', 'cool', 'off'] }), true);
@@ -14147,7 +14168,7 @@ function tvT(w) { return { 'switch.tv': { state: 'on', attributes: {} }, 'sensor
     // Zigbee2MQTT's names on its device, filled in.
     const ids = ['switch.fingerbot_gate', 'select.fingerbot_gate_mode', 'sensor.fingerbot_gate_battery', 'number.fingerbot_gate_lower', 'number.fingerbot_gate_upper', 'number.fingerbot_gate_delay', 'switch.fingerbot_gate_reverse', 'switch.fingerbot_gate_touch'];
     const ed = new Editor();
-    ed.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'fingerbot', state_entity: 'switch.fingerbot_gate' });
+    ed.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'fingerbot', state_entity: 'switch.fingerbot_gate' });
     ed.hass = { ...HASS(Object.fromEntries(ids.map((id) => [id, { state: '1', attributes: /battery/.test(id) ? { unit_of_measurement: '%', device_class: 'battery' } : {} }]))), entities: Object.fromEntries(ids.map((id) => [id, { device_id: 'fb' }])) };
     const sug = ed.events.at(-1)?.detail?.config || {};
     check('suggestion fingerbot', [sug.bot_mode_entity, sug.battery_entity, sug.lower_entity, sug.upper_entity, sug.sustain_entity, sug.reverse_entity, sug.touch_entity].join(), ids.slice(1).join());
@@ -14276,7 +14297,7 @@ function tvT(w) { return { 'switch.tv': { state: 'on', attributes: {} }, 'sensor
   {
     const calls = [];
     const c = new Card();
-    c.setConfig({ type: 'custom:ha-appliance-card', ...SPEEDS });
+    c.setConfig({ type: 'custom:aeb-ha-appliance-card', ...SPEEDS });
     c._hass = { ...HASS(spd(1)), callService: (domain, service, data) => calls.push({ domain, service, data }) };
     c._render();
     c._modeMenuOpen = true;
@@ -14433,7 +14454,7 @@ function tvT(w) { return { 'switch.tv': { state: 'on', attributes: {} }, 'sensor
   // The sliders, the mode and the switch call their services.
   const act = (cfg, states) => {
     const c = new Card(), calls = [];
-    c.setConfig({ type: 'custom:ha-appliance-card', ...cfg });
+    c.setConfig({ type: 'custom:aeb-ha-appliance-card', ...cfg });
     c._hass = { ...HASS(states), callService: (d, sv, data) => calls.push({ d, sv, data }) };
     c._render();
     return { c, calls, html: markup(c) };
@@ -14507,7 +14528,7 @@ function tvT(w) { return { 'switch.tv': { state: 'on', attributes: {} }, 'sensor
   // The entities each integration names, found on its device.
   const suggest = (state, ids) => {
     const e = new Editor();
-    e.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'humidifier', state_entity: state });
+    e.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'humidifier', state_entity: state });
     e.hass = { ...HASS(Object.fromEntries([state, ...ids].map((id) => [id, s('1')]))), entities: Object.fromEntries([state, ...ids].map((id) => [id, { device_id: 'd' }])) };
     return e.events.at(-1)?.detail?.config || {};
   };
@@ -14607,7 +14628,7 @@ function tvT(w) { return { 'switch.tv': { state: 'on', attributes: {} }, 'sensor
   {
     const act = (cfg, states) => {
       const c = new Card(), calls = [];
-      c.setConfig({ type: 'custom:ha-appliance-card', ...cfg });
+      c.setConfig({ type: 'custom:aeb-ha-appliance-card', ...cfg });
       c._hass = { ...HASS(states), callService: (d, sv, data) => calls.push({ d, sv, data }) };
       c._render();
       return { c, calls, html: markup(c) };
@@ -14647,10 +14668,10 @@ function tvT(w) { return { 'switch.tv': { state: 'on', attributes: {} }, 'sensor
   check('un index n est pas une puissance', stateLine(M(12345, 'kWh', { meter_layout: 'linky' })) === stateLine(M(5000, 'W')), false);
   check('un index va aux tambours', /meter_box/.test(cls(M(12345, 'kWh'))), true);
   // A battery's sign, by its integration.
-  const B = (p, plat, extra = {}) => { const c = new Card(); c.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'home_battery', state_entity: 'sensor.b', power_entity: 'sensor.p', ...extra }); c._hass = { ...HASS({ 'sensor.b': s(50, { unit_of_measurement: '%' }), 'sensor.p': s(p, { unit_of_measurement: 'W' }) }), entities: { 'sensor.p': { platform: plat } } }; c._render(); return stateLine(markup(c)); };
+  const B = (p, plat, extra = {}) => { const c = new Card(); c.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'home_battery', state_entity: 'sensor.b', power_entity: 'sensor.p', ...extra }); c._hass = { ...HASS({ 'sensor.b': s(50, { unit_of_measurement: '%' }), 'sensor.p': s(p, { unit_of_measurement: 'W' }) }), entities: { 'sensor.p': { platform: plat } } }; c._render(); return stateLine(markup(c)); };
   check('powerwall : +2000 W se decharge', B(2000, 'powerwall'), B(-2000, 'other'));
   check('autre : +2000 W charge', B(2000, 'other'), B(-2000, 'powerwall'));
-  { const c = new Card(); c.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'home_battery', state_entity: 'sensor.b', power_entity: 'sensor.power_battery_charge' }); c._hass = { ...HASS({ 'sensor.b': s(50, { unit_of_measurement: '%' }), 'sensor.power_battery_charge': s(2000, { unit_of_measurement: 'W' }) }), entities: { 'sensor.power_battery_charge': { platform: 'fronius' } } }; c._render(); check('fronius : power_battery_charge charge bien', stateLine(markup(c)), B(2000, 'other')); }
+  { const c = new Card(); c.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'home_battery', state_entity: 'sensor.b', power_entity: 'sensor.power_battery_charge' }); c._hass = { ...HASS({ 'sensor.b': s(50, { unit_of_measurement: '%' }), 'sensor.power_battery_charge': s(2000, { unit_of_measurement: 'W' }) }), entities: { 'sensor.power_battery_charge': { platform: 'fronius' } } }; c._render(); check('fronius : power_battery_charge charge bien', stateLine(markup(c)), B(2000, 'other')); }
   check('power_inverted false garde le dernier mot', B(2000, 'powerwall', { power_inverted: false }), B(2000, 'other'));
   // Miele's plates.
   const Z = (v) => render({ appliance_type: 'cooktop', state_entity: 'sensor.st', zones: [{ level_entity: 'sensor.z' }] }, { 'sensor.st': s('on'), 'sensor.z': s(v) });
@@ -14663,7 +14684,7 @@ function tvT(w) { return { 'switch.tv': { state: 'on', attributes: {} }, 'sensor
   check('vesync : pull_out', F('pull_out'), F('pullout'));
 
   // Suggested on the device: no restart, no cancel, no lock for a door.
-  const sug = (cfg, ids) => { const e = new Editor(); e.setConfig({ type: 'custom:ha-appliance-card', ...cfg }); const all = [cfg.state_entity, ...ids]; e.hass = { ...HASS(Object.fromEntries(all.map((id) => [id, s('1')]))), entities: Object.fromEntries(all.map((id) => [id, { device_id: 'd' }])) }; return e.events.at(-1)?.detail?.config || {}; };
+  const sug = (cfg, ids) => { const e = new Editor(); e.setConfig({ type: 'custom:aeb-ha-appliance-card', ...cfg }); const all = [cfg.state_entity, ...ids]; e.hass = { ...HASS(Object.fromEntries(all.map((id) => [id, s('1')]))), entities: Object.fromEntries(all.map((id) => [id, { device_id: 'd' }])) }; return e.events.at(-1)?.detail?.config || {}; };
   check('octoprint : restart n est pas start', sug({ appliance_type: 'printer_3d', state_entity: 'sensor.o' }, ['button.o_restart_octoprint']).start_entity, undefined);
   check('moonraker : le vrai demarrage', sug({ appliance_type: 'printer_3d', state_entity: 'sensor.v' }, ['button.v_server_restart', 'button.v_start_print']).start_entity, 'button.v_start_print');
   check('petkit : annuler n est pas distribuer', sug({ appliance_type: 'pet_feeder', state_entity: 'sensor.y' }, ['button.y_cancel_manual_feed', 'button.y_manual_feed']).start_entity, 'button.y_manual_feed');
@@ -14699,7 +14720,7 @@ function tvT(w) { return { 'switch.tv': { state: 'on', attributes: {} }, 'sensor
   check('« on » reste une marche', W('on'), 'Running');
   check('Boiling est une marche', W('Boiling'), 'Running');
   // A translated state, for a word the card cannot place.
-  { const c = new Card(); c.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'washer', state_entity: 'sensor.x' });
+  { const c = new Card(); c.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'washer', state_entity: 'sensor.x' });
     c.hass = { ...HASS({ 'sensor.x': s('zzz_new') }), formatEntityState: () => 'Traduit' };
     check('etat inconnu : la traduction de HA', stateLine(markup(c)), 'Traduit'); }
   // Oven, coffee, kettle.
@@ -14709,7 +14730,7 @@ function tvT(w) { return { 'switch.tv': { state: 'on', attributes: {} }, 'sensor
   check('cafe : warming prechauffe', stateLine(R('coffee', 'warming')), stateLine(R('coffee', 'preheating')));
   check('bouilloire : hold maintient', stateLine(R('kettle', 'hold')), stateLine(R('kettle', 'keep warm')));
   // Miele's clock.
-  { const c = new Card(); c.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'washer', state_entity: 'sensor.x', remaining_time_entity: 'sensor.left' });
+  { const c = new Card(); c.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'washer', state_entity: 'sensor.x', remaining_time_entity: 'sensor.left' });
     c.hass = HASS({ 'sensor.x': s('running'), 'sensor.left': s('01:23') });
     contains('miele : 01:23 sans unite est 1h23', markup(c), '1h23'); }
   // Fryer and printer.
@@ -14753,7 +14774,7 @@ function tvT(w) { return { 'switch.tv': { state: 'on', attributes: {} }, 'sensor
   check('batterie : alerte en mots', alert('Fan failure'), stateLine(BAT('error')));
   check('batterie : alerte OK', alert('OK') === stateLine(BAT('error')), false);
   check('batterie : alerte no_alarm', alert('no_alarm') === stateLine(BAT('error')), false);
-  const G = (p, platform) => { const c = new Card(); c.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'home_battery', state_entity: 'sensor.b', power_entity: 'sensor.p' });
+  const G = (p, platform) => { const c = new Card(); c.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'home_battery', state_entity: 'sensor.b', power_entity: 'sensor.p' });
     c.hass = { ...HASS({ 'sensor.b': s('50', { unit_of_measurement: '%' }), 'sensor.p': s(String(p), { unit_of_measurement: 'W' }) }), entities: { 'sensor.p': { platform } } }; return stateLine(markup(c)); };
   for (const pf of ['solarman', 'goodwe', 'foxess_modbus']) check(`batterie ${pf} : negatif en charge`, G(-1200, pf), G(1200, 'other'));
   // A meter counted the other way.
@@ -14842,7 +14863,7 @@ function tvT(w) { return { 'switch.tv': { state: 'on', attributes: {} }, 'sensor
   check('litiere : erreur avant nettoyage', LI('cleaning_paused_system_error'), LI('fault'));
   check('litiere : pet_using', LI('paused_pet_using') === LI('cleaning'), false);
   // Water heaters and tanks read their attributes; thresholds follow the unit.
-  { const tk = (u, v) => { const c = new Card(); c.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'storage_tank', state_entity: 'sensor.t' }); c._hass = HASS({ 'sensor.t': s(String(v), { unit_of_measurement: u }) }); c._render(); return markup(c); };
+  { const tk = (u, v) => { const c = new Card(); c.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'storage_tank', state_entity: 'sensor.t' }); c._hass = HASS({ 'sensor.t': s(String(v), { unit_of_measurement: u }) }); c._render(); return markup(c); };
     contains('ballon : 45 C charge a moitie', tk('\u00b0C', 45), '50');
     contains('ballon : 113 F aussi', tk('\u00b0F', 113), '50');
     const chargeOf = (h) => (/(\d+)(?:\s|&nbsp;|\u00a0)*%<\/span>/.exec(h) || /(\d+)(?:\s|&nbsp;|\u00a0)*%</.exec(h) || [])[1];
@@ -14869,7 +14890,7 @@ function tvT(w) { return { 'switch.tv': { state: 'on', attributes: {} }, 'sensor
 // ── Lot 3 of the compatibility pass: what the editor fills in by itself ──
 {
   const s = (state, attributes = {}) => ({ state, attributes: { friendly_name: 'X', ...attributes }, last_changed: new Date(T0).toISOString() });
-  const SUG = (cfg, map) => { const e = new Editor(); e.setConfig({ type: 'custom:ha-appliance-card', ...cfg });
+  const SUG = (cfg, map) => { const e = new Editor(); e.setConfig({ type: 'custom:aeb-ha-appliance-card', ...cfg });
     const states = { [cfg.state_entity]: s('idle'), ...map }; const entities = {};
     for (const id of Object.keys(states)) entities[id] = { device_id: 'd1', platform: 'x' };
     e.hass = { ...HASS(states), entities, devices: { d1: { name: 'X' } } }; e._hass = e.hass;
@@ -14975,7 +14996,7 @@ function tvT(w) { return { 'switch.tv': { state: 'on', attributes: {} }, 'sensor
 {
   const T0L = Date.now();
   const s = (state, attributes = {}) => ({ state, attributes: { ...attributes }, last_changed: new Date(T0L - 3600000).toISOString() });
-  const TYPE = (id, attrs = {}, state = 'on') => { const e = new Editor(); e.setConfig({ type: 'custom:ha-appliance-card', state_entity: id });
+  const TYPE = (id, attrs = {}, state = 'on') => { const e = new Editor(); e.setConfig({ type: 'custom:aeb-ha-appliance-card', state_entity: id });
     e.hass = HASS({ [id]: s(state, attrs) }); return e._type; };
   const is = (want, ids) => { for (const id of ids) check(`detection ${want} : ${id}`, TYPE(id), want); };
   // No media player is a washing machine.
@@ -15096,9 +15117,9 @@ function tvT(w) { return { 'switch.tv': { state: 'on', attributes: {} }, 'sensor
   { const h = render({ appliance_type: 'fridge', fridge_temperature_entity: 'climate.fridge', freezer_temperature_entity: 'climate.freezer' }, { 'climate.fridge': s('cool', { current_temperature: 4 }), 'climate.freezer': s('cool', { current_temperature: -18 }) });
     check('frigo : pas de tirets', h.includes('--°'), false); contains('frigo : sa temperature', h, '4°'); }
   // Fields offered and filled.
-  { const e = new Editor(); e.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'pool_pump', state_entity: 'switch.pump' }); e.hass = HASS({ 'switch.pump': s('on') });
+  { const e = new Editor(); e.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'pool_pump', state_entity: 'switch.pump' }); e.hass = HASS({ 'switch.pump': s('on') });
     check('editeur : eau de piscine sur climate', e._sections().find((x) => x.field === 'water_temperature_entity').includeDomains.includes('climate'), true); }
-  { const e = new Editor(); e.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'camera', state_entity: 'camera.c' }); e.hass = HASS({ 'camera.c': s('idle') });
+  { const e = new Editor(); e.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'camera', state_entity: 'camera.c' }); e.hass = HASS({ 'camera.c': s('idle') });
     check('editeur : mouvement en event', e._sections().find((x) => x.field === 'motion_entity').includeDomains.includes('event'), true);
     check('editeur : interrupteur en vanne', e._sections().find((x) => x.field === 'toggle_entity').includeDomains.includes('valve'), true); }
   // Motion that is an event.
@@ -15126,7 +15147,7 @@ function tvT(w) { return { 'switch.tv': { state: 'on', attributes: {} }, 'sensor
     check('Nest : il y a deux minutes, pas trois jours', norm(h).includes(old), false); }
   // A ventilation unit on a climate entity has its presets.
   { const calls = []; const c = new Card();
-    c.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'hrv', state_entity: 'climate.flexit' });
+    c.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'hrv', state_entity: 'climate.flexit' });
     c._hass = { ...HASS({ 'climate.flexit': s('fan_only', { hvac_modes: ['off', 'fan_only'], preset_mode: 'home', preset_modes: ['away', 'home', 'high', 'fireplace'] }) }), callService: (domain, service, data) => calls.push({ domain, service, data }) };
     c._render();
     const btn = c._root.querySelectorAll('.action-btn, .light-badge').find((n) => n.getAttribute('data-menu'));
@@ -15142,12 +15163,12 @@ function tvT(w) { return { 'switch.tv': { state: 'on', attributes: {} }, 'sensor
     check('vanne fermee : un bouton, eteint', /class="action-btn[^"]*\bon\b[^"]*"[^>]*data-entity="valve\.tap"/.test(h), false);
     check('vanne fermee : le bouton', h.includes('data-entity="valve.tap"'), true); }
   { const calls = []; const c = new Card();
-    c.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'irrigation', state_entity: 'valve.tap' });
+    c.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'irrigation', state_entity: 'valve.tap' });
     c._hass = { ...HASS({ 'valve.tap': s('closed') }), callService: (domain, service, data) => calls.push({ domain, service, data }) };
     c._call('valve.tap');
     check('vanne : se bascule', JSON.stringify(calls.at(-1)), JSON.stringify({ domain: 'valve', service: 'toggle', data: { entity_id: 'valve.tap' } })); }
   // What the editor fills in.
-  { const SUG = (cfg, map) => { const e = new Editor(); e.setConfig({ type: 'custom:ha-appliance-card', ...cfg });
+  { const SUG = (cfg, map) => { const e = new Editor(); e.setConfig({ type: 'custom:aeb-ha-appliance-card', ...cfg });
       const states = { [cfg.state_entity]: s('idle'), ...map }; const entities = {};
       for (const id of Object.keys(states)) entities[id] = { device_id: 'd1', platform: 'x' };
       e.hass = { ...HASS(states), entities, devices: { d1: { name: 'X' } } };
@@ -15164,14 +15185,14 @@ function tvT(w) { return { 'switch.tv': { state: 'on', attributes: {} }, 'sensor
     check('Nest : mouvement rempli', cam.motion_entity, 'event.porte_motion');
     check('Nest : sonnette remplie', cam.ring_entity, 'event.porte_chime'); }
   // What the state picker offers once the type is set.
-  { const offered = (type, dom) => { const e = new Editor(); e.setConfig({ type: 'custom:ha-appliance-card', appliance_type: type, state_entity: 'sensor.x' }); e.hass = HASS({ 'sensor.x': s('on') });
+  { const offered = (type, dom) => { const e = new Editor(); e.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: type, state_entity: 'sensor.x' }); e.hass = HASS({ 'sensor.x': s('on') });
       return (e._root.querySelector('[data-slot="state_entity"]')?.children.at(-1)?.includeDomains || []).includes(dom); };
     check('editeur : hotte en fan', offered('hood', 'fan'), true);
     check('editeur : bouilloire en water_heater', offered('kettle', 'water_heater'), true);
     check('editeur : chaudiere en climate', offered('boiler', 'climate'), true);
     check('editeur : une hotte reste sans climate', offered('hood', 'climate'), false); }
   // Domains the editor offers once the type is set.
-  { const e = new Editor(); e.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'hood', state_entity: 'fan.hotte' }); e.hass = HASS({ 'fan.hotte': s('on', { percentage: 50 }) });
+  { const e = new Editor(); e.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'hood', state_entity: 'fan.hotte' }); e.hass = HASS({ 'fan.hotte': s('on', { percentage: 50 }) });
     const h = render({ appliance_type: 'hood', state_entity: 'fan.hotte' }, { 'fan.hotte': s('on', { percentage: 50 }) });
     check('hotte en fan : tourne', /run/i.test(stateLine(h)), true); }
 }
@@ -15193,7 +15214,7 @@ function tvT(w) { return { 'switch.tv': { state: 'on', attributes: {} }, 'sensor
   check('programme : rien sans valeur', infoLine(dw('run', 'unknown', 'unavailable'), 'Program'), null);
   check('programme : l\'actif sans programme choisi', infoLine(render({ appliance_type: 'dishwasher', state_entity: 'sensor.dw', active_program_entity: 'sensor.act' }, { 'sensor.dw': s('run'), 'sensor.act': s('Eco 50') }), 'Program'), 'Eco 50');
   check('programme : sans actif, comme avant', infoLine(render({ appliance_type: 'dishwasher', state_entity: 'sensor.dw', program_entity: 'select.sel' }, { 'sensor.dw': s('run'), 'select.sel': s('Eco 50', OPTS) }), 'Program'), 'Eco 50');
-  { const SUG = (cfg, map) => { const e = new Editor(); e.setConfig({ type: 'custom:ha-appliance-card', ...cfg });
+  { const SUG = (cfg, map) => { const e = new Editor(); e.setConfig({ type: 'custom:aeb-ha-appliance-card', ...cfg });
       const states = { [cfg.state_entity]: s('idle'), ...map }; const entities = {};
       for (const id of Object.keys(states)) entities[id] = { device_id: 'd1', platform: 'x' };
       e.hass = { ...HASS(states), entities, devices: { d1: { name: 'X' } } };
@@ -15210,9 +15231,9 @@ function tvT(w) { return { 'switch.tv': { state: 'on', attributes: {} }, 'sensor
     const one = SUG(D, { 'select.lave_program': s('Eco 50', OPTS) });
     check('remplissage : un seul programme', one.program_entity, 'select.lave_program');
     check('remplissage : pas d\'actif invente', one.active_program_entity, undefined);
-    const e = new Editor(); e.setConfig({ type: 'custom:ha-appliance-card', ...D }); e.hass = HASS({ 'sensor.lave_etat': s('run') });
+    const e = new Editor(); e.setConfig({ type: 'custom:aeb-ha-appliance-card', ...D }); e.hass = HASS({ 'sensor.lave_etat': s('run') });
     check('editeur : le champ existe', e._sections().some((x) => x.field === 'active_program_entity'), true);
-    const p = new Editor(); p.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'printer_3d', state_entity: 'sensor.lave_etat' }); p.hass = HASS({ 'sensor.lave_etat': s('run') });
+    const p = new Editor(); p.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'printer_3d', state_entity: 'sensor.lave_etat' }); p.hass = HASS({ 'sensor.lave_etat': s('run') });
     check('editeur : pas sur une imprimante', p._sections().some((x) => x.field === 'active_program_entity'), false); }
   // A two-speed unit whose button is its speed switch (HACF #150).
   const vmc = (speed, extra = {}) => render({ appliance_type: 'hrv', hrv_layout: 'single', state_entity: 'switch.vmc', high_speed_entity: 'switch.vit', toggle_entity: 'switch.vit', ...extra },
@@ -15281,11 +15302,11 @@ function tvT(w) { return { 'switch.tv': { state: 'on', attributes: {} }, 'sensor
   check('mode : pas de ligne sur un autre modele', infoLine(rb({ robot_layout: 'vacuum', robot_clean_mode_entity: 'select.m' }, 'cleaning', { 'select.m': s('mopping') }), 'Cleaning mode'), null);
   check('mode : la brosse s\'arrete au lavage', /\.rbt-cm-mop\.rbt-m-cleaning \.rbt-rb \.rbt-brush i\{animation:none\}/.test(rb()), true);
   check('mode : le patin sec a l\'aspiration', /\.rbt-cm-vacuum\.rbt-m-cleaning \.rbt-rb \.rbt-pad\{background:#cfd8dc\}/.test(rb()), true);
-  { const e = new Editor(); e.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'robot', state_entity: 'vacuum.r', robot_layout: 'combo' }); e.hass = HASS({ 'vacuum.r': s('docked') });
+  { const e = new Editor(); e.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'robot', state_entity: 'vacuum.r', robot_layout: 'combo' }); e.hass = HASS({ 'vacuum.r': s('docked') });
     check('editeur : le mode sur un combo', e._sections().some((x) => x.field === 'robot_clean_mode_entity'), true);
-    const v = new Editor(); v.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'robot', state_entity: 'vacuum.r', robot_layout: 'vacuum' }); v.hass = HASS({ 'vacuum.r': s('docked') });
+    const v = new Editor(); v.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'robot', state_entity: 'vacuum.r', robot_layout: 'vacuum' }); v.hass = HASS({ 'vacuum.r': s('docked') });
     check('editeur : pas de mode sur un aspirateur', v._sections().some((x) => x.field === 'robot_clean_mode_entity'), false);
-    const m = new Editor(); m.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'robot', state_entity: 'vacuum.r', robot_layout: 'combo' });
+    const m = new Editor(); m.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'robot', state_entity: 'vacuum.r', robot_layout: 'combo' });
     const states = { 'vacuum.r': s('docked'), 'select.r_cleaning_mode': s('mopping') }; const entities = {}; for (const id of Object.keys(states)) entities[id] = { device_id: 'd1', platform: 'x' };
     m.hass = { ...HASS(states), entities, devices: { d1: { name: 'X' } } };
     check('remplissage : le mode de nettoyage', m.events?.at(-1)?.detail?.config?.robot_clean_mode_entity, 'select.r_cleaning_mode'); }
@@ -15297,7 +15318,7 @@ function tvT(w) { return { 'switch.tv': { state: 'on', attributes: {} }, 'sensor
   for (const id of ['vacuum.roomba_combo_j7', 'vacuum.robot_2_in_1', 'vacuum.aspirateur_laveur', 'vacuum.hybrid_x']) check(`combo : ${id}`, named(id), 'combo');
   check('nom : un aspirateur reste aspirateur', named('vacuum.roborock_s7'), 'vacuum');
   check('nom : un laveur reste laveur', named('vacuum.braava_jet'), 'mop');
-  { const e = new Editor(); e.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'robot', state_entity: 'vacuum.r', robot_layout: 'combo' }); e.hass = HASS({ 'vacuum.r': s('docked') });
+  { const e = new Editor(); e.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'robot', state_entity: 'vacuum.r', robot_layout: 'combo' }); e.hass = HASS({ 'vacuum.r': s('docked') });
     check('editeur : les cuves du combo', ['robot_clean_tank_entity', 'robot_dirty_tank_entity'].every((f) => e._sections().some((x) => x.field === f)), true); }
 }
 
@@ -15408,7 +15429,7 @@ function tvT(w) { return { 'switch.tv': { state: 'on', attributes: {} }, 'sensor
     check('Canvas : branche, la boite', /<svg class="p3a"/.test(E()), true);
     check('Canvas : capteur absent, la boite', /<svg class="p3a"/.test(E({ ams_connected_entity: 'binary_sensor.nope' })), true);
     check('Canvas : debranche, sa propre bobine', /fill="url\(#p3r-sp\)"/.test(body(E({ printer_style: 'elegoo_n' }, { 'binary_sensor.cc_canvas_connected': s('off') }))), true);
-    const e = new Editor(); e.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'printer_3d', state_entity: 'sensor.cc', ams_entities: ['sensor.cc_a1_color'] }); e.hass = HASS({ 'sensor.cc': s('idle') });
+    const e = new Editor(); e.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'printer_3d', state_entity: 'sensor.cc', ams_entities: ['sensor.cc_a1_color'] }); e.hass = HASS({ 'sensor.cc': s('idle') });
     check('Canvas : editeur, bobine active et branchement', ['ams_active_entity', 'ams_connected_entity'].every((f) => e._sections().some((x) => x.field === f)), true); }
   check('Neptune : sa bobine sur le dessus', /fill="url\(#p3r-sp\)"/.test(body(P({ printer_style: 'elegoo_n' }))), true);
   check('Neptune : plus de bobine avec une boite', /fill="url\(#p3r-sp\)"/.test(body(A({ printer_style: 'elegoo_n' }))), false);
@@ -15438,12 +15459,12 @@ function tvT(w) { return { 'switch.tv': { state: 'on', attributes: {} }, 'sensor
   check('sécheur : pas de temps restant a l\'arret', infoLine(D({ remaining_time_entity: 'sensor.r' }, 'off', { 'sensor.r': s('7800', { unit_of_measurement: 's' }) }), 'Remaining time'), null);
   check('sécheur : un capteur en mots', stateLine(render({ appliance_type: 'filament_dryer', state_entity: 'sensor.d' }, { 'sensor.d': s('drying') })), 'Drying');
   check('sécheur : pas de traits a l\'arret', /<g class="nt-run">/.test(D({}, 'off')), true);
-  const TYPE = (id) => { const e = new Editor(); e.setConfig({ type: 'custom:ha-appliance-card', state_entity: id }); e.hass = HASS({ [id]: s('on') }); return e._type; };
+  const TYPE = (id) => { const e = new Editor(); e.setConfig({ type: 'custom:aeb-ha-appliance-card', state_entity: id }); e.hass = HASS({ [id]: s('on') }); return e._type; };
   for (const id of ['switch.filament_dryer', 'sensor.sunlu_s4_status', 'switch.creality_space_pi', 'switch.drybox', 'switch.secheur_de_filament']) check(`detection sécheur : ${id}`, TYPE(id), 'filament_dryer');
   check('detection : un seche-linge reste', TYPE('sensor.dryer_status'), 'dryer');
-  check('detection : par son nombre de bobines', (() => { const e = new Editor(); e.setConfig({ type: 'custom:ha-appliance-card', state_entity: 'switch.x', spool_count: 2 }); e.hass = HASS({ 'switch.x': s('on') }); return e._type; })(), 'filament_dryer');
+  check('detection : par son nombre de bobines', (() => { const e = new Editor(); e.setConfig({ type: 'custom:aeb-ha-appliance-card', state_entity: 'switch.x', spool_count: 2 }); e.hass = HASS({ 'switch.x': s('on') }); return e._type; })(), 'filament_dryer');
   // In the editor.
-  const ed = (cfg) => { const e = new Editor(); e.setConfig({ type: 'custom:ha-appliance-card', state_entity: 'sensor.atelier', ...cfg }); e.hass = HASS({ 'sensor.atelier': s('idle') }); return e; };
+  const ed = (cfg) => { const e = new Editor(); e.setConfig({ type: 'custom:aeb-ha-appliance-card', state_entity: 'sensor.atelier', ...cfg }); e.hass = HASS({ 'sensor.atelier': s('idle') }); return e; };
   const has = (e, f) => e._sections().some((x) => x.field === f);
   check('editeur : humidite de la boite cachee sans boite', has(ed({ appliance_type: 'printer_3d' }), 'ams_humidity_entity'), false);
   check('editeur : humidite de la boite', has(ed({ appliance_type: 'printer_3d', ams_entities: ['sensor.t'] }), 'ams_humidity_entity'), true);
@@ -15486,14 +15507,14 @@ function tvT(w) { return { 'switch.tv': { state: 'on', attributes: {} }, 'sensor
   const T0L = Date.now();
   const s = (state, attributes = {}) => ({ state, attributes: { ...attributes }, last_changed: new Date(T0L - 3600000).toISOString() });
   const REG = (id, dev, st) => { const h = HASS({ [id]: st }); h.entities = { [id]: { device_id: 'd1', platform: 'x' } }; h.devices = { d1: { name: 'Wohnzimmer', ...dev } }; return h; };
-  const TYPE = (id, dev, st = s('on')) => { const e = new Editor(); e.setConfig({ type: 'custom:ha-appliance-card', state_entity: id }); e.hass = REG(id, dev, st); return e._type; };
+  const TYPE = (id, dev, st = s('on')) => { const e = new Editor(); e.setConfig({ type: 'custom:aeb-ha-appliance-card', state_entity: id }); e.hass = REG(id, dev, st); return e._type; };
   check('registre : Apple TV nommee comme la piece', TYPE('media_player.wohnzimmer_2', { manufacturer: 'Apple', model: 'Apple TV 4K (gen 3)' }, s('off', { friendly_name: 'Wohnzimmer (2)' })), 'streamer');
-  check('registre : sans registre, comme avant', (() => { const e = new Editor(); e.setConfig({ type: 'custom:ha-appliance-card', state_entity: 'media_player.wohnzimmer_2' }); e.hass = HASS({ 'media_player.wohnzimmer_2': s('off', { friendly_name: 'Wohnzimmer (2)' }) }); return e._type; })(), 'screen');
+  check('registre : sans registre, comme avant', (() => { const e = new Editor(); e.setConfig({ type: 'custom:aeb-ha-appliance-card', state_entity: 'media_player.wohnzimmer_2' }); e.hass = HASS({ 'media_player.wohnzimmer_2': s('off', { friendly_name: 'Wohnzimmer (2)' }) }); return e._type; })(), 'screen');
   check('registre : purificateur Dyson nomme comme la piece', TYPE('fan.wohnzimmer', { manufacturer: 'Dyson', model: '358E' }, s('on', { friendly_name: 'Wohnzimmer' })), 'air_purifier');
   check('registre : console Nintendo', TYPE('sensor.switch_screen_time', { manufacturer: 'Nintendo', model: 'Switch' }), 'console');
   check('registre : une camera VMC2030A n\'est pas une VMC', TYPE('sensor.camera_avant', { manufacturer: 'Arlo', model: 'VMC2030A' }) === 'hrv', false);
   check('registre : une VMC reste une VMC', TYPE('fan.vmc', {}), 'hrv');
-  const spk = (dev) => { const id = 'media_player.salon'; const h = REG(id, dev, s('paused', { device_class: 'speaker', friendly_name: 'Salon' })); const c = new Card(); c.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'speaker', state_entity: id }); c.hass = h; return markup(c); };
+  const spk = (dev) => { const id = 'media_player.salon'; const h = REG(id, dev, s('paused', { device_class: 'speaker', friendly_name: 'Salon' })); const c = new Card(); c.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'speaker', state_entity: id }); c.hass = h; return markup(c); };
   check('registre : HomePod mini d\'apres son modele', /nt-k-spk_homepod_mini/.test(spk({ manufacturer: 'Apple', model: 'HomePod mini' })), true);
   check('registre : le nom affiche ne change pas', /Salon/.test(spk({ manufacturer: 'Apple', model: 'HomePod mini' })) && !/HomePod mini<\/div>/.test(spk({ manufacturer: 'Apple', model: 'HomePod mini' })), true);
   check('registre : le modele n\'apparait pas en attribut', /__hac_device/.test(spk({ manufacturer: 'Apple', model: 'HomePod mini' })), false);
@@ -15502,11 +15523,11 @@ function tvT(w) { return { 'switch.tv': { state: 'on', attributes: {} }, 'sensor
     ['Sonos', 'One'], ['Sonos', 'Era 100'], ['Bose', 'Bose Lifestyle Ultra Speaker'], ['Bose', 'Bose Portable Smart Speaker'], ['Bose', 'Bose Music Amplifier'], ['Bose', 'Bose Smart Ultra Soundbar'],
     ['Bose', 'Bose Home Speaker 500'], ['Bose', 'SoundTouch Wave']].map(([manufacturer, model]) => lay({ manufacturer, model })).join(),
     'spk_sonos_five,spk_sonos_five,spk_sonos_play,spk_sonos_roam,spk_sonos_ray,spk_sonos_amp,spk_sonos_port,spk_sonos_one,spk_sonos_era100,spk_bose_ultra,spk_bose_portable,spk_bose_amp,spk_bose_soundbar,spk_bose_500,spk_bose_wave');
-  const byId = (id) => { const c = new Card(); c.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'speaker', state_entity: `media_player.${id}` }); c.hass = HASS({ [`media_player.${id}`]: s('playing', { device_class: 'speaker' }) }); return (markup(c).match(/nt-k-(spk_[a-z0-9_]+)/) || [])[1]; };
+  const byId = (id) => { const c = new Card(); c.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'speaker', state_entity: `media_player.${id}` }); c.hass = HASS({ [`media_player.${id}`]: s('playing', { device_class: 'speaker' }) }); return (markup(c).match(/nt-k-(spk_[a-z0-9_]+)/) || [])[1]; };
   check('enceintes Wi-Fi : d\'apres le nom', ['sonos_five_salon', 'sonos_play_cuisine', 'sonos_roam_2', 'sonos_ray', 'sonos_amp_terrasse', 'sonos_port', 'bose_lifestyle_ultra', 'bose_portable_smart_speaker', 'bose_music_amplifier'].map(byId).join(),
     'spk_sonos_five,spk_sonos_play,spk_sonos_roam,spk_sonos_ray,spk_sonos_amp,spk_sonos_port,spk_bose_ultra,spk_bose_portable,spk_bose_amp');
   check('enceintes Wi-Fi : une enceinte portable quelconque reste la Move', byId('jbl_portable'), 'spk_sonos_move');
-  const draw = (l, color, st = 'playing', attrs = {}) => { const c = new Card(); c.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'speaker', state_entity: 'media_player.m', speaker_layout: l, ...(color ? { speaker_color: color } : {}) }); c.hass = HASS({ 'media_player.m': s(st, { device_class: 'speaker', ...attrs }) }); return (markup(c).match(/<svg class="nt-svg"[\s\S]*?<\/svg>/) || [''])[0]; };
+  const draw = (l, color, st = 'playing', attrs = {}) => { const c = new Card(); c.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'speaker', state_entity: 'media_player.m', speaker_layout: l, ...(color ? { speaker_color: color } : {}) }); c.hass = HASS({ 'media_player.m': s(st, { device_class: 'speaker', ...attrs }) }); return (markup(c).match(/<svg class="nt-svg"[\s\S]*?<\/svg>/) || [''])[0]; };
   const NEW = ['sonos_five', 'sonos_play', 'sonos_roam', 'sonos_ray', 'sonos_amp', 'sonos_port', 'bose_ultra', 'bose_portable', 'bose_amp', 'bose_500', 'bose_wave', 'bose_soundlink', 'bose_soundbar'];
   check('enceintes Wi-Fi : chaque dessin est trace', NEW.filter((l) => draw(l).length < 1500).join(), '');
   check('enceintes Wi-Fi : pas de NaN ni undefined', NEW.flatMap((l) => ['playing', 'paused', 'idle', 'off'].map((st) => draw(l, 'white', st, { is_volume_muted: true }))).filter((h) => /NaN|undefined/.test(h)).length, 0);
@@ -15616,7 +15637,7 @@ function tvT(w) { return { 'switch.tv': { state: 'on', attributes: {} }, 'sensor
   check('boitier : les modeles par le nom', ['apple_tv_salon', 'fire_tv_cube', 'fire_tv_stick_4k', 'google_tv_streamer', 'chromecast_chambre', 'shield', 'shield_tv_pro', 'roku_ultra', 'roku_streaming_stick', 'mi_box_s', 'freebox_player_pop', 'livebox_tv_uhd', 'bbox_miami', 'android_tv_box', 'dongle_hdmi'].map((x) => byName(x)).join(),
     'str_apple_tv,str_fire_tv_cube,str_fire_tv_stick,str_google_tv_streamer,str_chromecast,str_shield,str_shield_pro,str_roku,str_stick,str_mi_box,str_freebox,str_decoder,str_decoder,str_box,str_stick');
   const REGS = (id, dev) => { const hh = HASS({ [id]: s('idle', { friendly_name: 'Wohnzimmer' }) }); hh.entities = { [id]: { device_id: 'd1', platform: 'x' } }; hh.devices = { d1: { name: 'Wohnzimmer', ...dev } }; return hh; };
-  const reg = (dev) => { const c = new Card(); c.setConfig({ type: 'custom:ha-appliance-card', state_entity: 'media_player.wohnzimmer' }); c.hass = REGS('media_player.wohnzimmer', dev); return kind(markup(c)); };
+  const reg = (dev) => { const c = new Card(); c.setConfig({ type: 'custom:aeb-ha-appliance-card', state_entity: 'media_player.wohnzimmer' }); c.hass = REGS('media_player.wohnzimmer', dev); return kind(markup(c)); };
   check('boitier : par le registre', [{ manufacturer: 'Apple', model: 'Apple TV 4K (gen 3)' }, { manufacturer: 'Amazon', model: 'AFTMM' }, { manufacturer: 'Amazon', model: 'AFTGAZL' }, { manufacturer: 'Google Inc.', model: 'Chromecast' }, { manufacturer: 'Google Inc.', model: 'Google TV Streamer' }, { manufacturer: 'NVIDIA', model: 'SHIELD Android TV' }, { manufacturer: 'Roku', model: 'Roku Ultra' }].map(reg).join(),
     'str_apple_tv,str_fire_tv_stick,str_fire_tv_cube,str_chromecast,str_google_tv_streamer,str_shield,str_roku');
   check('boitier : un Echo d Amazon n en est pas un', reg({ manufacturer: 'Amazon', model: 'Echo Dot' }), 'spk_echo_dot');
@@ -15642,7 +15663,7 @@ function tvT(w) { return { 'switch.tv': { state: 'on', attributes: {} }, 'sensor
   const LAYOUTS = ['disc', 'square', 'cushion', 'stick', 'lcd_stand', 'lcd_probe', 'lcd_round'];
   const LCDS = ['lcd_stand', 'lcd_probe', 'lcd_round'];
   const HUM = (v) => ({ 'sensor.h': s(v, P) });
-  const TYPE = (id, attrs = {}, state = '21.5') => { const e = new Editor(); e.setConfig({ type: 'custom:ha-appliance-card', state_entity: id }); e.hass = HASS({ [id]: s(state, attrs) }); return e._type; };
+  const TYPE = (id, attrs = {}, state = '21.5') => { const e = new Editor(); e.setConfig({ type: 'custom:aeb-ha-appliance-card', state_entity: id }); e.hass = HASS({ [id]: s(state, attrs) }); return e._type; };
   // The temperature is the state, the humidity and the battery are lines.
   check('capteur th : la temperature est son etat', stateLine(TH(23.8)).replace(/ /g, ' '), '23.8 °C');
   const lined = TH(23.8, { humidity_entity: 'sensor.h', battery_entity: 'sensor.b' }, { ...HUM(68.6), 'sensor.b': s(90, P) });
@@ -15693,7 +15714,7 @@ function tvT(w) { return { 'switch.tv': { state: 'on', attributes: {} }, 'sensor
   const make = (cfg, states) => {
     const calls = [];
     const c = new Card();
-    c.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'robot', state_entity: 'vacuum.mova', ...cfg });
+    c.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'robot', state_entity: 'vacuum.mova', ...cfg });
     c._hass = { ...HASS({ 'vacuum.mova': s('docked', { friendly_name: 'Mova' }), ...states }), callService: (d, sv, data) => calls.push([d, sv, data]) };
     c._render();
     return { c, calls, m: () => markup(c) };
@@ -15746,7 +15767,7 @@ function tvT(w) { return { 'switch.tv': { state: 'on', attributes: {} }, 'sensor
   const make = (cfg, states) => {
     const calls = [];
     const c = new Card();
-    c.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'washer', state_entity: 'sensor.w', delay_set_entity: 'time.klaar', ...cfg });
+    c.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'washer', state_entity: 'sensor.w', delay_set_entity: 'time.klaar', ...cfg });
     c._hass = { ...HASS(states), callService: (d, sv, data) => calls.push([d, sv, data]) };
     c._render();
     return { c, calls, m: () => markup(c) };
@@ -15904,7 +15925,7 @@ function tvT(w) { return { 'switch.tv': { state: 'on', attributes: {} }, 'sensor
   check('grill : option, la plaque revient', /points="310,428/.test(pg('cook_manual', { probe: [121, 165] }, OFFT)), true);
   check('grill : option, le cable reste', /M608 332/.test(pg('cook_manual', { probe: [121, 165] }, OFFT)), true);
   check('grill : option vraie comme par defaut', bigT(pg('cook_manual', {}, { large_temperature: true })), true);
-  { const E = new Editor(); E.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'pellet_grill', state_entity: 'climate.t' }); E.hass = HASS({ 'climate.t': s('off') });
+  { const E = new Editor(); E.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'pellet_grill', state_entity: 'climate.t' }); E.hass = HASS({ 'climate.t': s('off') });
     const h = E.shadowRoot ? E.shadowRoot.innerHTML : E.innerHTML;
     check('grill : editeur, option cochee par defaut', /data-field="large_temperature"[^>]*checked/.test(h), true); }
   check('grill : pas de badge sans sonde', /font-size="9" font-weight="800"/.test(pg('cook_manual')), false);
@@ -15968,7 +15989,7 @@ function tvT(w) { return { 'switch.tv': { state: 'on', attributes: {} }, 'sensor
   check('grill : reconnu par GMG', pgAuto('climate.gmg_daniel_boone', { current_temperature: 200 }), true);
   check('grill : reconnu par recteq', pgAuto('sensor.recteq_rt700_mode', { state: 'off' }), true);
   check('grill : poele a granules inchange', pgAuto('climate.palazzetti_stove', { current_temperature: 20 }), false);
-  { const E = new Editor(); E.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'pellet_grill', state_entity: 'climate.traeger_x_climate' });
+  { const E = new Editor(); E.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'pellet_grill', state_entity: 'climate.traeger_x_climate' });
     const ids = { 'climate.traeger_x_climate': s('off'), 'sensor.traeger_x_grill_state': s('sleeping'), 'sensor.traeger_x_heating_state': s('idle'), 'sensor.traeger_x_pellet_level': s(70, { unit_of_measurement: '%' }), 'climate.x_probe_p0': s('unavailable'), 'sensor.x_probe_state_p0': s('unavailable'), 'binary_sensor.x_probe_alarm_p0': s('unavailable'), 'number.traeger_x_cook_timer': s(0, { unit_of_measurement: 'min' }), 'sensor.traeger_x_cook_timer_start': s('1970-01-01T00:00:00+00:00', { device_class: 'timestamp' }), 'sensor.traeger_x_cook_timer_end': s('1970-01-01T00:00:00+00:00', { device_class: 'timestamp' }), 'binary_sensor.traeger_x_cook_timer_complete': s('0'), 'sensor.traeger_x_errors': s('0'), 'switch.traeger_x_smoke': s('unavailable'), 'switch.traeger_x_keepwarm': s('unavailable') };
     const entities = {}; for (const id of Object.keys(ids)) entities[id] = { device_id: 'd1', platform: 'traeger' };
     E.hass = { ...HASS(ids), entities, devices: { d1: { name: 'Timberline 850' } } };
@@ -15976,7 +15997,7 @@ function tvT(w) { return { 'switch.tv': { state: 'on', attributes: {} }, 'sensor
     for (const [f, v] of [['grill_state_entity', 'sensor.traeger_x_grill_state'], ['pellet_level_entity', 'sensor.traeger_x_pellet_level'], ['probe_entity', 'climate.x_probe_p0'], ['probe_state_entity', 'sensor.x_probe_state_p0'], ['probe_alarm_entity', 'binary_sensor.x_probe_alarm_p0'], ['timer_end_entity', 'sensor.traeger_x_cook_timer_end'], ['timer_complete_entity', 'binary_sensor.traeger_x_cook_timer_complete'], ['error_entity', 'sensor.traeger_x_errors'], ['super_smoke_entity', 'switch.traeger_x_smoke'], ['keep_warm_entity', 'switch.traeger_x_keepwarm']])
       check(`grill : remplissage ${f}`, c[f], v); }
   // The same fields, from what the other integrations name them.
-  const pgFill = (state, ids) => { const E = new Editor(); E.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'pellet_grill', state_entity: state });
+  const pgFill = (state, ids) => { const E = new Editor(); E.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'pellet_grill', state_entity: state });
     const all = { [state]: s('off'), ...Object.fromEntries(Object.keys(ids).map((id) => [id, s(ids[id])])) }; const entities = {}; for (const id of Object.keys(all)) entities[id] = { device_id: 'd1', platform: 'x' };
     E.hass = { ...HASS(all), entities, devices: { d1: { name: 'Grill' } } }; return E.events?.at(-1)?.detail?.config || {}; };
   { const c = pgFill('climate.pit_grill', { 'sensor.pit_status': 'off', 'sensor.pit_probe1_temp': '70', 'sensor.pit_probe2_temp': '71', 'number.pit_probe1_target': '165', 'number.pit_probe2_target': '200', 'binary_sensor.pit_no_pellets': 'off', 'binary_sensor.pit_any_problem': 'off', 'sensor.pit_recipe_time': '0', 'sensor.pit_uptime': '5' });
@@ -16414,7 +16435,7 @@ if (RECORD) writeFileSync(process.env.HAC_RECORD, JSON.stringify(RECORD));
       entities[id] = { device_id: dev };
     }
     const ed = new Editor();
-    ed.setConfig({ type: 'custom:ha-appliance-card', appliance_type: type, state_entity: stateId });
+    ed.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: type, state_entity: stateId });
     ed.hass = { ...HASS(states), entities, devices };
     return ed.events.at(-1)?.detail?.config || {};
   };
@@ -16597,7 +16618,7 @@ if (RECORD) writeFileSync(process.env.HAC_RECORD, JSON.stringify(RECORD));
   {
     const calls = [];
     const c = new Card();
-    c.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'gas_fireplace', state_entity: 'switch.f', flame_height_entity: 'number.h' });
+    c.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'gas_fireplace', state_entity: 'switch.f', flame_height_entity: 'number.h' });
     c._hass = { ...HASS({ 'switch.f': { state: 'on', attributes: {} }, 'number.h': { state: '2', attributes: { min: 1, max: 5, step: 1 } } }), callService: (d, sv, data) => calls.push([d, sv, data]) };
     c._render();
     check('cheminee : hauteur de flamme en menu', /data-line-menu="gf_flame"/.test(markup(c)), true);
@@ -16727,7 +16748,7 @@ if (RECORD) writeFileSync(process.env.HAC_RECORD, JSON.stringify(RECORD));
     // The delete: a first tap arms, a second one calls google_home.
     const calls = [];
     const c = new Card();
-    c.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'speaker', state_entity: 'media_player.clock', alarms_entity: 'sensor.clock_alarms' });
+    c.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'speaker', state_entity: 'media_player.clock', alarms_entity: 'sensor.clock_alarms' });
     c._hass = { ...HASS({ 'media_player.clock': { state: 'idle', attributes: {} }, 'sensor.clock_alarms': AL([{ alarm_id: 'alarm/a', fire_time: now + 3600, status: 'set', recurrence: [1] }]) }), callService: (d, sv, data) => calls.push({ d, sv, data }) };
     c._render();
     const key = Object.keys(c._dels)[0];
@@ -16738,7 +16759,7 @@ if (RECORD) writeFileSync(process.env.HAC_RECORD, JSON.stringify(RECORD));
     c._disarm();
     // The editor finds them by the speaker's name, on their own device.
     const ed = new Editor();
-    ed.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'speaker', state_entity: 'media_player.bedroom_clock' });
+    ed.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'speaker', state_entity: 'media_player.bedroom_clock' });
     ed.hass = { ...HASS({ 'media_player.bedroom_clock': { state: 'idle', attributes: {} }, 'sensor.bedroom_clock_alarms': AL([]), 'sensor.bedroom_clock_timers': TM([]),
       'number.bedroom_clock_alarm_volume': { state: '50', attributes: {} }, 'sensor.kitchen_alarms': AL([]) }), entities: { 'media_player.bedroom_clock': { device_id: 'cast' } } };
     const sug = ed.events.at(-1)?.detail?.config || {};
@@ -16774,12 +16795,12 @@ if (RECORD) writeFileSync(process.env.HAC_RECORD, JSON.stringify(RECORD));
     check('voice pe : arreter la sonnerie eteint, ne bascule pas', new RegExp(`data-entity="${E.timer_ringing_entity}"[^>]*data-service="turn_off"`).test(V({ ringing: 'on' })), true);
     for (const o of [{}, { sat: 'listening' }, { mute: 'on', vol: 0, ring: 'on' }, { ringing: 'on', mute: 'on' }, { mp: 'paused' }, { mp: 'playing' }]) check(`voice pe ${JSON.stringify(o)} : ni NaN ni undefined`, /NaN|undefined/.test(V(o)) || /NaN|undefined/.test(V(o, {})), false);
     const ed = new Editor();
-    ed.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'speaker', state_entity: mp });
+    ed.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'speaker', state_entity: mp });
     ed.hass = { ...HASS(states()), entities: { [mp]: { device_id: 'ma' } } };
     const sug = ed.events.at(-1)?.detail?.config || {};
     check('voice pe : editeur, ses entites trouvees', Object.keys(E).map((k) => sug[k] === E[k]).join(), 'true,true,true,true,true');
     // Known by its device alone, and next to a second one listed first.
-    const suggest = (id, all, entities, devices = {}) => { const e = new Editor(); e.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'speaker', state_entity: id }); e.hass = { ...HASS(all), entities, devices }; return [e.events.at(-1)?.detail?.config || {}, markup(e._root)]; };
+    const suggest = (id, all, entities, devices = {}) => { const e = new Editor(); e.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'speaker', state_entity: id }); e.hass = { ...HASS(all), entities, devices }; return [e.events.at(-1)?.detail?.config || {}, markup(e._root)]; };
     const set = (n) => ({ [`media_player.${n}`]: st('idle'), [`assist_satellite.${n}_assist_satellite`]: st('idle'), [`switch.${n}_mute`]: st('off'), [`light.${n}_led_ring`]: st('off'), [`switch.${n}_timer_ringing`]: st('off'), [`timer_list.${n}_timers`]: st('0') });
     const desk = set('office');
     const [byModel, page] = suggest('media_player.office', desk, Object.fromEntries(Object.keys(desk).map((id) => [id, { device_id: 'd' }])), { d: { manufacturer: 'Nabu Casa', model: 'Home Assistant Voice PE' } });
@@ -17001,7 +17022,7 @@ if (RECORD) writeFileSync(process.env.HAC_RECORD, JSON.stringify(RECORD));
   // A tap switches the socket, not the card.
   const calls = [];
   const c = new Card();
-  c.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'power_strip', state_entity: 'switch.strip_l1', outlets: OUT });
+  c.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'power_strip', state_entity: 'switch.strip_l1', outlets: OUT });
   c._hass = { ...HASS(ST), callService: (domain, service, data) => calls.push(`${domain}.${service} ${data.entity_id}`) };
   c._render();
   const node = c._root.querySelectorAll('[data-outlet]').find((n) => n.getAttribute('data-outlet') === 'switch.strip_l3');
@@ -17015,7 +17036,7 @@ if (RECORD) writeFileSync(process.env.HAC_RECORD, JSON.stringify(RECORD));
   const ids = ['switch.atelier_strip_imprimante', 'switch.atelier_strip_prise_frigo', 'switch.atelier_strip_usb', 'switch.atelier_strip_child_lock',
     'sensor.atelier_strip_imprimante_power', 'sensor.atelier_strip_frigo_power'];
   const ed = new Editor();
-  ed.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'power_strip', state_entity: 'switch.atelier_strip_imprimante' });
+  ed.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'power_strip', state_entity: 'switch.atelier_strip_imprimante' });
   ed.hass = { ...HASS(Object.fromEntries(ids.map((id) => [id, /^sensor/.test(id) ? W(5) : S('on')]))), entities: Object.fromEntries(ids.map((id) => [id, { device_id: 'strip' }])) };
   const sug = ed.events.at(-1)?.detail?.config || {};
   check('suggestion multiprise : les prises, sans le verrou ni l usb', JSON.stringify((sug.outlets || []).map((o) => o.entity)), JSON.stringify(['switch.atelier_strip_imprimante', 'switch.atelier_strip_prise_frigo']));
@@ -17034,13 +17055,13 @@ if (RECORD) writeFileSync(process.env.HAC_RECORD, JSON.stringify(RECORD));
   check('multiprise : traduite', /Multiprise/.test(markup(newEditor({ state_entity: 'switch.strip_l1', appliance_type: 'power_strip', language: 'fr' })._root)), true);
   // Four plugs gathered as one strip: no state entity needed (HACF #205).
   let noStateErr = null;
-  try { new Card().setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'power_strip', outlets: OUT }); } catch (e) { noStateErr = e.message; }
+  try { new Card().setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'power_strip', outlets: OUT }); } catch (e) { noStateErr = e.message; }
   check('multiprise : sans entite d etat, acceptee', noStateErr, null);
   let noTypeErr = null;
-  try { new Card().setConfig({ type: 'custom:ha-appliance-card', outlets: ['switch.strip_l1'] }); } catch (e) { noTypeErr = e.message; }
+  try { new Card().setConfig({ type: 'custom:aeb-ha-appliance-card', outlets: ['switch.strip_l1'] }); } catch (e) { noTypeErr = e.message; }
   check('multiprise : les prises seules suffisent', noTypeErr, null);
   let emptyErr = null;
-  try { new Card().setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'power_strip', outlets: [] }); } catch (e) { emptyErr = e.message; }
+  try { new Card().setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'power_strip', outlets: [] }); } catch (e) { emptyErr = e.message; }
   check('multiprise : sans prise ni etat, refusee', !!emptyErr, true);
   const free = build({ appliance_type: 'power_strip', outlets: OUT }, ST).html;
   check('multiprise : sans entite d etat, les quatre prises', new Set(free.match(/data-outlet="[^"]+"/g) || []).size, 4);
@@ -17070,7 +17091,7 @@ if (RECORD) writeFileSync(process.env.HAC_RECORD, JSON.stringify(RECORD));
 // =============================================================================
 {
   const c = new Card();
-  c.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'power_strip', outlets: ['switch.s1', { entity: 'switch.s2' }],
+  c.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'power_strip', outlets: ['switch.s1', { entity: 'switch.s2' }],
     ams_entities: ['sensor.a1'] });
   const on = { state: 'on', attributes: {}, last_changed: '1' };
   const sig = (s2) => c._stateSignature({ states: { 'switch.s1': on, 'switch.s2': { ...on, state: s2, last_changed: s2 }, 'sensor.a1': on } });
@@ -17598,7 +17619,7 @@ if (RECORD) writeFileSync(process.env.HAC_RECORD, JSON.stringify(RECORD));
 {
   const sug = (type, state, ents) => {
     const ed = new Editor();
-    ed.setConfig({ type: 'custom:ha-appliance-card', appliance_type: type, state_entity: state });
+    ed.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: type, state_entity: state });
     const all = { [state]: { state: 'run', attributes: {} }, ...ents };
     ed.hass = { ...HASS(all), entities: Object.fromEntries(Object.keys(all).map((id) => [id, { device_id: 'dev' }])) };
     return ed.events.at(-1)?.detail?.config || {};
@@ -17828,7 +17849,7 @@ if (RECORD) writeFileSync(process.env.HAC_RECORD, JSON.stringify(RECORD));
     const g = 'sensor.typhur_sync_gold_base_station_';
     if (probes.length > 1) Object.assign(st, { [`${g}base_battery`]: pc, [`${g}battery_status`]: s('charging'), [`${g}last_set_temperature`]: f(145) });
     const ed = new Editor();
-    ed.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'bbq_thermometer', bbq_layout: 'typhur', state_entity: state });
+    ed.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'bbq_thermometer', bbq_layout: 'typhur', state_entity: state });
     ed.hass = { ...HASS(st), entities: Object.fromEntries(Object.keys(st).map((id) => [id, { device_id: 'ty' }])) };
     const c = ed.events.at(-1)?.detail?.config || {};
     return Object.keys(c).filter((k) => /_entity$/.test(k) && k !== 'state_entity').sort().map((k) => `${k}=${String(c[k]).replace('sensor.typhur_sync_gold_', '')}`).join(' ');
@@ -17858,7 +17879,7 @@ if (RECORD) writeFileSync(process.env.HAC_RECORD, JSON.stringify(RECORD));
   const s = (state, a = {}) => ({ state: String(state), attributes: a });
   const HASSP = (states) => ({ ...HASS(states), formatEntityState: (st) => st.entity_id === 'sensor.kg' ? '2.89 kg' : `${st.state} ${st.attributes.unit_of_measurement || ''}`.trim() });
   const c = new Card();
-  c.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'gas_cylinder', state_entity: 'sensor.p', remaining_entity: 'sensor.kg' });
+  c.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'gas_cylinder', state_entity: 'sensor.p', remaining_entity: 'sensor.kg' });
   const st = { 'sensor.p': { entity_id: 'sensor.p', ...s(58, { unit_of_measurement: '%' }) }, 'sensor.kg': { entity_id: 'sensor.kg', ...s(2.89, { unit_of_measurement: 'kg' }) } };
   c._hass = HASSP(st); c._render();
   check('154b : le gaz restant a la precision de HA', /2\.89\skg/.test(markup(c)), true);
@@ -18516,7 +18537,7 @@ if (RECORD) writeFileSync(process.env.HAC_RECORD, JSON.stringify(RECORD));
   for (const [id, svc, dom] of [['button.desk_sit', 'press', 'button'], ['script.desk_clean', 'turn_on', 'script'], ['scene.desk_work', 'turn_on', 'scene']]) {
     const calls = [];
     const c = new Card();
-    c.setConfig({ type: 'custom:ha-appliance-card', ...base, presets: four });
+    c.setConfig({ type: 'custom:aeb-ha-appliance-card', ...base, presets: four });
     c._hass = { ...HASS(ST), callService: (domain, service, data) => calls.push({ domain, service, data }) };
     c._render();
     const el = c._root.querySelectorAll('[data-preset]').find(n => n.getAttribute('data-preset') === id);
@@ -18524,12 +18545,12 @@ if (RECORD) writeFileSync(process.env.HAC_RECORD, JSON.stringify(RECORD));
     check(`presets : ${id} appelle ${dom}.${svc}`, `${calls.at(-1)?.domain}.${calls.at(-1)?.service}:${calls.at(-1)?.data?.entity_id}`, `${dom}.${svc}:${id}`);
   }
   const ed = new Editor();
-  ed.setConfig({ type: 'custom:ha-appliance-card', ...base, presets: ['button.desk_sit'] });
+  ed.setConfig({ type: 'custom:aeb-ha-appliance-card', ...base, presets: ['button.desk_sit'] });
   ed.hass = HASS(ST);
   const eh = markup(ed._root);
   check('presets : l\'editeur a son panneau et le choix des boutons', /data-panel="presets"/.test(eh) && /data-field="cover_buttons"/.test(eh), true);
   const ed2 = new Editor();
-  ed2.setConfig({ type: 'custom:ha-appliance-card', ...base });
+  ed2.setConfig({ type: 'custom:aeb-ha-appliance-card', ...base });
   ed2.hass = HASS(ST);
   check('presets : sans liste, pas de choix', /data-field="cover_buttons"/.test(markup(ed2._root)), false);
 }
@@ -18697,7 +18718,7 @@ if (RECORD) writeFileSync(process.env.HAC_RECORD, JSON.stringify(RECORD));
     ['sensor.ecoflow_stream_5000_soc', 'stream_5000'], ['sensor.stream_ac_5000_soc', 'stream_5000'], ['sensor.powerocean_battery_soc', 'powerocean'], ['sensor.soc', 'stream', 'STREAM Ultra'],
     ['sensor.delta_pro_battery_level', 'station'], ['sensor.upstream_max_soc', 'wall'], ['sensor.stream_soc', 'wall']]) check(`ecoflow auto : ${name || id}`, auto(id, name), want);
   check('ecoflow : le choix l emporte sur le nom', /bat-l-wall/.test(machineCls(eco('wall', 50, 0, {}, 'sensor.stream_ultra_soc'))), true);
-  const type = (id) => { const c = new Card(); c.setConfig({ type: 'custom:ha-appliance-card', state_entity: id }); c._hass = HASS({ [id]: n(50, '%', 'battery') }); return c._hass && markup((c._render(), c)).includes('bat-l-'); };
+  const type = (id) => { const c = new Card(); c.setConfig({ type: 'custom:aeb-ha-appliance-card', state_entity: id }); c._hass = HASS({ [id]: n(50, '%', 'battery') }); return c._hass && markup((c._render(), c)).includes('bat-l-'); };
   for (const id of ['sensor.stream_ultra_1045_battery_level', 'sensor.powerocean_battery_soc']) check(`ecoflow type : ${id}`, type(id), true);
   for (const id of ['sensor.video_stream_battery', 'sensor.downstream_active_battery', 'sensor.upstream_pro_battery']) check(`ecoflow type, pas : ${id}`, type(id), false);
   const ed = markup(newEditor({ appliance_type: 'home_battery', battery_entity: 'sensor.soc' }));
@@ -18712,7 +18733,7 @@ if (RECORD) writeFileSync(process.env.HAC_RECORD, JSON.stringify(RECORD));
     const states = Object.fromEntries(Object.entries(ids).map(([k, v]) => [P + k, v]));
     states['number.stream_ultra_1045_backup_reserve_level'] = n(23, '%');
     const ed2 = new Editor();
-    ed2.setConfig({ type: 'custom:ha-appliance-card', state_entity: `${P}battery_level` });
+    ed2.setConfig({ type: 'custom:aeb-ha-appliance-card', state_entity: `${P}battery_level` });
     ed2.hass = { ...HASS(states), entities: Object.fromEntries(Object.keys(states).map((k) => [k, { device_id: 'd' }])), devices: {} };
     const c = ed2.events.at(-1).detail.config;
     check('ecoflow stream : sa charge', c.charge_power_entity, `${P}in_power`);
@@ -18752,7 +18773,7 @@ if (RECORD) writeFileSync(process.env.HAC_RECORD, JSON.stringify(RECORD));
   check('etat colore : couleur invalide ignoree', /tinted/.test(lineOf(render({ ...base, info_entities: [{ entity: 'valve.cuisine', color_on: 'url(x)' }] }, states(on)), 'valve.cuisine')), false);
   check('etat colore : css', /\.info-line\.tinted ha-icon[^{]*\{ color: var\(--line-tint\)/.test(styleOf(cOn)), true);
   const edC = new Editor();
-  edC.setConfig({ type: 'custom:ha-appliance-card', state_entity: 'sensor.washer', info_entities: [{ entity: 'valve.cuisine' }] });
+  edC.setConfig({ type: 'custom:aeb-ha-appliance-card', state_entity: 'sensor.washer', info_entities: [{ entity: 'valve.cuisine' }] });
   edC.hass = HASS(states(on));
   const slotC = () => edC._root.querySelector('[data-slot="__info_colors_0"]');
   const boxC = slotC().children[0].children[0];
@@ -18776,7 +18797,7 @@ function suggestOf(type, stateId, list) {
   const states = {}, entities = {};
   for (const [id, state, attributes = {}] of list) { states[id] = { state, attributes }; entities[id] = { device_id: 'dev' }; }
   const ed = new Editor();
-  ed.setConfig({ type: 'custom:ha-appliance-card', ...(type ? { appliance_type: type } : {}), state_entity: stateId });
+  ed.setConfig({ type: 'custom:aeb-ha-appliance-card', ...(type ? { appliance_type: type } : {}), state_entity: stateId });
   ed.hass = { ...HASS(states), entities };
   return ed.events.at(-1)?.detail?.config || {};
 }
@@ -19208,7 +19229,7 @@ function suggestOf(type, stateId, list) {
   check('181 : la boule par son modele', by('light.salon', { model: 'H6093' }), 'star_ball');
   check('181 : ni un projecteur de jardin, ni une etoile de Noel, ni une bande', ['light.projecteur_jardin', 'light.christmas_star', 'light.govee_strip', 'light.projecteur_garage', 'light.starlight_strip'].map((x) => by(x)).includes('star_projector'), false);
   const calls = [], c = new Card();
-  c.setConfig({ type: 'custom:ha-appliance-card', ...ALL });
+  c.setConfig({ type: 'custom:aeb-ha-appliance-card', ...ALL });
   c._hass = { ...HASS(ST()), callService: (d, sv, data) => calls.push(`${d}.${sv} ${JSON.stringify(data)}`) };
   c._render();
   c._pickLine('lp_effect', 'Ocean'); c._pickLine('lp_scene', 'Milky Way'); c._call('light.p', { value: '40' }); c._call('light.p', { value: null });
@@ -19262,7 +19283,7 @@ function suggestOf(type, stateId, list) {
   const PARTS = ['main_brush', 'side_brush', 'filter', 'filter_cleaning', 'sensor_dirty', 'onboard_dirty_water_tank'].map((k) => `sensor.z_${k}_left`);
   const mk = (cfg = {}, states = ST, entities = ents) => {
     const calls = [], c = new Card();
-    c.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'robot', state_entity: 'vacuum.z', maintenance_entities: PARTS, ...cfg });
+    c.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'robot', state_entity: 'vacuum.z', maintenance_entities: PARTS, ...cfg });
     c._hass = { ...HASS(states), entities, devices: { z: { name: 'Z' } }, callService: (d, sv, data) => calls.push(`${d}.${sv} ${data.entity_id}`) };
     c._render();
     const open = () => { fire(c._root.querySelectorAll('[data-upkeep-toggle]')[0], 'click', { stopPropagation() {} }); return markup(c._root); };
@@ -19308,7 +19329,7 @@ function suggestOf(type, stateId, list) {
   check('180 : les heures trouvees sont surveillees', z.c._watchedEntityIds().includes('sensor.z_filter_time_left'), true);
   // The editor offers the appliance's parts, once each, and takes them all.
   const ed = new Editor();
-  ed.setConfig({ type: 'custom:ha-appliance-card', appliance_type: 'robot', state_entity: 'vacuum.z' });
+  ed.setConfig({ type: 'custom:aeb-ha-appliance-card', appliance_type: 'robot', state_entity: 'vacuum.z' });
   ed.hass = { ...HASS(ST), entities: ents, devices: { z: { name: 'Z' } } };
   const menu = () => [...(/<select data-role="upkeep-add-select"[^>]*>([\s\S]*?)<\/select>/.exec(markup(ed._root)) || [, ''])[1].matchAll(/<option value="([^"]*)">([^<]*)</g)].map((m) => `${m[1].replace('sensor.z_', '')}:${m[2]}`).join(' / ');
   check('180 : l editeur n ecrit rien tout seul', (ed.events.at(-1)?.detail?.config || {}).maintenance_entities, undefined);
